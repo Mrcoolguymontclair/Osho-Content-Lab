@@ -262,6 +262,61 @@
       "seconds": 35.9,
       "render_seconds": 97,
       "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-220825-somebody-wore-the-same-suit",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 19.07,
+      "render_seconds": 89,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-220956-he-asked-me-for-a-ride",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 19.4,
+      "render_seconds": 67,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-221057-animals-ranked-as-babysitters",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "looked: all five animals are right; the check had crashed",
+      "seconds": 34.87,
+      "render_seconds": 161,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-221103-my-neighbor-is-a-woodpecker",
+      "format": "monologue",
+      "verdict": "rejected",
+      "edited": true,
+      "vouched": false,
+      "why": "the title covers the owl's face",
+      "seconds": 20.2,
+      "render_seconds": 104,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-220825-animals-ranked-as-your-doctor",
+      "format": "joke_ranking",
+      "verdict": "rejected",
+      "edited": true,
+      "vouched": false,
+      "why": "the owl turns away during a joke about its face",
+      "seconds": 35.93,
+      "render_seconds": 150,
+      "on": "2026-12-24"
     }
   ]
 }

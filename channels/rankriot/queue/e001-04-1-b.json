@@ -1,0 +1,82 @@
+{
+  "title": "Somebody Wore The Same Suit",
+  "description": "Somebody Wore The Same Suit\n\nClips: Taryn Elliott",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "b",
+  "script": {
+    "title": "Somebody Wore The Same Suit",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "The invitation said black tie.",
+        "queries": [
+          "penguin"
+        ],
+        "clip_ids": [
+          9116154
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "So I walked four miles to the beach in my best suit.",
+        "queries": [
+          "penguin"
+        ],
+        "clip_ids": [
+          9116188
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Somebody else was wearing the exact same one.",
+        "queries": [
+          "penguin"
+        ],
+        "clip_ids": [
+          9116157
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I went home to change. I own one suit.",
+        "queries": [
+          "penguin"
+        ],
+        "clip_ids": [
+          9116152
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "So I came back and said I wore it first.",
+        "queries": [
+          "penguin"
+        ],
+        "clip_ids": [
+          9116154
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "There are nine thousand of us. The meeting is ongoing.",
+        "queries": [
+          "penguin"
+        ],
+        "clip_ids": [
+          9116154
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Animals Ranked As Babysitters",
+  "description": "Animals Ranked As Babysitters\n\nClips: Papy Nounn, Alexandre Bordon, Joolsmagools  ®️, miniperde",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "Animals Ranked As Babysitters",
+    "hook": "Animals, ranked as babysitters.",
+    "items": [
+      {
+        "rank": 5,
+        "name": "The Seagull",
+        "narration": "The kids are fine. Their sandwiches are missing.",
+        "queries": [
+          "seagull"
+        ],
+        "clip_ids": [
+          17820096
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "The Meerkat",
+        "narration": "Checked on them four hundred times. They were asleep.",
+        "queries": [
+          "meerkat"
+        ],
+        "clip_ids": [
+          37784239
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "The Monkey",
+        "narration": "Taught them to open the fridge. He had his reasons.",
+        "queries": [
+          "monkey"
+        ],
+        "clip_ids": [
+          30177797
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Rooster",
+        "narration": "Got them to bed by eight. Got them up at four.",
+        "queries": [
+          "rooster"
+        ],
+        "clip_ids": [
+          34752508
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Hippo",
+        "narration": "Nobody misbehaved. Nobody even blinked.",
+        "queries": [
+          "hippo"
+        ],
+        "clip_ids": [
+          29211766
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The seagull wants twelve dollars an hour."
+  }
+}

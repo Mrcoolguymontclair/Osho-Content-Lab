@@ -1,0 +1,82 @@
+{
+  "title": "He Asked Me For A Ride",
+  "description": "He Asked Me For A Ride\n\nClips: Pavel Danilyuk",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "b",
+  "script": {
+    "title": "He Asked Me For A Ride",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "A man asked me for a ride to the next town.",
+        "queries": [
+          "camel"
+        ],
+        "clip_ids": [
+          7321337
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He said it was close. He pointed at nothing.",
+        "queries": [
+          "camel"
+        ],
+        "clip_ids": [
+          7321340
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "That was Tuesday. He has not stopped singing.",
+        "queries": [
+          "camel"
+        ],
+        "clip_ids": [
+          7321337
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I know exactly where the town is. We've passed it twice.",
+        "queries": [
+          "camel"
+        ],
+        "clip_ids": [
+          7321340
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He tells people that we have a bond.",
+        "queries": [
+          "camel"
+        ],
+        "clip_ids": [
+          7321337
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I'll stop there when he learns a second song.",
+        "queries": [
+          "camel"
+        ],
+        "clip_ids": [
+          7321337
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}
