@@ -1,0 +1,82 @@
+{
+  "title": "I Work In Home Security",
+  "description": "I Work In Home Security\n\nClips: Peter Jochim",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "I Work In Home Security",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I work in home security.",
+        "queries": [
+          "dachshund dog"
+        ],
+        "clip_ids": [
+          37253967
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I do the day shift. I also do the night shift.",
+        "queries": [
+          "dachshund dog"
+        ],
+        "clip_ids": [
+          37254246
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "In nine years, nobody has stolen this chair.",
+        "queries": [
+          "dachshund dog"
+        ],
+        "clip_ids": [
+          37254244
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "On Monday a man came in and took the television.",
+        "queries": [
+          "dachshund dog"
+        ],
+        "clip_ids": [
+          37254247
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I stayed with the chair. That's called discipline.",
+        "queries": [
+          "dachshund dog"
+        ],
+        "clip_ids": [
+          37254246
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Now they've bought a camera. It has never guarded anything.",
+        "queries": [
+          "dachshund dog"
+        ],
+        "clip_ids": [
+          37253967
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

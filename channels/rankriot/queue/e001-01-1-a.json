@@ -1,0 +1,71 @@
+{
+  "title": "Animals Ranked As Airline Passengers",
+  "description": "Animals Ranked As Airline Passengers\n\nClips: [A] [B] [S], Irina Fedotova, Joolsmagools  ®️, Koushalya  Karthikeyan, Paul Bredt",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "a",
+  "script": {
+    "title": "Animals Ranked As Airline Passengers",
+    "hook": "Animals, ranked as airline passengers.",
+    "items": [
+      {
+        "rank": 5,
+        "name": "The Goose",
+        "narration": "Boarded with group one. The goose is in group six.",
+        "queries": [
+          "goose"
+        ],
+        "clip_ids": [
+          20486099
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "The Tortoise",
+        "narration": "Asked for the window seat. He's been walking to it since boarding.",
+        "queries": [
+          "tortoise"
+        ],
+        "clip_ids": [
+          36135513
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "The Owl",
+        "narration": "Took the red eye. Stared at the man beside him for nine hours.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          34656427
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Cat",
+        "narration": "Pushed her drink off the tray, then asked for another one.",
+        "queries": [
+          "cat"
+        ],
+        "clip_ids": [
+          36241037
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Penguin",
+        "narration": "It's his first time flying. He hasn't stopped crying.",
+        "queries": [
+          "penguin"
+        ],
+        "clip_ids": [
+          37331912
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The goose is now flying the plane."
+  }
+}

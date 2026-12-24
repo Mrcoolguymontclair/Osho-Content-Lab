@@ -97,6 +97,50 @@
       "seconds": 20.2,
       "render_seconds": 62,
       "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-214144-animals-ranked-as-airline-passengers",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "looked: tortoise called a turtle",
+      "seconds": 35.8,
+      "render_seconds": 125,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-214013-the-goose-who-bought-a-lake",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "looked: it is a domestic goose, not a duck",
+      "seconds": 19.03,
+      "render_seconds": 89,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-214013-i-am-on-lookout-duty",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 17.47,
+      "render_seconds": 103,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-214156-i-work-in-home-security",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 19.4,
+      "render_seconds": 78,
+      "on": "2026-12-24"
     }
   ]
 }

@@ -18,7 +18,7 @@ from .script import ask_llm
 log = logging.getLogger(__name__)
 SAME = {"llama": ("alpaca",), "alpaca": ("llama",), "husky": ("dog",), "dachshund": ("dog",), "pug": ("dog",),
         "golden": ("dog",), "corgi": ("dog",), "bulldog": ("dog",), "duck": ("mallard",), "rooster": ("chicken",),
-        "goose": ("geese",), "kitten": ("cat",), "puppy": ("dog",), "seagull": ("gull",)}
+        "goose": ("geese",), "kitten": ("cat",), "puppy": ("dog",), "seagull": ("gull",), "tortoise": ("turtle",), "toad": ("frog",)}
 
 
 def grid(clips: list, out: Path) -> Path:

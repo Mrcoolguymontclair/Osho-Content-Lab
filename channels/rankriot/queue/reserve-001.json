@@ -1,0 +1,82 @@
+{
+  "title": "I Am On Lookout Duty",
+  "description": "I Am On Lookout Duty\n\nClips: Joolsmagools  ®️",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "I Am On Lookout Duty",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I'm on lookout duty. I watch for eagles.",
+        "queries": [
+          "meerkat"
+        ],
+        "clip_ids": [
+          41767610
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Nobody has told me what an eagle looks like.",
+        "queries": [
+          "meerkat"
+        ],
+        "clip_ids": [
+          41767438
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "At noon I saw one and screamed. It was a butterfly.",
+        "queries": [
+          "meerkat"
+        ],
+        "clip_ids": [
+          41767619
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "At two, a large bird asked me for directions.",
+        "queries": [
+          "meerkat"
+        ],
+        "clip_ids": [
+          41767610
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I was very helpful.",
+        "queries": [
+          "meerkat"
+        ],
+        "clip_ids": [
+          41767619
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Has anyone seen Kevin?",
+        "queries": [
+          "meerkat"
+        ],
+        "clip_ids": [
+          41767438
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

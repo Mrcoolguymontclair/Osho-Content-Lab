@@ -1,0 +1,82 @@
+{
+  "title": "The Goose Who Bought A Lake",
+  "description": "The Goose Who Bought A Lake\n\nClips: 정규송 Nui MALAMA",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "b",
+  "script": {
+    "title": "The Goose Who Bought A Lake",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I bought this lake in March.",
+        "queries": [
+          "goose"
+        ],
+        "clip_ids": [
+          34206582
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "There was no paperwork. I just screamed until everyone left.",
+        "queries": [
+          "goose"
+        ],
+        "clip_ids": [
+          34206580
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "On Sunday a family came by with bread.",
+        "queries": [
+          "goose"
+        ],
+        "clip_ids": [
+          34206554
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I took the bread. I consider that rent.",
+        "queries": [
+          "goose"
+        ],
+        "clip_ids": [
+          34206580
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Then a swan arrived. She says she bought it in February.",
+        "queries": [
+          "goose"
+        ],
+        "clip_ids": [
+          34206582
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I have asked to see her paperwork.",
+        "queries": [
+          "goose"
+        ],
+        "clip_ids": [
+          34206580
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

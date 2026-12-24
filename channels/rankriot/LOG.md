@@ -6,13 +6,13 @@ Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.
 
 | Measure | Number |
 |---|---|
-| Videos reviewed | 10 |
-| Approved | 0 |
+| Videos reviewed | 14 |
+| Approved | 4 |
 | Approved without edits | 0 |
 | Rejected | 10 |
-| Median render time | 54s |
-| Waiting to post | 0 |
-| In reserve | 0 |
+| Median render time | 78s |
+| Waiting to post | 2 |
+| In reserve | 2 |
 | Posted | 0 |
 | Views so far | 0 |
 
@@ -20,7 +20,7 @@ Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.
 
 A: joke ranking. B: animal monologue.
 
-Running: 0 posted, 0 still to post.
+Running: 0 posted, 2 still to post.
 
 None yet.
 
@@ -41,6 +41,10 @@ None yet.
 
 | Date | Video | Format | Length | Verdict | Edited | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | i-work-in-home-security | monologue | 19s | approved | yes | lines written by hand |
+| 2026-12-24 | i-am-on-lookout-duty | monologue | 17s | approved | yes | lines written by hand |
+| 2026-12-24 | the-goose-who-bought-a-lake | monologue | 19s | approved | yes | looked: it is a domestic goose, not a duck |
+| 2026-12-24 | animals-ranked-as-airline-passengers | joke_ranking | 36s | approved | yes | looked: tortoise called a turtle |
 | 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | rejected | yes | 2-5 different animals play one character |
 | 2026-12-24 | animals-ranked-as-your-lawyer | joke_ranking | 35s | rejected | yes | the owl's head is out of frame |
 | 2026-12-24 | animals-ranked-as-wedding-guests | joke_ranking | 36s | rejected | yes | the cow is a speck in the distance |
