@@ -73,6 +73,22 @@ Each video gets a folder in `output/` with the video, its script if it has one, 
 | `check.py` | Inspects the finished file for frozen or black picture, silence, wrong length |
 | `demo.py` | Offline stand-ins for the voice and footage |
 
+### Which AI writes what
+
+Every text model on Groq's API was compared in December 2026 on this tool's own prompts,
+with the writing scored blind by one reader from two samples of each kind:
+
+| Model | Comedy | Factual | Picking footage | Used for |
+|---|---|---|---|---|
+| `qwen/qwen3.8-27b` | 7.5/10 | 2.5/10 | 5 of 5 | Comedy |
+| `openai/gpt-oss-120b` | 4.8 | 5.5 | 5 of 5 | Factual scripts, picking footage |
+| `openai/gpt-oss-20b` | 2.8 | 1.5 | 5 of 5 | |
+
+`gpt-oss-120b` on high reasoning and `gpt-oss-safeguard-20b` ran out of room under the free
+limits and returned no scripts. `allam-2-7b` ignored the instructions. Every model invented
+facts, so none can be trusted on factual scripts without a check. To try another, set
+`COMEDY_MODEL` or `LLM_MODEL` in `.env`.
+
 Run the tests with `pytest`. They render real videos, so they take about a minute.
 
 Groq's free tier is slow for comedy: expect to wait a minute or two for a script.
