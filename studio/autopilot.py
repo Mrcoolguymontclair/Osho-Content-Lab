@@ -22,6 +22,7 @@ from .script import parse_script
 log = logging.getLogger(__name__)
 POSTS_A_DAY = 4
 QUIET_AFTER = timedelta(days=3)   # no session for this long: stretch the reserve
+MAX_REPEATS = 2                   # clips a new video may share with earlier ones
 MIN_GAP = timedelta(hours=2)
 WATCH_DAYS = 2                    # stats cover the posting day and this many after it
 STATS_DELAY = 3                   # days YouTube needs to finish its numbers
@@ -122,6 +123,11 @@ def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "") -> 
     titles = [publish._plain(e["title"]) for e in channel.queue() + channel.log["posted"]]
     if publish._plain(item.review.title) in titles:
         raise StudioError(f"There's already a video called '{item.review.title}'")
+    seen = {number for path in (channel.folder / "queue").glob("*.json")
+            for i in publish._read(path)["script"]["items"] for number in i.get("clip_ids", [])}
+    repeats = {number for i in script.items for number in i.clip_ids} & seen
+    if len(repeats) > MAX_REPEATS:
+        raise StudioError(f"{len(repeats)} of its clips are in earlier videos. Viewers would notice.")
     found = listen.problems(item.video, script)
     if found:
         raise StudioError("; ".join(found))

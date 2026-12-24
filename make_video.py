@@ -96,7 +96,7 @@ def main() -> int:
             voice, footage = demo.DemoVoice(), demo.DemoFootage(args.footage)
         else:
             voice, footage = EdgeVoice(args.voice or name, rate), PexelsFootage()
-        print(f"\nDone: {make_video(script, voice, footage)}")
+        print(f"\nDone: {make_video(script, voice, footage, look=not args.demo)}")
         return 0
     except StudioError as error:
         print(f"\nError: {error}", file=sys.stderr)

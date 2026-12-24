@@ -22,9 +22,9 @@ ANIMALS = [
     "pug dog", "hamster", "penguin", "ostrich", "capybara", "seagull", "donkey", "owl",
     "camel", "monkey", "rooster", "sheep", "cow", "duck", "squirrel", "lemur", "husky dog",
 ]
-# Animals with at least five clips on Pexels showing just one of them
-SOLOISTS = ["cat", "goose", "squirrel", "duck", "llama", "husky dog", "penguin", "camel", "owl",
-            "sheep", "donkey", "cow"]
+SOLOISTS = ["cat", "goose", "llama", "husky dog", "penguin", "camel", "owl", "sheep", "dachshund dog",
+            "rooster", "koala", "tortoise", "ostrich", "meerkat", "hippo", "iguana", "lemur", "parrot"]
+SECONDS_A_LINE = 3.5  # roughly how long a monologue line stays on screen
 
 VOICE_NOTES = """How to be funny here:
 - Deadpan. State the ridiculous as plain fact. Never signal that it's a joke.
@@ -110,6 +110,30 @@ def _alone(text: str, animal: str) -> bool:
     words, word = set(text.split()), animal.split()[0]
     plurals = {word + "s", word + "es", {"goose": "geese"}.get(word, word + "s")}
     return not words & (CROWDS | plurals)
+
+
+def _same_animal(footage: PexelsFootage, animal: str) -> list[dict[int, tuple[str, int]]]:
+    """Sets of clips that likely show one individual: id -> (description, seconds).
+
+    Clips one person uploaded together were usually filmed together. Each set is
+    long enough for a whole monologue.
+    """
+    people: dict[int, list[dict]] = {}
+    for video in footage.search(animal):
+        text = describe(video)
+        if animal.split()[0] in text and _alone(text, animal) and 4 <= video.get("duration", 0) <= 120:
+            people.setdefault(video["user"]["id"], []).append(video)
+    sets = []
+    for videos in people.values():
+        videos.sort(key=lambda v: v["id"])
+        batches = [[videos[0]]]
+        for before, video in zip(videos, videos[1:]):
+            if video["id"] - before["id"] > 2000:
+                batches.append([])
+            batches[-1].append(video)
+        sets += [{v["id"]: (describe(v), v["duration"]) for v in batch[:8]} for batch in batches
+                 if sum(v["duration"] for v in batch) >= 8 * SECONDS_A_LINE]
+    return sets
 
 
 def _finish(build, notes: str) -> Script:
@@ -211,13 +235,17 @@ Return JSON {{"title": "", "hook": "", "outro": "",
 
 def write_monologue(animal: str, footage: PexelsFootage, avoid: list[str]) -> tuple[Script, list[dict]]:
     """One animal, one petty grievance, told over several clips of it."""
-    animal = animal or random.choice(SOLOISTS)
-    clips = {n: text for n, text in _find(footage, animal, 60).items() if _alone(text, animal)}
-    clips = dict(list(clips.items())[:14])
-    if len(clips) < 5:
-        raise StudioError(f"Pexels has too few clips of one {animal} by itself. Try another animal.")
-    log.info("Starring: %s (%d clips)", animal, len(clips))
-    listing = "\n".join(f"[{number}] {text}" for number, text in clips.items())
+    sets: list = []
+    for animal in [animal] if animal else random.sample(SOLOISTS, len(SOLOISTS)):
+        sets = _same_animal(footage, animal)
+        if sets:
+            break
+    if not sets:
+        raise StudioError(f"Pexels has no long enough footage of one {animal}. Try another animal.")
+    clips = random.choice(sets)
+    log.info("Starring: %s (%d clips of it)", animal, len(clips))
+    listing = "\n".join(f"[{number}] {text}, {seconds}s: up to {max(1, int(seconds / SECONDS_A_LINE))} lines"
+                        for number, (text, seconds) in clips.items())
     drafts = _ask(f"""A video is the inner monologue of one {animal}: a petty grievance treated as
 a matter of enormous importance. Write 3 completely different versions.
 
@@ -227,7 +255,7 @@ a matter of enormous importance. Write 3 completely different versions.
 - Each line adds a concrete new fact that makes the situation worse or the narrator less
   reliable. The viewer should realise the narrator is the problem before the narrator does.
 - 6 lines of 6-18 words. Line 1 must make a stranger curious. Line 6 is the payoff.
-- Each line plays over a different clip and must suit it.
+- Each line plays over one clip and must suit it. A long clip can carry several lines.
 
 Clips:
 {listing}
@@ -250,6 +278,10 @@ Return JSON {{"title": "at most 45 characters", "lines": [{{"clip": 123, "say": 
         lines = [line for line in best["lines"] if _number(line["clip"]) in clips]
         if len(lines) < 5:
             raise ValueError("use only the listed clip ids, one per line")
+        for number, (_, seconds) in clips.items():
+            uses = sum(_number(line["clip"]) == number for line in lines)
+            if uses > max(1, int(seconds / SECONDS_A_LINE)):
+                raise ValueError(f"clip {number} is only {seconds}s long, too short for {uses} lines")
         return {
             "format": "monologue", "title": best["title"], "hook": "",
             "items": [{"name": "", "narration": line["say"], "clip_ids": [_number(line["clip"])],

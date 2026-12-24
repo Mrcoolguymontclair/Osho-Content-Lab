@@ -15,7 +15,7 @@ class Search:
         word = query.split()[0]
         base = sum(map(ord, word)) * 100
         slugs = [f"a-{word}-resting-{i}" for i in range(8)] + ["empty-field"]
-        return [{"id": base + i, "duration": 9, "url": f"https://x/video/{s}-{base + i}/"}
+        return [{"id": base + i, "duration": 9, "user": {"id": i % 2}, "url": f"https://x/video/{s}-{base + i}/"}
                 for i, s in enumerate(slugs)]
 
 
@@ -89,8 +89,10 @@ def test_a_bad_edit_is_sent_back_with_the_reason(monkeypatch):
 
 
 def test_a_monologue_only_uses_clips_of_its_animal(monkeypatch):
-    ids = list(comedy._find(Search(), "goose", 14))
-    assert len(ids) == 8  # not the empty field
+    sets = comedy._same_animal(Search(), "goose")
+    assert [len(s) for s in sets] == [4, 4]  # one per person filming, and not the empty field
+    monkeypatch.setattr(comedy.random, "choice", lambda options: options[0])
+    ids = [i for i in sets[0] for _ in range(2)]
     lines = [{"clip": i, "say": "This is my pond and everyone knows it."} for i in ids[:6]]
     writer(monkeypatch, {"versions": [{"lines": lines}]}, {"title": "My Pond", "lines": lines})
     made, _ = comedy.write_monologue("goose", Search(), [])
@@ -102,7 +104,7 @@ def test_an_animal_without_footage_is_refused():
     class Empty:
         def search(self, query):
             return []
-    with pytest.raises(StudioError, match="too few clips"):
+    with pytest.raises(StudioError, match="long enough footage"):
         comedy.write_monologue("quokka", Empty(), [])
 
 

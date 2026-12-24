@@ -17,6 +17,36 @@
       "experiment": "",
       "change": "The last line can't mention an animal that isn't in the video",
       "why": "1 of 1 new joke ranking ended on a capybara that had been cut"
+    },
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "Pexels searches ask for 80 clips, not 20",
+      "why": "20 hid most footage: same-animal sets went from about 12 animals to 21 of the 24 tried"
+    },
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "A monologue stays with one animal: clips filmed together by one person, or later moments of one long clip",
+      "why": "6 of 6 monologues rejected because 2-5 different animals played one character"
+    },
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "A model looks at a frame of every clip and flags wrong, tiny or crowded animals",
+      "why": "3 of 6 joke rankings seen had a bad clip: a sloth bear as the sloth, a cow too far away, an owl with no head"
+    },
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "Example jokes in the prompt can't come back as jokes",
+      "why": "The boss ranking's #2 joke was one of the examples, word for word"
+    },
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "A new video may share at most 2 clips with earlier ones",
+      "why": "Repeats look mass-produced; the first batch reused 10 clips"
     }
   ]
 }

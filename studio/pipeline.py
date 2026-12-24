@@ -121,6 +121,31 @@ def plan_shots(clips: list[Clip], lengths: list[int]) -> list[Shot]:
     return shots
 
 
+def spread(shots: list[Shot]) -> None:
+    """When several lines share one clip, give each a later moment of it, not the same one again."""
+    by_clip: dict[str, list[Shot]] = {}
+    for shot in shots:
+        by_clip.setdefault(shot.clip.source, []).append(shot)
+    for same in by_clip.values():
+        spare = max(0.0, same[0].clip.seconds - max(s.frames for s in same) / FPS - 0.1)
+        for use, shot in enumerate(same[1:], 1):
+            shot.offset, shot.zoom = spare * use / (len(same) - 1), 1.0 + 0.14 * (use % 2)
+        if len(same) > 1:
+            same[0].offset = 0.0
+
+
+def look_closely(script: Script, segments: list[Segment]) -> list[str]:
+    """Ask a model that can see whether the clips show the right animal."""
+    from . import look
+
+    shown = [s for s in segments if s.item]
+    try:
+        return look.doubts([s.clips[0] for s in shown], [s.item.queries[0] for s in shown],
+                           alone=script.format == "monologue")
+    except (StudioError, ValueError, KeyError, TypeError) as error:
+        return [f"any of it (nothing could look at the clips: {error})"]
+
+
 def choose_footage(segments: list[Segment], footage, shot_seconds: float = config.SHOT_SECONDS) -> list[Shot]:
     items = [s for s in segments if s.item]
     planned: dict[int, list[Shot]] = {}
@@ -129,6 +154,7 @@ def choose_footage(segments: list[Segment], footage, shot_seconds: float = confi
         lengths = split_frames(segment.frames, shot_seconds)
         segment.clips = footage.clips(segment.item, len(lengths))
         planned[id(segment)] = plan_shots(segment.clips, lengths)
+    spread([shot for segment in items for shot in planned[id(segment)]])
     shots: list[Shot] = []
     for segment in segments:
         if segment.item:
@@ -214,8 +240,10 @@ def finish(folder: Path, title: str, total: float, problems: list[str], music: t
     return video
 
 
-def make_video(script: Script, voice, footage, out_dir: Path | None = None) -> Path:
-    """Render `script`. Returns the video path; raises StudioError if it isn't good."""
+def make_video(script: Script, voice, footage, out_dir: Path | None = None, look: bool = False) -> Path:
+    """Render `script`. With `look`, a model checks the clips show the right animals.
+
+    Returns the video path; raises StudioError if it isn't good."""
     started = time.monotonic()
     folder = new_folder(script.title, out_dir)
     funny = script.format != "ranking"
@@ -229,6 +257,12 @@ def make_video(script: Script, voice, footage, out_dir: Path | None = None) -> P
         total = segments[-1].end
         shots = choose_footage(
             segments, footage, config.JOKE_SHOT_SECONDS if funny else config.SHOT_SECONDS)
+        doubts = list(getattr(footage, "doubts", []))
+        if look and funny:
+            log.info("Looking at the clips")
+            doubts += look_closely(script, segments)
+            for doubt in doubts:
+                log.warning("  the footage may not show %s", doubt)
         (work / "overlay.ass").write_text(
             captions.build(script.title, segments, total), encoding="utf-8")
         music = audio.mix(segments, total, work / "sound.wav", seed=len(script.title),
@@ -240,7 +274,7 @@ def make_video(script: Script, voice, footage, out_dir: Path | None = None) -> P
     credits = {c.source: c.credit for s in segments for c in s.clips}
     return finish(folder, script.title, total, problems, music, credits, format=script.format,
                   render_seconds=round(time.monotonic() - started),
-                  facts=script.facts, footage_doubts=getattr(footage, "doubts", []),
+                  facts=script.facts, footage_doubts=doubts,
                   items=[item.name for item in script.items if item.name])
 
 

@@ -120,7 +120,7 @@ class PexelsFootage:
         response = self._get(
             SEARCH_URL,
             headers={"Authorization": self.key},
-            params={"query": query, "orientation": "portrait", "per_page": 20},
+            params={"query": query, "orientation": "portrait", "per_page": 80},
         )
         return response.json().get("videos", [])
 

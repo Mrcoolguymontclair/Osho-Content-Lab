@@ -173,10 +173,14 @@ def test_the_rule_for_a_winner(channel, a, b, watched_b, views, result):
     assert autopilot.compare(channel, "e1")["result"] == result
 
 
+COUNT = iter(range(1000, 99999))
+
+
 def approved(name="v", **changes):
     folder = config.OUTPUT_DIR / name
     folder.mkdir(parents=True)
-    script = parse_script({**SCRIPT, **changes})
+    items = [{**item, "clip_ids": [next(COUNT)]} for item in SCRIPT["items"]]
+    script = parse_script({**SCRIPT, "items": items, **changes})
     (folder / "video.mp4").write_bytes(b"x")
     (folder / "manifest.json").write_text(json.dumps({"title": name, "format": script.format}))
     (folder / "script.json").write_text(json.dumps(script.to_dict()))
@@ -194,6 +198,13 @@ def test_only_videos_that_sound_right_are_queued(channel, monkeypatch):
     assert autopilot.add(channel, folder, "e1", "a") == "e1-01-1-a"
     with pytest.raises(StudioError, match="already"):
         autopilot.add(channel, folder)
+
+
+def test_a_video_made_of_used_clips_is_refused(channel, monkeypatch):
+    monkeypatch.setattr(listen, "problems", lambda *_: [])
+    autopilot.add(channel, approved("a", items=SCRIPT["items"]))
+    with pytest.raises(StudioError, match="earlier videos"):
+        autopilot.add(channel, approved("b", items=SCRIPT["items"]))
 
 
 def test_arms_swap_order_so_neither_owns_a_time_slot(channel, monkeypatch):
