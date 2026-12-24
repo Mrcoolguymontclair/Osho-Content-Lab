@@ -59,6 +59,18 @@
       "experiment": "",
       "change": "GitHub rehearses the next video whenever the plan changes, without posting",
       "why": "Posting depends on the voice service working from GitHub, which had never been tried"
+    },
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "The writer is shown approved lines as examples, different ones each time",
+      "why": "It had 3 fixed examples and copied them. First tries: 1 of 3 new scripts was usable, so jokes are still the weakest part"
+    },
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "Qwen stays the joke writer",
+      "why": "Tried gpt-oss-120b with the new examples: its 1 finished script was worse"
     }
   ]
 }

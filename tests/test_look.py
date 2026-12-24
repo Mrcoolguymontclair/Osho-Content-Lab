@@ -22,6 +22,13 @@ def test_wrong_tiny_or_crowded_animals_are_doubted(monkeypatch, tmp_path, animal
     assert bool(found) == bool(word) and all(word in line for line in found)
 
 
+def test_a_bare_list_is_understood_too(monkeypatch):
+    monkeypatch.setattr(look, "grid", lambda clips, out: out.write_bytes(b"x") and out)
+    monkeypatch.setattr(look, "ask_llm", lambda *a: json.dumps(
+        [{"n": 1, "animal": "goose", "count": 1, "seen": "clear"}]))
+    assert look.doubts([None], ["goose"], True) == []
+
+
 def test_the_grid_holds_one_frame_per_clip(tmp_path):
     clips = []
     for i, size in enumerate(("360x640", "640x360")):

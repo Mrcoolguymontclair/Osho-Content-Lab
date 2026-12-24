@@ -29,6 +29,7 @@ MAX_UPLOADS_PER_DAY = 1
 LLM_URL = "https://api.groq.com/openai/v1/chat/completions"
 LLM_MODEL = "openai/gpt-oss-120b"
 COMEDY_MODEL = "qwen/qwen3.8-27b"  # drier and less repetitive than LLM_MODEL
+VISION_MODEL = "qwen/qwen3.8-27b"  # the only Groq model that accepts pictures
 # Finds the evidence for facts. Its quotes are verified in code, and it has its own daily
 # allowance (Groq's free tier gives each model 100 requests a day)
 CHECK_MODEL = "openai/gpt-oss-20b"

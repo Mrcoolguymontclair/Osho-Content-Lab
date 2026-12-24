@@ -10,6 +10,7 @@ import logging
 import random
 import re
 
+from . import config
 from .config import COMEDY_MODEL, StudioError, setting
 from .footage import PexelsFootage, describe
 from .script import Script, ask_llm, parse_script
@@ -31,10 +32,6 @@ VOICE_NOTES = """How to be funny here:
 - Specific beats general: a named habit, object, time or sum of money.
 - The joke must come from how this animal looks or behaves in the clip.
 - Surprise in the last few words, then stop. Do not explain it.
-- Aim for this quality (never reuse these):
-  "The llama brings a dog to work. The dog has a better title."
-  "The pigeon paid rent once, in 2019, and still brings it up."
-  "The sloth said he'd be down in a minute. That was a different landlord."
 - The viewer can already see the clip, so never describe it ("the goose floats on the pond").
 - One idea per joke, in one or two sentences. Never a list of three actions
   ("does X, does Y and does Z"): that is the commonest failure. Set up, then turn.
@@ -96,13 +93,43 @@ CROWDS = {"group", "flock", "herd", "pack", "two", "three", "pair", "family", "c
           "many", "gathering", "colony", "feeding"}
 
 
-def _copied(joke: str) -> bool:
-    """Whether a joke repeats four words in a row from the examples in the prompt."""
+STARTERS = ["The llama brings a dog to work. The dog has a better title.",
+            "The pigeon paid rent once, in 2019, and still brings it up."]
+
+
+def approved(kind: str) -> list[list[str]]:
+    """The lines of every video good enough to be queued on any channel."""
+    found = []
+    for path in sorted(config.CHANNELS_DIR.glob("*/queue/*.json")):
+        script = json.loads(path.read_text(encoding="utf-8"))["script"]
+        if script["format"] == kind:
+            found.append([item["narration"] for item in script["items"]])
+    return found
+
+
+def _examples(kind: str) -> tuple[str, list[str]]:
+    """A different handful of approved work each time, for the prompt, and its lines."""
+    videos = approved(kind)
+    if kind == "monologue":
+        chosen = random.sample(videos, min(2, len(videos)))
+        blocks = [" / ".join(lines) for lines in chosen]
+    else:
+        jokes = [line for lines in videos for line in lines] or STARTERS
+        blocks = random.sample(jokes, min(8, len(jokes)))
+    if not blocks:
+        return "", []
+    text = ("Work that was good enough before. Match how it thinks: a calm fact, then a turn that "
+            "reveals the animal's logic. Never reuse its subjects or wording:\n"
+            + "\n".join(f'  "{block}"' for block in blocks) + "\n")
+    return text, blocks
+
+
+def _copied(joke: str, examples: list[str]) -> bool:
+    """Whether a joke repeats four words in a row from any example."""
     def runs(text: str) -> set[tuple[str, ...]]:
         words = re.findall(r"[a-z0-9']+", text.lower())
         return {tuple(words[i:i + 4]) for i in range(len(words) - 3)}
-    examples = " / ".join(line for line in VOICE_NOTES.splitlines() if line.startswith('  "'))
-    return bool(runs(joke) & runs(examples))
+    return any(runs(joke) & runs(example) for example in examples)
 
 
 def _alone(text: str, animal: str) -> bool:
@@ -168,6 +195,7 @@ def write_joke_ranking(topic: str, footage: PexelsFootage, avoid: list[str]) -> 
         topic = random.choice(ideas["premises"])
     log.info("Premise: %s", topic)
 
+    samples, lines = _examples("joke_ranking")
     drafts: list[dict] = []
     animals = list(cast)
     for group in (animals[:4], animals[4:]):
@@ -180,7 +208,7 @@ def write_joke_ranking(topic: str, footage: PexelsFootage, avoid: list[str]) -> 
         drafts += _ask(f"""Write jokes for a short video ranking animals by: {topic}
 
 {VOICE_NOTES}
-
+{samples}
 Clips you have, by animal:
 {listing}
 
@@ -194,7 +222,7 @@ Return compact JSON {{"jokes": [{{"clip": 123, "joke": ""}}]}}""", 0.9).get("jok
     jokes = []
     for draft in drafts:
         clip = _number(draft.get("clip"))
-        if clip in owner and draft.get("joke") and not _copied(draft["joke"]):
+        if clip in owner and draft.get("joke") and not _copied(draft["joke"], lines):
             jokes.append({"id": len(jokes), "animal": owner[clip], "clip": clip,
                           "joke": draft["joke"]})
     if len({j["animal"] for j in jokes}) < 5:
@@ -246,9 +274,11 @@ def write_monologue(animal: str, footage: PexelsFootage, avoid: list[str]) -> tu
     log.info("Starring: %s (%d clips of it)", animal, len(clips))
     listing = "\n".join(f"[{number}] {text}, {seconds}s: up to {max(1, int(seconds / SECONDS_A_LINE))} lines"
                         for number, (text, seconds) in clips.items())
+    samples, _ = _examples("monologue")
     drafts = _ask(f"""A video is the inner monologue of one {animal}: a petty grievance treated as
 a matter of enormous importance. Write 3 completely different versions.
 
+{samples}
 {VOICE_NOTES}
 - First person. One storyline that escalates, with one named rival or object that returns.
 - It is really a {animal}, describing events from its actual life with total self-importance.

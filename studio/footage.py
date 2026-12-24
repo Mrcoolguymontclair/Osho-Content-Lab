@@ -116,23 +116,23 @@ class PexelsFootage:
             time.sleep(3 * 2**attempt)
         raise StudioError(f"Pexels request failed. {detail}")
 
+    def _remembered(self, name: str, days: float, url: str, **kwargs) -> dict:
+        """A Pexels answer, kept on disk: the free tier allows few requests an hour."""
+        saved = config.CACHE_DIR / "pexels" / f"{name}.json"
+        if saved.exists() and time.time() - saved.stat().st_mtime < days * 86400:
+            return json.loads(saved.read_text(encoding="utf-8"))
+        data = self._get(url, headers={"Authorization": self.key}, **kwargs).json()
+        saved.parent.mkdir(parents=True, exist_ok=True)
+        saved.write_text(json.dumps(data), encoding="utf-8")
+        return data
+
     def search(self, query: str) -> list[dict]:
-        response = self._get(
-            SEARCH_URL,
-            headers={"Authorization": self.key},
-            params={"query": query, "orientation": "portrait", "per_page": 80},
-        )
-        return response.json().get("videos", [])
+        name = "search-" + re.sub(r"[^a-z0-9]+", "-", query.lower()).strip("-")[:80]
+        return self._remembered(name, 1, SEARCH_URL, params={
+            "query": query, "orientation": "portrait", "per_page": 80}).get("videos", [])
 
     def get(self, number: int) -> dict:
-        """One clip's details, remembered on disk: Pexels allows few requests an hour."""
-        saved = config.CACHE_DIR / "footage" / f"{number}.json"
-        if saved.exists():
-            return json.loads(saved.read_text(encoding="utf-8"))
-        video = self._get(f"{VIDEO_URL}/{number}", headers={"Authorization": self.key}).json()
-        saved.parent.mkdir(parents=True, exist_ok=True)
-        saved.write_text(json.dumps(video), encoding="utf-8")
-        return video
+        return self._remembered(f"clip-{number}", 30, f"{VIDEO_URL}/{number}")
 
     def clips(self, item: Item, wanted: int) -> list[Clip]:
         """Up to `wanted` different clips, best first, never reused in a video.

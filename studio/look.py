@@ -45,8 +45,8 @@ def doubts(clips: list, animals: list[str], alone: bool) -> list[str]:
     answer = json.loads(ask_llm([{"role": "user", "content": [
         {"type": "text", "text": prompt},
         {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{picture}"}}]}],
-        0.0, 800, config.setting("COMEDY_MODEL", config.COMEDY_MODEL)))
-    frames = {int(frame["n"]): frame for frame in answer["frames"]}
+        0.0, 800, config.setting("VISION_MODEL", config.VISION_MODEL)))
+    frames = {int(frame["n"]): frame for frame in (answer if isinstance(answer, list) else answer["frames"])}
     found = []
     for number, animal in enumerate(animals, 1):
         frame, word = frames.get(number), animal.split()[0].lower()

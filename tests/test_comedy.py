@@ -78,8 +78,19 @@ def test_a_monologue_needs_the_animal_by_itself(text, alone):
 
 
 def test_example_jokes_are_not_reused():
-    assert comedy._copied("The dog has a better title.")
-    assert not comedy._copied("The llama spat during the vows.")
+    assert comedy._copied("The dog has a better title.", comedy.STARTERS)
+    assert not comedy._copied("The llama spat during the vows.", comedy.STARTERS)
+
+
+def test_the_writer_learns_from_approved_videos(monkeypatch, tmp_path):
+    queue = tmp_path / "channels" / "x" / "queue"
+    queue.mkdir(parents=True)
+    line = "Head out the window. The police got a lovely photo."
+    (queue / "a.json").write_text(json.dumps(
+        {"script": {"format": "joke_ranking", "items": [{"narration": line}]}}))
+    prompts = writer(monkeypatch, drafts, drafts, picks)
+    comedy.write_joke_ranking("roommates", Search(), [])
+    assert line in prompts[0] and comedy.approved("monologue") == []
 
 
 def test_a_bad_edit_is_sent_back_with_the_reason(monkeypatch):
