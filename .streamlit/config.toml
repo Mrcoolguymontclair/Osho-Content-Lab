@@ -2,8 +2,10 @@
 gatherUsageStats = false
 
 [server]
-headless = true
-enableCORS = false
+# Only this computer can open the dashboard, and other websites can't connect to it
+address = "localhost"
+enableCORS = true
+enableXsrfProtection = true
 
 [client]
 toolbarMode = "minimal"

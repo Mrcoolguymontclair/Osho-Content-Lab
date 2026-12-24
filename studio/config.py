@@ -10,6 +10,7 @@ OUTPUT_DIR = ROOT / "output"
 CACHE_DIR = ROOT / "cache"
 MUSIC_DIR = ROOT / "music"
 CLIPS_DIR = ROOT / "clips"
+TOKENS_DIR = ROOT / "tokens"
 
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 SAMPLE_RATE = 48000
@@ -21,6 +22,8 @@ SEGMENT_GAP = 0.28        # breath between narration segments
 JOKE_SHOT_SECONDS = 4.0   # a joke needs time to look at the animal
 JOKE_GAP = 0.45           # and a beat of silence to land
 CLIPS_TARGET_SECONDS = 28.0
+
+MAX_UPLOADS_PER_DAY = 1
 
 LLM_URL = "https://api.groq.com/openai/v1/chat/completions"
 LLM_MODEL = "openai/gpt-oss-120b"

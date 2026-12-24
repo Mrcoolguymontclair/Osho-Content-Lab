@@ -56,6 +56,30 @@ The library lives in `clips/`, which git ignores, so back it up yourself.
 Each video gets a folder in `output/` with the video, its script if it has one, a
 `description.txt` with the credits to paste into YouTube, and a manifest of the footage used.
 
+## Publish
+
+```bash
+streamlit run dashboard.py
+```
+
+Watch each video, fix its title and description, approve it, then upload it. Uploads always
+go up as **private**: you make them public yourself in YouTube Studio. The limit is one a day
+(`MAX_UPLOADS_PER_DAY` in `studio/config.py`). An interrupted upload resumes instead of
+posting twice.
+
+### Connect YouTube (once)
+
+1. In the [Google Cloud console](https://console.cloud.google.com), create or pick a project
+   and enable **YouTube Data API v3**.
+2. Set up the consent screen under **Google Auth Platform**, with audience **External**.
+3. Under **Clients**, create one of type **Desktop app**. Download its JSON and save it in this
+   folder as `client_secret.json`. Git ignores it; never share it.
+4. Under **Audience**, choose **Publish app** so it's "In production". In "Testing", Google
+   ends your sign-in every 7 days. If the button is greyed out, add yourself as a test user
+   and sign in again weekly.
+5. In the dashboard, choose **Sign in to YouTube**. Google may warn that the app isn't verified;
+   it's your own app, so continue. Check that the sidebar names the right channel.
+
 ## How it works
 
 `make_video.py` runs `studio/`:
@@ -70,6 +94,7 @@ Each video gets a folder in `output/` with the video, its script if it has one, 
 | `pipeline.py` | Sets all timing from the narration, cuts and renders |
 | `captions.py` | Title, ranking list, reveal cards, word-by-word captions |
 | `audio.py` | Mixes voice, ducked music and reveal sounds |
+| `publish.py` | Approvals, Google sign-in and private uploads; `dashboard.py` is its screen |
 | `check.py` | Inspects the finished file for frozen or black picture, silence, wrong length |
 | `demo.py` | Offline stand-ins for the voice and footage |
 
@@ -101,11 +126,9 @@ Groq's free tier is slow for comedy: expect to wait a minute or two for a script
    - ~~Animal joke rankings, animal monologues, funny clip library~~ built
    - Factual countdowns: work, but still need facts checked against sources
    - Maybe later: fake nature documentaries, quizzes with on-screen timers
-4. Publishing: approve videos in a dashboard, upload as private first, about one a day
+4. Publishing: dashboard and private uploads built and tested against a stand-in for YouTube;
+   still to do: a first real upload
 5. Learning from real YouTube retention data
 6. Automation, once the videos are good
 
-Before publishing, check two things with Google: whether uploads from this API project are
-locked to private until it's audited, and whether its sign-in expires every 7 days.
-
-Uploading is not connected yet. `old/` holds the first version's code for it.
+`old/` holds the first version's code for the later phases. It doesn't run.

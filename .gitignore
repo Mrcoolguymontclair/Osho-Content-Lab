@@ -2,6 +2,7 @@
 .streamlit/secrets.toml
 *.env
 credentials.json
+client_secret*.json
 token.json
 tokens/
 tokens_backup/
