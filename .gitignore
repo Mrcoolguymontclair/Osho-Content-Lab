@@ -29,6 +29,9 @@ output/
 video_outputs/
 temp_videos/
 
+# Clip library: other people's videos, stays on your computer
+clips/
+
 # Music files (keep structure/config, ignore actual songs)
 music/*.mp3
 music/*.wav

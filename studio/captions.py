@@ -6,7 +6,6 @@ stay narrow enough to miss the buttons on the right.
 from __future__ import annotations
 
 from functools import lru_cache
-from pathlib import Path
 
 from PIL import ImageFont
 
@@ -17,6 +16,7 @@ RANK_COLOURS = {1: "&H0000D7FF", 2: "&H00E0E0E0", 3: "&H00327FE0"}  # gold, silv
 
 TITLE_Y, LIST_Y, LIST_X = 130, 450, 60
 REVEAL_Y, CAPTION_Y = 1070, 1240
+CLIP_TEXT_Y = 420
 TITLE_SIZE, LIST_SIZE, CAPTION_SIZE = 128, 86, 124
 TEXT_WIDTH = 880
 
@@ -93,23 +93,49 @@ def group_words(words: list, most: int = 3) -> list[list]:
     return groups
 
 
+def shrink(text: str, font: str, size: int, most_lines: int, width: int) -> tuple[int, list[str]]:
+    """Wrap text at the largest size that needs no more than `most_lines`."""
+    lines = wrap(text, font, size, width)
+    while len(lines) > most_lines and size > 50:
+        size -= 6
+        lines = wrap(text, font, size, width)
+    return size, lines
+
+
+def _line(start: float, end: float, style: str, text: str, layer: int = 1) -> str:
+    return f"Dialogue: {layer},{_time(start)},{_time(end)},{style},,0,0,0,,{text}"
+
+
+def _title(title: str, total: float) -> str:
+    """The title stays on screen throughout."""
+    size, lines = shrink(_clean(title).upper(), "Anton-Regular.ttf", TITLE_SIZE, 2, 960)
+    return _line(0, total, "Title",
+                 rf"{{\pos({config.WIDTH // 2},{TITLE_Y})\fs{size}}}" + r"\N".join(lines))
+
+
+def build_clips(title: str, lines: list[tuple[float, float, str]], total: float) -> str:
+    """Overlay for a clip video: each (start, end, text) joke sits under the title."""
+    events = [_title(title, total)]
+    for start, end, text in lines:
+        if text:
+            size, wrapped = shrink(_clean(text), "Montserrat-Black.ttf", 84, 3, TEXT_WIDTH)
+            pop = r"\fscx85\fscy85\t(0,120,\fscx100\fscy100)"
+            events.append(_line(start, end, "Caption",
+                                rf"{{\an8\pos({config.WIDTH // 2},{CLIP_TEXT_Y})\fs{size}{pop}}}"
+                                + r"\N".join(wrapped), 3))
+    return HEADER + "\n".join(events) + "\n"
+
+
 def build(title: str, segments: list, total: float) -> str:
     """`segments` are pipeline.Segment objects with absolute times."""
-    events: list[str] = []
+    events: list[str] = [_title(title, total)]
 
     def add(start: float, end: float, style: str, text: str, layer: int = 1) -> None:
         if end > start:
-            events.append(f"Dialogue: {layer},{_time(start)},{_time(end)},{style},,0,0,0,,{text}")
-
-    # Title, on screen throughout
-    size, lines = TITLE_SIZE, wrap(_clean(title).upper(), "Anton-Regular.ttf", TITLE_SIZE, 960)
-    while len(lines) > 2 and size > 50:
-        size -= 6
-        lines = wrap(_clean(title).upper(), "Anton-Regular.ttf", size, 960)
-    add(0, total, "Title", rf"{{\pos({config.WIDTH // 2},{TITLE_Y})\fs{size}}}" + r"\N".join(lines))
+            events.append(_line(start, end, style, text, layer))
 
     # The ranking list: numbers from the start, names as they are revealed
-    items = [s for s in segments if s.item]
+    items = [s for s in segments if s.item and s.item.rank]
     step = min(94, 480 // max(1, len(items)))
     for segment in items:
         rank, name = segment.item.rank, _clean(segment.item.name).upper()
@@ -150,7 +176,3 @@ def build(title: str, segments: list, total: float) -> str:
                 add(word.start, end, "Caption",
                     rf"{{\pos({config.WIDTH // 2},{CAPTION_Y})\fs{size}{pop}}}{line}", 3)
     return HEADER + "\n".join(events) + "\n"
-
-
-def write(path: Path, title: str, segments: list, total: float) -> None:
-    path.write_text(build(title, segments, total), encoding="utf-8")

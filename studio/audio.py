@@ -71,6 +71,54 @@ def synth_bed(seconds: float, seed: int = 0) -> np.ndarray:
     return track / (np.abs(track).max() or 1)
 
 
+def funny_bed(seconds: float, seed: int = 0) -> np.ndarray:
+    """A sneaky pizzicato tune over an oom-pah bass, mono."""
+    rng = np.random.default_rng(seed)
+    beat = 60 / rng.choice([116, 122, 128])
+    root = rng.choice([48, 50, 53])  # MIDI note
+    track = np.zeros(int(seconds * SR) + 1)
+
+    def note(midi: float, length: float, decay: float, power: float) -> np.ndarray:
+        t = np.arange(int(length * SR)) / SR
+        freq = 440 * 2 ** ((midi - 69) / 12)
+        tone = sum(np.sin(2 * np.pi * freq * k * t) / k**power * np.exp(-t * k / decay / 4)
+                   for k in (1, 2, 3, 4, 5))
+        return tone * _env(len(t), decay) * np.minimum(1, t / 0.004)
+
+    chords = [(0, 4, 7), (0, 4, 7), (5, 9, 12), (7, 11, 14)]
+    # semitones per eighth note; None rests. The chromatic steps are the "sneaking"
+    phrases = [
+        [12, None, 11, 12, None, 7, None, None], [4, None, 3, 4, None, 7, None, None],
+        [9, None, 8, 9, None, 12, 14, None], [11, None, 10, 11, None, 7, 5, None],
+        [12, 14, 16, None, 12, None, 7, None], [17, None, 16, 14, None, 12, None, None],
+    ]
+    tune = [phrases[i] for i in (rng.integers(0, 2), 1, 2, 3, 4, 1, 5, 3)]
+    woodblock = note(88, 0.08, 0.02, 1.0)
+    for step in range(int(seconds / (beat / 2)) + 1):
+        at, bar, eighth = step * beat / 2, step // 8, step % 8
+        chord = chords[bar % 4]
+        if eighth % 4 == 0:  # oom
+            low = chord[0] if eighth == 0 else chord[2] - 12
+            _add(track, 0.62 * note(root - 12 + low, 0.4, 0.13, 1.5), at)
+        elif eighth % 4 == 2:  # pah
+            for interval in chord:
+                _add(track, 0.15 * note(root + 12 + interval, 0.2, 0.05, 1.3), at)
+        pitch = tune[bar % 8][eighth]
+        if pitch is not None:
+            _add(track, 0.42 * note(root + 12 + pitch, 0.35, 0.09, 1.1), at)
+        if eighth in (3, 7):
+            _add(track, 0.10 * woodblock, at)
+    return track / (np.abs(track).max() or 1)
+
+
+def boing() -> np.ndarray:
+    """A springy pop. It starts 0.25 s in, to line up like `reveal_hit`."""
+    t = np.arange(int(0.4 * SR)) / SR
+    pitch = 260 + 240 * np.minimum(1, t / 0.12) + 28 * np.sin(2 * np.pi * 17 * t)
+    tone = np.sin(2 * np.pi * np.cumsum(pitch) / SR) * _env(len(t), 0.1) * np.minimum(1, t / 0.005)
+    return np.concatenate([np.zeros(int(0.25 * SR)), tone])
+
+
 def reveal_hit(big: bool = False) -> np.ndarray:
     """A short riser into a low impact. The impact lands 0.25 s in."""
     rng = np.random.default_rng(3)
@@ -84,16 +132,17 @@ def reveal_hit(big: bool = False) -> np.ndarray:
     return sound
 
 
-def pick_track() -> Path | None:
-    """A user track from music/, but only if its licence is written down."""
+def pick_track(mood: str = "tense") -> tuple[Path, str] | None:
+    """A user track from music/ and its credit line, but only if its licence is
+    written down. A track with no `mood` suits every video."""
     library = config.MUSIC_DIR / "music_library.json"
     try:
         entries = json.loads(library.read_text(encoding="utf-8")).get("music_files", [])
     except (OSError, ValueError):
         return None
     usable = [
-        path for entry in entries
-        if entry.get("license") and (path := config.MUSIC_DIR / entry.get("filename", "")).is_file()
+        (path, entry.get("credit", "")) for entry in entries
+        if entry.get("license") and entry.get("mood", mood) == mood and (path := config.MUSIC_DIR / entry.get("filename", "")).is_file()
     ]
     return random.choice(usable) if usable else None
 
@@ -111,35 +160,66 @@ def _duck(segments: list, samples: int) -> np.ndarray:
     return ((total[window:] - total[:-window]) / window)[window // 2: window // 2 + samples]
 
 
-def mix(segments: list, total: float, out: Path, seed: int = 0) -> str:
-    """Write the full soundtrack and return where the music came from."""
+def _level(sound: np.ndarray, target: float) -> np.ndarray:
+    """Scale to a loudness, ignoring silent stretches."""
+    loud = sound[np.abs(sound) > 0.01]
+    return sound * target / np.sqrt(np.mean(loud**2)) if len(loud) else sound
+
+
+def _music(total: float, mood: str, seed: int) -> tuple[np.ndarray, str, str]:
+    """Music at background level, with its name and credit."""
+    samples = round(total * SR)
+    track = pick_track(mood)
+    if track:
+        path, credit = track
+        music = media.read_audio(path)[:, 0].astype(float)
+        music, name = np.tile(music, samples // len(music) + 1), path.name
+    else:
+        music = (funny_bed if mood == "funny" else synth_bed)(total, seed)
+        name, credit = "original (synthesised)", ""
+    music = music[:samples]
+    music *= 0.075 / (np.sqrt(np.mean(music**2)) or 1)
+    fade = min(samples, int(0.5 * SR))
+    music[-fade:] *= np.linspace(1, 0, fade)
+    log.info("Music: %s", name)
+    return music, name, credit
+
+
+def _write(out: Path, sound: np.ndarray) -> None:
+    media.write_wav(out, np.repeat(np.tanh(sound)[:, None], 2, axis=1))
+
+
+def mix_clips(sounds: list[tuple[float, np.ndarray]], total: float, out: Path, seed: int = 0) -> tuple[str, str]:
+    """Funny music under each clip's own sound, given (start, samples) pairs."""
+    music, name, credit = _music(total, "funny", seed)
+    mixed = music * 1.3
+    edge = int(0.02 * SR)
+    for index, (start, sound) in enumerate(sounds):
+        sound = np.clip(_level(sound.astype(float), 0.11), -0.8, 0.8)
+        if len(sound) > 2 * edge:  # no clicks where the cut falls
+            sound[:edge] *= np.linspace(0, 1, edge)
+            sound[-edge:] *= np.linspace(1, 0, edge)
+        _add(mixed, sound, start)
+        if index:
+            _add(mixed, 0.12 * boing(), start - 0.25)
+    _write(out, mixed)
+    return name, credit
+
+
+def mix(segments: list, total: float, out: Path, seed: int = 0, mood: str = "tense") -> tuple[str, str]:
+    """Write the full soundtrack; returns the music's name and credit."""
     samples = round(total * SR)
     voice = np.zeros(samples)
     for segment in segments:
         _add(voice, segment.audio, segment.start)
-    rms = np.sqrt(np.mean(voice[np.abs(voice) > 0.01] ** 2)) if np.any(np.abs(voice) > 0.01) else 1
-    voice *= 0.16 / rms
-
-    track = pick_track()
-    if track:
-        music = media.read_audio(track)[:, 0].astype(float)
-        music = np.tile(music, samples // len(music) + 1)
-        music_name = track.name
-    else:
-        music = synth_bed(total, seed)
-        music_name = "original (synthesised)"
-    music = music[:samples]
-    music *= 0.075 / (np.sqrt(np.mean(music**2)) or 1)
+    voice = _level(voice, 0.16)
+    music, name, credit = _music(total, mood, seed)
     music *= _duck(segments, samples)
-    fade = min(samples, int(0.5 * SR))
-    music[-fade:] *= np.linspace(1, 0, fade)
 
     effects = np.zeros(samples)
     for segment in segments:
-        if segment.item:
-            _add(effects, 0.3 * reveal_hit(segment.item.rank == 1), max(0, segment.start - 0.25))
-
-    mono = np.tanh(voice + music + effects)
-    media.write_wav(out, np.repeat(mono[:, None], 2, axis=1))
-    log.info("Music: %s", music_name)
-    return music_name
+        if segment.item and segment.item.rank:
+            hit = 0.16 * boing() if mood == "funny" else 0.3 * reveal_hit(segment.item.rank == 1)
+            _add(effects, hit, max(0, segment.start - 0.25))
+    _write(out, voice + music + effects)
+    return name, credit

@@ -16,6 +16,7 @@ from .script import Item, ask_llm
 
 log = logging.getLogger(__name__)
 SEARCH_URL = "https://api.pexels.com/videos/search"
+VIDEO_URL = "https://api.pexels.com/videos/videos"
 
 
 @dataclass
@@ -31,7 +32,7 @@ def _words(text: str) -> set[str]:
     return {w[:-1] if w.endswith("s") and not w.endswith("ss") else w for w in found}
 
 
-def _describe(video: dict) -> str:
+def describe(video: dict) -> str:
     """Pexels puts a clip's description in its URL and nowhere else."""
     slug = video.get("url", "").rstrip("/").rsplit("/", 1)[-1]
     return re.sub(r"-?\d+$", "", slug).replace("-", " ")
@@ -40,7 +41,7 @@ def _describe(video: dict) -> str:
 def relevance(query: str, video: dict) -> float:
     """0-1: share of the query's words that appear in the clip's own description."""
     wanted = _words(query)
-    return len(wanted & _words(_describe(video))) / len(wanted) if wanted else 0.0
+    return len(wanted & _words(describe(video))) / len(wanted) if wanted else 0.0
 
 
 def best_file(video: dict) -> dict | None:
@@ -80,10 +81,10 @@ def judge(item: Item, videos: list[dict]) -> list[dict] | None:
         return []
     if not config.setting("GROQ_API_KEY"):
         return None
-    listing = "\n".join(f"{v['id']}: {_describe(v)}" for v in videos)
+    listing = "\n".join(f"{v['id']}: {describe(v)}" for v in videos)
     prompt = JUDGE.format(name=item.name, narration=item.narration, clips=listing)
     try:
-        answer = json.loads(ask_llm([{"role": "user", "content": prompt}], temperature=0))
+        answer = json.loads(ask_llm([{"role": "user", "content": prompt}], temperature=0, max_tokens=1500))
         ids = [int(number) for number in answer["ids"]]
     except (StudioError, ValueError, KeyError, TypeError) as error:
         log.warning("  couldn't judge the footage (%s); matching by keywords", error)
@@ -122,12 +123,18 @@ class PexelsFootage:
         )
         return response.json().get("videos", [])
 
+    def get(self, number: int) -> dict:
+        return self._get(f"{VIDEO_URL}/{number}", headers={"Authorization": self.key}).json()
+
     def clips(self, item: Item, wanted: int) -> list[Clip]:
         """Up to `wanted` different clips, best first, never reused in a video.
 
         Returns fewer rather than pad with footage of something else: another
         moment of a good clip beats an unrelated one.
         """
+        if item.clip_ids:
+            chosen = [self.get(number) for number in item.clip_ids]
+            return self._take(item, chosen, wanted)
         candidates: dict[int, tuple[float, dict]] = {}
         for order, query in enumerate(item.queries):
             for video in self.search(query):
@@ -144,7 +151,9 @@ class PexelsFootage:
         if not chosen and ranked:
             log.warning("  no footage really shows %s: check this item by eye", item.name)
             chosen = [ranked[0][1]]
+        return self._take(item, chosen, wanted)
 
+    def _take(self, item: Item, chosen: list[dict], wanted: int) -> list[Clip]:
         clips: list[Clip] = []
         for video in chosen:
             if len(clips) == wanted:

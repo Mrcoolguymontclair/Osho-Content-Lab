@@ -57,10 +57,10 @@ def test_the_judge_overrules_keywords(monkeypatch):
     videos = [video(1, "uncooked-shrimps"), video(2, "mantis-shrimp"), video(3, "praying-mantis")]
     seen = []
     monkeypatch.setattr(footage, "ask_llm",
-                        lambda m, temperature: seen.append(m[0]["content"]) or '{"ids": [2, 99, "2"]}')
+                        lambda m, **options: seen.append(m[0]["content"]) or '{"ids": [2, 99, "2"]}')
     assert footage.judge(SHARK, videos) == [videos[1]]  # unknown and repeated ids dropped
     assert "1: uncooked shrimps" in seen[0]
-    monkeypatch.setattr(footage, "ask_llm", lambda m, temperature: "not json")
+    monkeypatch.setattr(footage, "ask_llm", lambda m, **options: "not json")
     assert footage.judge(SHARK, videos) is None
 
 

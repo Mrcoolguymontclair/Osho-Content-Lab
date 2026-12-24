@@ -1,7 +1,7 @@
 # Osho Content Lab
 
-Makes narrated countdown videos for YouTube Shorts. Give it a topic; it writes the
-script, records the voice, finds footage, and renders a captioned 1080x1920 video.
+Makes YouTube Shorts: animal comedy, funny-clip videos and factual countdowns. It writes
+the script, records the voice, finds footage, and renders a captioned 1080x1920 video.
 
 ## Setup
 
@@ -21,19 +21,40 @@ An existing `.streamlit/secrets.toml` works too.
 
 ## Use
 
-```bash
-python make_video.py "deadliest roads in the world"
-```
+| Format | Command |
+|---|---|
+| Animal joke ranking | `python make_video.py --format jokes "how they'd do as your landlord"` |
+| Animal monologue | `python make_video.py --format monologue goose` |
+| Funny clips with music | `python make_video.py --format clips "Animals With No Plan"` |
+| Factual countdown | `python make_video.py "deadliest roads in the world"` |
 
-Better: write the script first, check its facts, edit it, then render it.
+Leave out the premise or the animal and the comedy formats pick their own.
+
+**Read the script before you render it.** The writer is hit and miss, and gets facts wrong.
+`--script-only` saves a draft to edit; comedy drafts include the unused jokes to swap in.
 
 ```bash
-python make_video.py "deadliest roads in the world" --script-only
+python make_video.py --format jokes --script-only
 python make_video.py --script output/drafts/the-title.json
 ```
 
-Each video gets a folder in `output/` with the video, its script, and a manifest
-listing the footage used and who filmed it.
+### The funny clip library
+
+These videos use your own library, because stock sites have almost no funny moments. Only
+add clips you filmed or have permission to use; the tool won't take one without that record.
+
+```bash
+python clips.py add dog.mov --by "Sam" --permission "Sam said yes by text, 3 Jan" \
+    --start 2 --end 7 --rating 4 --caption "He has done this every day since March"
+python clips.py list
+```
+
+A video takes the best unused clips, about 28 seconds in total, and ends on the best one.
+Write a joke caption for each: YouTube doesn't pay for compilations that add nothing.
+The library lives in `clips/`, which git ignores, so back it up yourself.
+
+Each video gets a folder in `output/` with the video, its script if it has one, a
+`description.txt` with the credits to paste into YouTube, and a manifest of the footage used.
 
 ## How it works
 
@@ -41,7 +62,9 @@ listing the footage used and who filmed it.
 
 | File | Job |
 |---|---|
-| `script.py` | Writes the script with an LLM; rejects and retries bad ones |
+| `script.py` | The script format; writes factual ones with an LLM and rejects bad ones |
+| `comedy.py` | Finds clips first, drafts several jokes for each, keeps the best |
+| `clips.py` | The funny clip library and the videos cut from it |
 | `voice.py` | Narration with a timestamp for every word |
 | `footage.py` | Finds Pexels clips; an LLM keeps only those whose description fits the subject |
 | `pipeline.py` | Sets all timing from the narration, cuts and renders |
@@ -52,16 +75,21 @@ listing the footage used and who filmed it.
 
 Run the tests with `pytest`. They render real videos, so they take about a minute.
 
+Groq's free tier is slow for comedy: expect to wait a minute or two for a script.
+
 ## Roadmap
 
 1. ~~Clean up~~ done
 2. ~~Video maker~~ done, and run against the live Groq, Pexels and Edge TTS services
-3. Content: pick a niche, check facts against sources, check footage by looking at it
+3. Formats, in this order:
+   - ~~Animal joke rankings, animal monologues, funny clip library~~ built
+   - Factual countdowns: work, but still need facts checked against sources
+   - Maybe later: fake nature documentaries, quizzes with on-screen timers
 4. Publishing: approve videos in a dashboard, upload as private first, about one a day
 5. Learning from real YouTube retention data
 6. Automation, once the videos are good
 
-**Idea to explore:** a funnier genre that could be easier to automate, because it
-doesn't depend on facts being accurate. Example: https://www.youtube.com/shorts/bsVvbcmulj8
+Before publishing, check two things with Google: whether uploads from this API project are
+locked to private until it's audited, and whether its sign-in expires every 7 days.
 
 Uploading is not connected yet. `old/` holds the first version's code for it.

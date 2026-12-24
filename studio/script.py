@@ -5,7 +5,7 @@ import json
 import logging
 import re
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import requests
@@ -17,27 +17,31 @@ log = logging.getLogger(__name__)
 
 MAX_HOOK_WORDS = 18
 MAX_NAME_CHARS = 26
-NARRATION_WORDS = (10, 32)
+# format -> allowed narration length in words
+FORMATS = {"ranking": (10, 32), "joke_ranking": (4, 15), "monologue": (3, 18)}
 
 
 @dataclass
 class Item:
-    rank: int
+    rank: int | None  # None when the format has no countdown
     name: str
     narration: str
-    queries: list[str]
+    queries: list[str] = field(default_factory=list)
+    clip_ids: list[int] = field(default_factory=list)  # exact Pexels clips, tried first
 
     @property
     def intro(self) -> str:
         """Spoken over the reveal card; everything after it gets captions."""
-        return f"Number {self.rank}, {self.name}."
+        return f"Number {self.rank}, {self.name}." if self.rank else ""
 
 
 @dataclass
 class Script:
     title: str
     hook: str
-    items: list[Item]  # in playing order: highest number first, 1 last
+    items: list[Item]  # in playing order; a countdown ends at 1
+    format: str = "ranking"
+    outro: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -48,60 +52,70 @@ def parse_script(data: dict, count: int | None = None) -> Script:
     problems: list[str] = []
     if not isinstance(data, dict):
         raise ValueError("the script must be a JSON object")
+    kind = data.get("format") or "ranking"
+    if kind not in FORMATS:
+        raise ValueError(f"unknown format '{kind}'; use one of {', '.join(FORMATS)}")
+    ranked = kind != "monologue"
 
-    def text(source: dict, key: str, where: str) -> str:
+    def text(source: dict, key: str, where: str, required: bool = True) -> str:
         value = source.get(key)
         if not isinstance(value, str) or not value.strip():
-            problems.append(f"{where} is missing '{key}'")
+            if required:
+                problems.append(f"{where} is missing '{key}'")
             return ""
         return re.sub(r"\s+", " ", value).strip()
 
     title = text(data, "title", "script")
-    hook = text(data, "hook", "script")
+    hook = text(data, "hook", "script", required=ranked)
+    outro = text(data, "outro", "script", required=False)
     if len(title) > 60:
         problems.append("title is longer than 60 characters")
-    if len(hook.split()) > MAX_HOOK_WORDS:
-        problems.append(f"hook is longer than {MAX_HOOK_WORDS} words")
+    for label, line in (("hook", hook), ("outro", outro)):
+        if len(line.split()) > MAX_HOOK_WORDS:
+            problems.append(f"{label} is longer than {MAX_HOOK_WORDS} words")
 
     raw_items = data.get("items")
     if not isinstance(raw_items, list) or not raw_items:
         raise ValueError("; ".join(problems + ["script has no 'items' list"]))
 
     items: list[Item] = []
+    low, high = FORMATS[kind]
     for position, raw in enumerate(raw_items, 1):
         where = f"item {position}"
         if not isinstance(raw, dict):
             problems.append(f"{where} is not an object")
             continue
-        try:
-            rank = int(raw.get("rank"))
-        except (TypeError, ValueError):
-            problems.append(f"{where} has no numeric 'rank'")
-            continue
-        name = text(raw, "name", where)
+        rank = None
+        if ranked:
+            try:
+                rank = int(raw.get("rank"))
+            except (TypeError, ValueError):
+                problems.append(f"{where} has no numeric 'rank'")
+                continue
+        name = text(raw, "name", where, required=ranked)
         narration = text(raw, "narration", where)
-        queries = raw.get("queries")
-        if not isinstance(queries, list):
-            queries = []
+        queries = raw.get("queries") if isinstance(raw.get("queries"), list) else []
         queries = [q.strip() for q in queries if isinstance(q, str) and q.strip()]
-        if not queries:
-            problems.append(f"{where} has no footage 'queries'")
+        clip_ids = raw.get("clip_ids") if isinstance(raw.get("clip_ids"), list) else []
+        clip_ids = [c for c in clip_ids if isinstance(c, int)]
+        if not queries and not clip_ids:
+            problems.append(f"{where} has no footage 'queries' or 'clip_ids'")
         if len(name) > MAX_NAME_CHARS:
             problems.append(f"{where} name is longer than {MAX_NAME_CHARS} characters")
-        low, high = NARRATION_WORDS
         if not low <= len(narration.split()) <= high:
-            problems.append(f"{where} narration must be {low}-{high} words")
-        items.append(Item(rank, name, narration, queries))
+            problems.append(f"{where} narration must be {low}-{high} words, not {len(narration.split())}")
+        items.append(Item(rank, name, narration, queries, clip_ids))
 
-    items.sort(key=lambda item: -item.rank)
-    expected = list(range(count or len(raw_items), 0, -1))
-    if [item.rank for item in items] != expected:
-        problems.append(f"ranks must be exactly {expected}")
-    if len({item.name.lower() for item in items}) != len(items):
-        problems.append("two items have the same name")
+    if ranked:
+        items.sort(key=lambda item: -item.rank)
+        expected = list(range(count or len(raw_items), 0, -1))
+        if [item.rank for item in items] != expected:
+            problems.append(f"ranks must be exactly {expected}")
+        if len({item.name.lower() for item in items}) != len(items):
+            problems.append("two items have the same name")
     if problems:
         raise ValueError("; ".join(problems))
-    return Script(title, hook, items)
+    return Script(title, hook, items, kind, outro)
 
 
 def load_script(path: Path) -> Script:
@@ -134,17 +148,18 @@ Return only JSON:
             "narration": "...", "queries": ["...", "...", "..."]}}]}}"""
 
 
-def ask_llm(messages: list[dict], temperature: float = 0.8) -> str:
+def ask_llm(messages: list[dict], temperature: float = 0.8, max_tokens: int = 4000,
+            model: str = "") -> str:
     key = config.require_key("GROQ_API_KEY", "https://console.groq.com/keys")
     body = {
-        "model": config.setting("LLM_MODEL", config.LLM_MODEL),
+        "model": model or config.setting("LLM_MODEL", config.LLM_MODEL),
         "messages": messages,
         "temperature": temperature,
-        "max_completion_tokens": 6000,
+        "max_completion_tokens": max_tokens,
         "response_format": {"type": "json_object"},
     }
     detail = ""
-    for attempt in range(4):
+    for attempt in range(6):
         try:
             response = requests.post(
                 config.LLM_URL,
@@ -167,7 +182,8 @@ def ask_llm(messages: list[dict], temperature: float = 0.8) -> str:
             wait = 2**attempt
         if wait > 60:
             break
-        time.sleep(wait)
+        log.info("  Groq is busy or at its free limit, waiting %.0fs", wait)
+        time.sleep(wait + 0.5)
     raise StudioError(f"Groq failed. {detail}")
 
 

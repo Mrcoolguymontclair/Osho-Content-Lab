@@ -65,7 +65,7 @@ def test_only_music_with_a_recorded_licence_is_used():
     assert audio.pick_track() is None
     library.write_text(json.dumps(
         {"music_files": [{"filename": "hit.mp3"}, {"filename": "free.mp3", "license": "CC0"}]}))
-    assert audio.pick_track().name == "free.mp3"
+    assert audio.pick_track()[0].name == "free.mp3"
 
 
 def test_edge_voice_reads_word_timings_and_retries(monkeypatch, tmp_path):

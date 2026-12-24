@@ -9,6 +9,7 @@ FONTS_DIR = Path(__file__).resolve().parent / "fonts"
 OUTPUT_DIR = ROOT / "output"
 CACHE_DIR = ROOT / "cache"
 MUSIC_DIR = ROOT / "music"
+CLIPS_DIR = ROOT / "clips"
 
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 SAMPLE_RATE = 48000
@@ -17,11 +18,20 @@ MAX_SECONDS = 60.0
 SHOT_SECONDS = 2.6        # target length of one shot inside an item
 HOOK_SHOT_SECONDS = 1.1   # the hook cuts faster
 SEGMENT_GAP = 0.28        # breath between narration segments
+JOKE_SHOT_SECONDS = 4.0   # a joke needs time to look at the animal
+JOKE_GAP = 0.45           # and a beat of silence to land
+CLIPS_TARGET_SECONDS = 28.0
 
 LLM_URL = "https://api.groq.com/openai/v1/chat/completions"
 LLM_MODEL = "openai/gpt-oss-120b"
+COMEDY_MODEL = "qwen/qwen3.8-27b"  # drier and less repetitive than LLM_MODEL
 VOICE = "en-US-ChristopherNeural"
 VOICE_RATE = "+12%"
+# Comedy reads better drier, with room for pauses; an animal gets a different voice from the narrator
+FORMAT_VOICES = {
+    "joke_ranking": ("en-US-ChristopherNeural", "+14%"),
+    "monologue": ("en-GB-RyanNeural", "+6%"),
+}
 
 
 class StudioError(RuntimeError):

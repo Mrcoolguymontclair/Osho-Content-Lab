@@ -62,13 +62,17 @@ class Shot:
     clip: Clip
     offset: float
     frames: int
-    zoom: float
+    zoom: float = 1.0
+    whole: bool = False  # show the full frame over a blurred copy, not cropped to fill
 
 
 def record(script: Script, voice, work: Path) -> list[Segment]:
     """Narrate each part, trim its silence, and lay the parts end to end."""
-    parts: list[tuple[Item | None, str]] = [(None, script.hook)]
-    parts += [(item, f"{item.intro} {item.narration}") for item in script.items]
+    parts: list[tuple[Item | None, str]] = [(None, script.hook)] if script.hook else []
+    parts += [(item, f"{item.intro} {item.narration}".strip()) for item in script.items]
+    if script.outro:
+        parts.append((None, script.outro))
+    gap = config.SEGMENT_GAP if script.format == "ranking" else config.JOKE_GAP
     segments: list[Segment] = []
     frame = 0
     for index, (item, text) in enumerate(parts):
@@ -78,14 +82,14 @@ def record(script: Script, voice, work: Path) -> list[Segment]:
         samples = media.read_audio(speech.path)[:, 0]
         cut = max(0.0, speech.words[0].start - 0.04)
         stop = min(len(samples) / SAMPLE_RATE, speech.words[-1].end + 0.12)
-        frames = math.ceil((stop - cut + config.SEGMENT_GAP) * FPS)
+        frames = math.ceil((stop - cut + gap) * FPS)
         shift = frame / FPS - cut
         segments.append(Segment(
             item=item,
             audio=samples[int(cut * SAMPLE_RATE): int(stop * SAMPLE_RATE)],
             words=[Word(w.text, w.start + shift, w.end + shift) for w in speech.words],
             frames=frames,
-            intro_words=count_intro_words(speech.words, item.intro) if item else 0,
+            intro_words=count_intro_words(speech.words, item.intro) if item and item.intro else 0,
             first_frame=frame,
         ))
         frame += frames
@@ -117,18 +121,21 @@ def plan_shots(clips: list[Clip], lengths: list[int]) -> list[Shot]:
     return shots
 
 
-def choose_footage(segments: list[Segment], footage) -> list[Shot]:
+def choose_footage(segments: list[Segment], footage, shot_seconds: float = config.SHOT_SECONDS) -> list[Shot]:
     items = [s for s in segments if s.item]
     planned: dict[int, list[Shot]] = {}
     for segment in items:
-        log.info("Footage for #%d %s", segment.item.rank, segment.item.name)
-        lengths = split_frames(segment.frames, config.SHOT_SECONDS)
+        log.info("Footage: %s", segment.item.name or segment.item.narration)
+        lengths = split_frames(segment.frames, shot_seconds)
         segment.clips = footage.clips(segment.item, len(lengths))
         planned[id(segment)] = plan_shots(segment.clips, lengths)
     shots: list[Shot] = []
     for segment in segments:
         if segment.item:
             shots += planned[id(segment)]
+        elif segment is not segments[0]:  # the outro calls back to the first item
+            segment.clips = items[0].clips
+            shots += plan_shots(segment.clips[:1], [segment.frames])
         else:
             # Tease the countdown in quick cuts, without giving away #1
             teasers = [s.clips[-1] for s in reversed(items) if s.item.rank != 1]
@@ -142,11 +149,16 @@ def choose_footage(segments: list[Segment], footage) -> list[Shot]:
 def render_shot(shot: Shot, path: Path) -> None:
     width, height = (2 * round(x * shot.zoom / 2) for x in (WIDTH, HEIGHT))
     loop = ["-stream_loop", "-1"] if shot.clip.seconds < shot.offset + shot.frames / FPS + 0.1 else []
+    fill = (f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=bicubic,"
+            f"crop={WIDTH}:{HEIGHT},setsar=1")
+    if shot.whole:
+        fill = (f"split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,"
+                f"gblur=12,eq=brightness=-0.12,scale={WIDTH}:{HEIGHT},setsar=1[back];"
+                f"[b]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease:flags=bicubic,"
+                "setsar=1[front];[back][front]overlay=(W-w)/2:(H-h)/2")
     media.ffmpeg(
         *loop, "-ss", f"{shot.offset:.3f}", "-i", shot.clip.path.resolve(),
-        "-vf",
-        f"fps={FPS},scale={width}:{height}:force_original_aspect_ratio=increase:flags=bicubic,"
-        f"crop={WIDTH}:{HEIGHT},setsar=1,eq=contrast=1.05:saturation=1.12,format=yuv420p",
+        "-vf", f"fps={FPS},{fill},eq=contrast=1.05:saturation=1.12,format=yuv420p",
         "-frames:v", shot.frames, "-an",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-video_track_timescale", "15360",
         path,
@@ -174,11 +186,36 @@ def assemble(shots: list[Shot], ass: Path, soundtrack: Path, total: float, work:
     return problems
 
 
-def make_video(script: Script, voice, footage, out_dir: Path | None = None) -> Path:
-    """Render `script`. Returns the video path; raises StudioError if it isn't good."""
-    slug = re.sub(r"[^a-z0-9]+", "-", script.title.lower()).strip("-")[:50] or "video"
+def new_folder(title: str, out_dir: Path | None = None) -> Path:
+    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:50] or "video"
     folder = Path(out_dir or config.OUTPUT_DIR) / f"{time.strftime('%Y%m%d-%H%M%S')}-{slug}"
     folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
+def finish(folder: Path, title: str, total: float, problems: list[str], music: tuple[str, str],
+           credits: dict[str, str], **details) -> Path:
+    """Inspect the video, write its manifest and description, raise if it isn't good."""
+    video = folder / "video.mp4"
+    problems = problems + check.inspect(video, total)
+    name, credit = music
+    (folder / "manifest.json").write_text(json.dumps({
+        "title": title, "seconds": round(total, 2), "music": name,
+        "footage": [{"url": url, "by": by} for url, by in credits.items()],
+        "problems": problems, **details,
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+    people = ", ".join(dict.fromkeys(by for by in credits.values() if by))
+    lines = [title, ""] + ([f"Clips: {people}"] if people else []) + ([f"Music: {credit}"] if credit else [])
+    (folder / "description.txt").write_text("\n".join(lines).strip() + "\n", encoding="utf-8")
+    if problems:
+        raise StudioError(f"{video} was rendered but failed checks: {'; '.join(problems)}")
+    return video
+
+
+def make_video(script: Script, voice, footage, out_dir: Path | None = None) -> Path:
+    """Render `script`. Returns the video path; raises StudioError if it isn't good."""
+    folder = new_folder(script.title, out_dir)
+    funny = script.format != "ranking"
     (folder / "script.json").write_text(
         json.dumps(script.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8"
     )
@@ -187,26 +224,19 @@ def make_video(script: Script, voice, footage, out_dir: Path | None = None) -> P
         log.info("Recording narration")
         segments = record(script, voice, work)
         total = segments[-1].end
-        shots = choose_footage(segments, footage)
-        captions.write(work / "overlay.ass", script.title, segments, total)
-        music = audio.mix(segments, total, work / "sound.wav", seed=len(script.hook))
+        shots = choose_footage(
+            segments, footage, config.JOKE_SHOT_SECONDS if funny else config.SHOT_SECONDS)
+        (work / "overlay.ass").write_text(
+            captions.build(script.title, segments, total), encoding="utf-8")
+        music = audio.mix(segments, total, work / "sound.wav", seed=len(script.title),
+                          mood="funny" if funny else "tense")
         log.info("Rendering %.1fs from %d shots", total, len(shots))
-        video = folder / "video.mp4"
-        problems = assemble(shots, work / "overlay.ass", work / "sound.wav", total, work, video)
+        problems = assemble(shots, work / "overlay.ass", work / "sound.wav", total, work,
+                            folder / "video.mp4")
 
-    problems += check.inspect(video, total)
     credits = {c.source: c.credit for s in segments for c in s.clips}
-    (folder / "manifest.json").write_text(json.dumps({
-        "title": script.title,
-        "items": [item.name for item in script.items],
-        "seconds": round(total, 2),
-        "music": music,
-        "footage": [{"url": url, "by": by} for url, by in credits.items()],
-        "problems": problems,
-    }, indent=2, ensure_ascii=False), encoding="utf-8")
-    if problems:
-        raise StudioError(f"{video} was rendered but failed checks: {'; '.join(problems)}")
-    return video
+    return finish(folder, script.title, total, problems, music, credits, format=script.format,
+                  items=[item.name for item in script.items if item.name])
 
 
 def past_titles(out_dir: Path | None = None) -> list[str]:
@@ -215,7 +245,8 @@ def past_titles(out_dir: Path | None = None) -> list[str]:
     for path in sorted(Path(out_dir or config.OUTPUT_DIR).glob("*/manifest.json"), reverse=True):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-            found.append(f"{data['title']} ({', '.join(data['items'])})")
+            names = ", ".join(data["items"])
+            found.append(f"{data['title']} ({names})" if names else data["title"])
         except (OSError, ValueError, KeyError):
             continue
     return found
