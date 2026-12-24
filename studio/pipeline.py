@@ -1,0 +1,217 @@
+"""Topic in, finished Short out.
+
+The narration is recorded first and every other length is derived from it, in
+whole frames, so picture, captions and voice cannot drift apart.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import math
+import re
+import shutil
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+from . import audio, captions, check, config, media
+from .config import FPS, HEIGHT, SAMPLE_RATE, WIDTH, StudioError
+from .footage import Clip
+from .script import Item, Script
+from .voice import Word, count_intro_words
+
+log = logging.getLogger(__name__)
+
+
+@dataclass
+class Segment:
+    item: Item | None  # None for the hook
+    audio: np.ndarray
+    words: list[Word]
+    frames: int
+    intro_words: int = 0
+    first_frame: int = 0
+    clips: list[Clip] = field(default_factory=list)
+
+    @property
+    def start(self) -> float:
+        return self.first_frame / FPS
+
+    @property
+    def end(self) -> float:
+        return (self.first_frame + self.frames) / FPS
+
+    @property
+    def caption_words(self) -> list[Word]:
+        return self.words[self.intro_words:]
+
+    @property
+    def intro_end(self) -> float:
+        """When the reveal card gives way to the captions."""
+        if self.intro_words < len(self.words):
+            return self.words[self.intro_words].start
+        return self.end
+
+
+@dataclass
+class Shot:
+    clip: Clip
+    offset: float
+    frames: int
+    zoom: float
+
+
+def record(script: Script, voice, work: Path) -> list[Segment]:
+    """Narrate each part, trim its silence, and lay the parts end to end."""
+    parts: list[tuple[Item | None, str]] = [(None, script.hook)]
+    parts += [(item, f"{item.intro} {item.narration}") for item in script.items]
+    segments: list[Segment] = []
+    frame = 0
+    for index, (item, text) in enumerate(parts):
+        speech = voice.speak(text, work / f"voice_{index}.mp3")
+        if not speech.words:
+            raise StudioError("The voice returned no word timings")
+        samples = media.read_audio(speech.path)[:, 0]
+        cut = max(0.0, speech.words[0].start - 0.04)
+        stop = min(len(samples) / SAMPLE_RATE, speech.words[-1].end + 0.12)
+        frames = math.ceil((stop - cut + config.SEGMENT_GAP) * FPS)
+        shift = frame / FPS - cut
+        segments.append(Segment(
+            item=item,
+            audio=samples[int(cut * SAMPLE_RATE): int(stop * SAMPLE_RATE)],
+            words=[Word(w.text, w.start + shift, w.end + shift) for w in speech.words],
+            frames=frames,
+            intro_words=count_intro_words(speech.words, item.intro) if item else 0,
+            first_frame=frame,
+        ))
+        frame += frames
+    if frame / FPS > config.MAX_SECONDS:
+        raise StudioError(
+            f"The narration runs {frame / FPS:.0f}s; the limit is {config.MAX_SECONDS:.0f}s. "
+            "Shorten the script or use fewer items."
+        )
+    return segments
+
+
+def split_frames(frames: int, target_seconds: float) -> list[int]:
+    count = max(1, round(frames / FPS / target_seconds))
+    edges = [round(frames * i / count) for i in range(count + 1)]
+    return [b - a for a, b in zip(edges, edges[1:])]
+
+
+def plan_shots(clips: list[Clip], lengths: list[int]) -> list[Shot]:
+    """Cycle through the clips; a repeated clip shows a later part, punched in."""
+    shots = []
+    uses = math.ceil(len(lengths) / len(clips))
+    for i, frames in enumerate(lengths):
+        clip, use = clips[i % len(clips)], i // len(clips)
+        spare = max(0.0, clip.seconds - frames / FPS - 0.1)
+        # skip a slow first moment when there is footage to spare
+        lead = min(0.4, spare) if uses == 1 else 0.0
+        offset = lead + (spare * use / (uses - 1) if uses > 1 else 0.0)
+        shots.append(Shot(clip, offset, frames, 1.0 + 0.14 * (use % 2)))
+    return shots
+
+
+def choose_footage(segments: list[Segment], footage) -> list[Shot]:
+    items = [s for s in segments if s.item]
+    planned: dict[int, list[Shot]] = {}
+    for segment in items:
+        log.info("Footage for #%d %s", segment.item.rank, segment.item.name)
+        lengths = split_frames(segment.frames, config.SHOT_SECONDS)
+        segment.clips = footage.clips(segment.item.queries, len(lengths))
+        planned[id(segment)] = plan_shots(segment.clips, lengths)
+    shots: list[Shot] = []
+    for segment in segments:
+        if segment.item:
+            shots += planned[id(segment)]
+        else:
+            # Tease the countdown in quick cuts, without giving away #1
+            teasers = [s.clips[-1] for s in reversed(items) if s.item.rank != 1]
+            segment.clips = teasers or items[0].clips
+            shots += plan_shots(
+                segment.clips, split_frames(segment.frames, config.HOOK_SHOT_SECONDS)
+            )
+    return shots
+
+
+def render_shot(shot: Shot, path: Path) -> None:
+    width, height = (2 * round(x * shot.zoom / 2) for x in (WIDTH, HEIGHT))
+    loop = ["-stream_loop", "-1"] if shot.clip.seconds < shot.offset + shot.frames / FPS + 0.1 else []
+    media.ffmpeg(
+        *loop, "-ss", f"{shot.offset:.3f}", "-i", shot.clip.path.resolve(),
+        "-vf",
+        f"fps={FPS},scale={width}:{height}:force_original_aspect_ratio=increase:flags=bicubic,"
+        f"crop={WIDTH}:{HEIGHT},setsar=1,eq=contrast=1.05:saturation=1.12,format=yuv420p",
+        "-frames:v", shot.frames, "-an",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-video_track_timescale", "15360",
+        path,
+    )
+
+
+def assemble(shots: list[Shot], ass: Path, soundtrack: Path, total: float, work: Path, out: Path) -> None:
+    paths = [work / f"shot_{i:03d}.mp4" for i in range(len(shots))]
+    with ThreadPoolExecutor(2) as pool:  # each ffmpeg is itself multi-threaded
+        list(pool.map(render_shot, shots, paths))
+    (work / "shots.txt").write_text("".join(f"file '{p.name}'\n" for p in paths), encoding="utf-8")
+    shutil.copytree(config.FONTS_DIR, work / "fonts", dirs_exist_ok=True)
+    # Run inside `work` with bare names: no path escaping inside filters
+    media.ffmpeg(
+        "-f", "concat", "-safe", "0", "-i", "shots.txt", "-i", soundtrack.name,
+        "-vf", f"ass={ass.name}:fontsdir=fonts",
+        "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SAMPLE_RATE}",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-profile:v", "high",
+        "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart",
+        out.resolve(), cwd=work,
+    )
+
+
+def make_video(script: Script, voice, footage, out_dir: Path | None = None) -> Path:
+    """Render `script`. Returns the video path; raises StudioError if it isn't good."""
+    slug = re.sub(r"[^a-z0-9]+", "-", script.title.lower()).strip("-")[:50] or "video"
+    folder = Path(out_dir or config.OUTPUT_DIR) / f"{time.strftime('%Y%m%d-%H%M%S')}-{slug}"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "script.json").write_text(
+        json.dumps(script.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    with tempfile.TemporaryDirectory(prefix="studio_") as temp:
+        work = Path(temp)
+        log.info("Recording narration")
+        segments = record(script, voice, work)
+        total = segments[-1].end
+        shots = choose_footage(segments, footage)
+        captions.write(work / "overlay.ass", script.title, segments, total)
+        music = audio.mix(segments, total, work / "sound.wav", seed=len(script.hook))
+        log.info("Rendering %.1fs from %d shots", total, len(shots))
+        video = folder / "video.mp4"
+        assemble(shots, work / "overlay.ass", work / "sound.wav", total, work, video)
+
+    problems = check.inspect(video, total)
+    credits = {c.source: c.credit for s in segments for c in s.clips}
+    (folder / "manifest.json").write_text(json.dumps({
+        "title": script.title,
+        "items": [item.name for item in script.items],
+        "seconds": round(total, 2),
+        "music": music,
+        "footage": [{"url": url, "by": by} for url, by in credits.items()],
+        "problems": problems,
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+    if problems:
+        raise StudioError(f"{video} was rendered but failed checks: {'; '.join(problems)}")
+    return video
+
+
+def past_titles(out_dir: Path | None = None) -> list[str]:
+    """Titles and items already made, newest first."""
+    found = []
+    for path in sorted(Path(out_dir or config.OUTPUT_DIR).glob("*/manifest.json"), reverse=True):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            found.append(f"{data['title']} ({', '.join(data['items'])})")
+        except (OSError, ValueError, KeyError):
+            continue
+    return found
