@@ -21,11 +21,11 @@ SAME = {"llama": ("alpaca",), "alpaca": ("llama",), "husky": ("dog",), "dachshun
         "goose": ("geese",), "kitten": ("cat",), "puppy": ("dog",), "seagull": ("gull",), "tortoise": ("turtle",), "toad": ("frog",)}
 
 
-def grid(clips: list, out: Path) -> Path:
-    """The first moment used from each clip, numbered by position from the left."""
+def grid(clips: list, out: Path, moments: list[float] | None = None) -> Path:
+    """The moment used from each clip, side by side."""
     inputs, scaled = [], []
     for i, clip in enumerate(clips):
-        inputs += ["-ss", f"{min(1.0, clip.seconds / 3):.2f}", "-i", clip.path]
+        inputs += ["-ss", f"{moments[i] if moments else min(1.0, clip.seconds / 3):.2f}", "-i", clip.path]
         scaled.append(f"[{i}:v]trim=end_frame=1,scale=256:456:force_original_aspect_ratio=increase,"
                       f"crop=256:456,setsar=1[v{i}]")
     row = "".join(f"[v{i}]" for i in range(len(clips)))
@@ -34,10 +34,10 @@ def grid(clips: list, out: Path) -> Path:
     return out
 
 
-def doubts(clips: list, animals: list[str], alone: bool) -> list[str]:
+def doubts(clips: list, animals: list[str], alone: bool, moments: list[float] | None = None) -> list[str]:
     """What looks wrong, one line per bad clip. Clips and animals are matched by position."""
     with tempfile.TemporaryDirectory(prefix="studio_") as temp:
-        picture = base64.b64encode(grid(clips, Path(temp) / "grid.jpg").read_bytes()).decode()
+        picture = base64.b64encode(grid(clips, Path(temp) / "grid.jpg", moments).read_bytes()).decode()
     prompt = (f"{len(clips)} separate video frames side by side, numbered from the left. Neighbours may show the same "
               "animal again: count only within one frame. For each, say which animal it "
               "is (look carefully at fur, feet and shape), how many there are, and how easy it is to see: "

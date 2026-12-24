@@ -1,0 +1,71 @@
+{
+  "title": "Animals Ranked As Tour Guides",
+  "description": "Animals Ranked As Tour Guides\n\nClips: Thea Cintia Paixão da Silva, Anil Prasad  Shrestha, Pablo Buendia, Doğan Alpaslan  Demir, Joolsmagools  ®️",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "Animals Ranked As Tour Guides",
+    "hook": "Animals, ranked as tour guides.",
+    "items": [
+      {
+        "rank": 5,
+        "name": "The Pigeon",
+        "narration": "Showed us six statues. Has a personal problem with each one.",
+        "queries": [
+          "pigeon"
+        ],
+        "clip_ids": [
+          41009466
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "The Duck",
+        "narration": "Promised us a walking tour. We were in the lake by noon.",
+        "queries": [
+          "duck"
+        ],
+        "clip_ids": [
+          25949846
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "The Goat",
+        "narration": "Took the scenic route. It was straight up.",
+        "queries": [
+          "goat"
+        ],
+        "clip_ids": [
+          39384149
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Swan",
+        "narration": "Told us not to touch anything. Then he hit a man.",
+        "queries": [
+          "swan"
+        ],
+        "clip_ids": [
+          36961676
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Ostrich",
+        "narration": "Covered the whole city in nine minutes. Nobody else finished.",
+        "queries": [
+          "ostrich"
+        ],
+        "clip_ids": [
+          35819006
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "Two of us are still on the cliff."
+  }
+}

@@ -438,6 +438,94 @@
       "seconds": 35.9,
       "render_seconds": 174,
       "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-222826-animals-ranked-as-your-doctor",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 35.93,
+      "render_seconds": 86,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-222953-animals-ranked-as-tour-guides",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 35.53,
+      "render_seconds": 88,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-223121-animals-ranked-as-your-waiter",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 37.03,
+      "render_seconds": 71,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-223233-animals-ranked-as-new-neighbors",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 35.6,
+      "render_seconds": 76,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-223349-animals-ranked-as-life-coaches",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "looked: it is a nutria, not an otter",
+      "seconds": 37.0,
+      "render_seconds": 90,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-222724-my-neighbor-is-a-woodpecker",
+      "format": "monologue",
+      "verdict": "rejected",
+      "edited": true,
+      "vouched": false,
+      "why": "opens on an empty tree hole",
+      "seconds": 20.2,
+      "render_seconds": 61,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-223522-animals-ranked-as-your-boss",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "looked: a Canada goose and a nutria, both named correctly",
+      "seconds": 35.77,
+      "render_seconds": 112,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-223731-my-neighbor-is-a-woodpecker",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "looked: the owl rises into view on 'I get home at five'",
+      "seconds": 20.2,
+      "render_seconds": 79,
+      "on": "2026-12-24"
     }
   ]
 }

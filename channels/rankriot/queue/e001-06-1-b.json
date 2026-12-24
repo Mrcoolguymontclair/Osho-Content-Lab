@@ -1,0 +1,82 @@
+{
+  "title": "My Neighbor Is A Woodpecker",
+  "description": "My Neighbor Is A Woodpecker\n\nClips: teyi  徐",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "b",
+  "script": {
+    "title": "My Neighbor Is A Woodpecker",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "My neighbor is a woodpecker.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          34122262
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He starts work at six in the morning. I get home at five.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          34925087
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I left him a polite note. He put a hole in it.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          34925087
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "So I stayed up one whole day to confront him.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          34925087
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I fell asleep in the middle of my own speech.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          34925087
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He built me a bedroom while I slept. It's quite nice.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          34925087
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

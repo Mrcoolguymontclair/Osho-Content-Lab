@@ -77,6 +77,12 @@
       "experiment": "",
       "change": "The sound check ignores numbers",
       "why": "A clean video scored 89% because 'forty dollars' was heard as $40"
+    },
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "The vision check looks at the moment shown, not the start of the clip",
+      "why": "It called an owl a 'flicker' 6 times out of 6: every look was at the same empty hole"
     }
   ]
 }

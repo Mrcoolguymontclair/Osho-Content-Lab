@@ -1,0 +1,71 @@
+{
+  "title": "Animals Ranked As New Neighbors",
+  "description": "Animals Ranked As New Neighbors\n\nClips: MART  PRODUCTION, One Trillion Views, Tony  Wu, Papy Nounn, mehmet öztürk",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "Animals Ranked As New Neighbors",
+    "hook": "Animals, ranked as new neighbors.",
+    "items": [
+      {
+        "rank": 5,
+        "name": "The Rooster",
+        "narration": "Introduced himself at four in the morning. Then again at five.",
+        "queries": [
+          "rooster"
+        ],
+        "clip_ids": [
+          34752503
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "The Monkey",
+        "narration": "Borrowed a ladder in June. He's living at the top of it.",
+        "queries": [
+          "monkey"
+        ],
+        "clip_ids": [
+          16025651
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "The Toad",
+        "narration": "Moved in under my front step. Calls it a basement apartment.",
+        "queries": [
+          "toad"
+        ],
+        "clip_ids": [
+          40902259
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Rabbit",
+        "narration": "Two of them moved in. There are now sixty on the lease.",
+        "queries": [
+          "rabbit"
+        ],
+        "clip_ids": [
+          8434081
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Cow",
+        "narration": "Mows my lawn for free. She won't discuss it.",
+        "queries": [
+          "cow"
+        ],
+        "clip_ids": [
+          17427612
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The rooster is outside again."
+  }
+}

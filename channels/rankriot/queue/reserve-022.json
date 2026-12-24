@@ -1,0 +1,71 @@
+{
+  "title": "Animals Ranked As Life Coaches",
+  "description": "Animals Ranked As Life Coaches\n\nClips: Kenan Turguç, Joolsmagools  ®️, joodz, Alay Lv, Anna Lupa",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "Animals Ranked As Life Coaches",
+    "hook": "Animals, ranked as life coaches.",
+    "items": [
+      {
+        "rank": 5,
+        "name": "The Hamster",
+        "narration": "Runs nine miles a night. Has never left the room.",
+        "queries": [
+          "hamster"
+        ],
+        "clip_ids": [
+          33308094
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "The Sheep",
+        "narration": "Says to follow your heart. Or whoever is in front of you.",
+        "queries": [
+          "sheep"
+        ],
+        "clip_ids": [
+          35288543
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "The Camel",
+        "narration": "Told me to drink more water. He had some in March.",
+        "queries": [
+          "camel"
+        ],
+        "clip_ids": [
+          35664968
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Duck",
+        "narration": "Says to let it roll off your back. That's the whole program.",
+        "queries": [
+          "duck"
+        ],
+        "clip_ids": [
+          34565688
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Nutria",
+        "narration": "I told him my problems. He washed his hands. I felt better.",
+        "queries": [
+          "nutria"
+        ],
+        "clip_ids": [
+          38557396
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The hamster says we're almost there."
+  }
+}

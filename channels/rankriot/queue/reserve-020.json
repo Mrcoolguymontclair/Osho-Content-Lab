@@ -1,0 +1,71 @@
+{
+  "title": "Animals Ranked As Your Waiter",
+  "description": "Animals Ranked As Your Waiter\n\nClips: ROMAN ODINTSOV, Gizem Gökce, Moh Kashani, Bayram  Yalçın, Peter Jochim",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "Animals Ranked As Your Waiter",
+    "hook": "Animals, ranked as your waiter.",
+    "items": [
+      {
+        "rank": 5,
+        "name": "The Seagull",
+        "narration": "Brought me half a burger. It left the kitchen as a whole one.",
+        "queries": [
+          "seagull"
+        ],
+        "clip_ids": [
+          16162577
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "The Penguin",
+        "narration": "Dressed perfectly. Dropped every plate with real dignity.",
+        "queries": [
+          "penguin"
+        ],
+        "clip_ids": [
+          31750543
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "The Cow",
+        "narration": "Recommends the salad. It's all she has ever recommended.",
+        "queries": [
+          "cow"
+        ],
+        "clip_ids": [
+          37069654
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Parrot",
+        "narration": "Repeated my order back to me perfectly. Eleven times.",
+        "queries": [
+          "parrot"
+        ],
+        "clip_ids": [
+          12714998
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Dachshund",
+        "narration": "Nothing ever reached the table. Somehow I tipped him thirty percent.",
+        "queries": [
+          "dachshund"
+        ],
+        "clip_ids": [
+          37563828
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The seagull is asking about my fries."
+  }
+}

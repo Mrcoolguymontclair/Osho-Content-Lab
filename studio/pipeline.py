@@ -134,14 +134,18 @@ def spread(shots: list[Shot]) -> None:
             same[0].offset = 0.0
 
 
-def look_closely(script: Script, segments: list[Segment]) -> list[str]:
+def look_closely(script: Script, segments: list[Segment], shots: list[Shot]) -> list[str]:
     """Ask a model that can see whether the clips show the right animal."""
     from . import look
 
-    shown = [s for s in segments if s.item]
+    shown, moments, frame = [s for s in segments if s.item], {}, 0
+    for shot in shots:
+        moments[frame] = min(shot.offset + shot.frames / FPS / 2, max(0.0, shot.clip.seconds - 0.2))
+        frame += shot.frames
     try:
         return look.doubts([s.clips[0] for s in shown], [s.item.queries[0] for s in shown],
-                           alone=script.format == "monologue")
+                           alone=script.format == "monologue",
+                           moments=[moments[s.first_frame] for s in shown])
     except (StudioError, ValueError, KeyError, TypeError) as error:
         return [f"any of it (nothing could look at the clips: {error})"]
 
@@ -260,7 +264,7 @@ def make_video(script: Script, voice, footage, out_dir: Path | None = None, look
         doubts = list(getattr(footage, "doubts", []))
         if look and funny:
             log.info("Looking at the clips")
-            doubts += look_closely(script, segments)
+            doubts += look_closely(script, segments, shots)
             for doubt in doubts:
                 log.warning("  the footage may not show %s", doubt)
         (work / "overlay.ass").write_text(

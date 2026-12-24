@@ -1,0 +1,71 @@
+{
+  "title": "Animals Ranked As Your Doctor",
+  "description": "Animals Ranked As Your Doctor\n\nClips: Darkshade Photos, Joolsmagools  ®️, Shuttercraftsman, Şahin Doğdu, Dr Photographer",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "Animals Ranked As Your Doctor",
+    "hook": "Animals, ranked as your doctor.",
+    "items": [
+      {
+        "rank": 5,
+        "name": "The Pigeon",
+        "narration": "He isn't a doctor. He walked in and everyone assumed.",
+        "queries": [
+          "pigeon"
+        ],
+        "clip_ids": [
+          34702432
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "The Rabbit",
+        "narration": "Saw forty patients before lunch. Thirty were related to him.",
+        "queries": [
+          "rabbit"
+        ],
+        "clip_ids": [
+          37363685
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "The Koala",
+        "narration": "Prescribes a nap for everything. It has worked every time.",
+        "queries": [
+          "koala"
+        ],
+        "clip_ids": [
+          36133510
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Goat",
+        "narration": "He can't read your chart. He did enjoy it, though.",
+        "queries": [
+          "goat"
+        ],
+        "clip_ids": [
+          39529198
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Owl",
+        "narration": "The only one who looks worried. I trust her completely.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          40363073
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The pigeon is performing surgery."
+  }
+}

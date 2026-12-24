@@ -6,13 +6,13 @@ Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.
 
 | Measure | Number |
 |---|---|
-| Videos reviewed | 41 |
-| Approved | 27 |
+| Videos reviewed | 49 |
+| Approved | 34 |
 | Approved without edits | 0 |
-| Rejected | 14 |
-| Median render time | 94s |
-| Waiting to post | 10 |
-| In reserve | 17 |
+| Rejected | 15 |
+| Median render time | 90s |
+| Waiting to post | 12 |
+| In reserve | 22 |
 | Posted | 0 |
 | Views so far | 0 |
 
@@ -20,7 +20,7 @@ Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.
 
 A: joke ranking. B: animal monologue.
 
-Running: 0 posted, 10 still to post.
+Running: 0 posted, 12 still to post.
 
 None yet.
 
@@ -28,6 +28,7 @@ None yet.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-24 |  | The vision check looks at the moment shown, not the start of the clip | It called an owl a 'flicker' 6 times out of 6: every look was at the same empty hole |
 | 2026-12-24 |  | The sound check ignores numbers | A clean video scored 89% because 'forty dollars' was heard as $40 |
 | 2026-12-24 |  | Qwen stays the joke writer | Tried gpt-oss-120b with the new examples: its 1 finished script was worse |
 | 2026-12-24 |  | The writer is shown approved lines as examples, different ones each time | It had 3 fixed examples and copied them. First tries: 1 of 3 new scripts was usable, so jokes are still the weakest part |
@@ -46,6 +47,14 @@ None yet.
 
 | Date | Video | Format | Length | Verdict | Edited | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | approved | yes | looked: the owl rises into view on 'I get home at five' |
+| 2026-12-24 | animals-ranked-as-your-boss | joke_ranking | 36s | approved | yes | looked: a Canada goose and a nutria, both named correctly |
+| 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | rejected | yes | opens on an empty tree hole |
+| 2026-12-24 | animals-ranked-as-life-coaches | joke_ranking | 37s | approved | yes | looked: it is a nutria, not an otter |
+| 2026-12-24 | animals-ranked-as-new-neighbors | joke_ranking | 36s | approved | yes | lines written by hand |
+| 2026-12-24 | animals-ranked-as-your-waiter | joke_ranking | 37s | approved | yes | lines written by hand |
+| 2026-12-24 | animals-ranked-as-tour-guides | joke_ranking | 36s | approved | yes | lines written by hand |
+| 2026-12-24 | animals-ranked-as-your-doctor | joke_ranking | 36s | approved | yes | lines written by hand |
 | 2026-12-24 | animals-ranked-as-your-boss | joke_ranking | 36s | rejected | yes | the capybara is really a nutria |
 | 2026-12-24 | animals-ranked-as-coworkers | joke_ranking | 37s | approved | yes | lines written by hand |
 | 2026-12-24 | animals-ranked-as-blind-dates | joke_ranking | 35s | approved | yes | lines written by hand |
