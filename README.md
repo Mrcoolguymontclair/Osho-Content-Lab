@@ -179,7 +179,7 @@ python autopilot.py rankriot pause                      # and `run` to start; pu
 5. In the repository's Settings → Secrets and variables → Actions, add `YOUTUBE_CLIENT` (the
    whole JSON file), `YOUTUBE_TOKEN_RANKRIOT` (the refresh token) and `PEXELS_API_KEY`.
 
-The next push to `plan.json` checks the connection without posting. Nothing posts until its
+The next push to `plan.json` checks the connection and makes the next video without posting it. Nothing posts until its
 status is `running`.
 
 ### RankRiot plan

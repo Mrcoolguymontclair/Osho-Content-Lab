@@ -1,0 +1,82 @@
+{
+  "title": "I Sleep Twenty Hours A Day",
+  "description": "I Sleep Twenty Hours A Day\n\nClips: Joolsmagools  ®️",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "I Sleep Twenty Hours A Day",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I sleep twenty hours a day. The other four are a nightmare.",
+        "queries": [
+          "koala"
+        ],
+        "clip_ids": [
+          37501770
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "There's eating. Then there's more eating.",
+        "queries": [
+          "koala"
+        ],
+        "clip_ids": [
+          37502133
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "My neighbor gets by on nineteen hours. He looks terrible.",
+        "queries": [
+          "koala"
+        ],
+        "clip_ids": [
+          37501869
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "On Tuesday I was asked to wave at a family.",
+        "queries": [
+          "koala"
+        ],
+        "clip_ids": [
+          37501892
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I waved. It took everything I had.",
+        "queries": [
+          "koala"
+        ],
+        "clip_ids": [
+          37501817
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I'm taking the rest of the year off.",
+        "queries": [
+          "koala"
+        ],
+        "clip_ids": [
+          37501869
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

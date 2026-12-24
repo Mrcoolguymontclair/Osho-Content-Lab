@@ -208,6 +208,32 @@ def on_channel(google, details: dict, title: str) -> str:
                  if publish._plain(v["snippet"]["title"]) == publish._plain(title)), "")
 
 
+def render(entry: dict, voice=None, footage=None) -> publish.Finished:
+    """Make a queued video again from its script. Raises if it fails any check."""
+    from .footage import PexelsFootage
+    from .voice import EdgeVoice
+
+    script = parse_script(entry["script"])
+    voice = voice or EdgeVoice(*config.FORMAT_VOICES.get(script.format, ("", "")))
+    return publish.load(make_video(script, voice, footage or PexelsFootage()).parent)
+
+
+def rehearse(channel: Channel) -> str:
+    """Everything short of posting: proves this machine can make the next video."""
+    import tempfile
+
+    from .voice import EdgeVoice
+
+    with tempfile.TemporaryDirectory(prefix="studio_") as temp:
+        words = EdgeVoice().speak("Testing, one two three.", Path(temp) / "test.mp3").words
+    if not words:
+        raise StudioError("The voice service returned nothing")
+    if not config.setting("PEXELS_API_KEY"):
+        return "The voice works. No Pexels key here yet, so no video was made."
+    queue = channel.queue()
+    return f"Made {render(queue[0]).video}, not posted" if queue else "The voice works; the queue is empty"
+
+
 def post_next(channel: Channel, google, voice=None, footage=None) -> str:
     reason = posts_allowed(channel, now())
     if reason:
@@ -218,12 +244,7 @@ def post_next(channel: Channel, google, voice=None, footage=None) -> str:
     entry = queue[0]
     video_id = on_channel(google, channel.details(google), entry["title"])
     if not video_id:
-        from .footage import PexelsFootage
-        from .voice import EdgeVoice
-
-        script = parse_script(entry["script"])
-        voice = voice or EdgeVoice(*config.FORMAT_VOICES.get(script.format, ("", "")))
-        item = publish.load(make_video(script, voice, footage or PexelsFootage()).parent)
+        item = render(entry, voice, footage)
         for key in ("title", "description", "made_for_kids", "synthetic"):
             setattr(item.review, key, entry[key])
         publish.decide(item, publish.APPROVED)

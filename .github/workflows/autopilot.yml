@@ -7,7 +7,7 @@ on:
     - cron: "17 17 * * *"
     - cron: "17 20 * * *"
     - cron: "17 23 * * *"
-  push:      # a change to a plan only checks the sign-in; it never posts
+  push:      # a change to a plan rehearses and checks the sign-in; it never posts
     branches: [main]
     paths: ["channels/*/plan.json", ".github/workflows/autopilot.yml"]
 
@@ -35,6 +35,9 @@ jobs:
           cache: pip
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q -r requirements.txt
+      - name: Rehearse the next video without posting it
+        if: github.event_name == 'push'
+        run: python autopilot.py rankriot rehearse
       - name: Check, measure and post
         if: env.YOUTUBE_TOKEN_RANKRIOT != ''
         run: python autopilot.py rankriot ${{ github.event_name == 'schedule' && 'tick' || 'check' }}

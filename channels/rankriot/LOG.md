@@ -6,13 +6,13 @@ Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.
 
 | Measure | Number |
 |---|---|
-| Videos reviewed | 14 |
-| Approved | 4 |
+| Videos reviewed | 25 |
+| Approved | 14 |
 | Approved without edits | 0 |
-| Rejected | 10 |
-| Median render time | 78s |
-| Waiting to post | 2 |
-| In reserve | 2 |
+| Rejected | 11 |
+| Median render time | 90s |
+| Waiting to post | 8 |
+| In reserve | 6 |
 | Posted | 0 |
 | Views so far | 0 |
 
@@ -20,7 +20,7 @@ Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.
 
 A: joke ranking. B: animal monologue.
 
-Running: 0 posted, 2 still to post.
+Running: 0 posted, 8 still to post.
 
 None yet.
 
@@ -28,6 +28,8 @@ None yet.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-24 |  | GitHub rehearses the next video whenever the plan changes, without posting | Posting depends on the voice service working from GitHub, which had never been tried |
+| 2026-12-24 |  | Clip details are remembered on disk | 9 of 21 renders failed on Pexels' hourly limit; one video looked up the same clip up to 6 times |
 | 2026-12-24 |  | A new video may share at most 2 clips with earlier ones | Repeats look mass-produced; the first batch reused 10 clips |
 | 2026-12-24 |  | Example jokes in the prompt can't come back as jokes | The boss ranking's #2 joke was one of the examples, word for word |
 | 2026-12-24 |  | A model looks at a frame of every clip and flags wrong, tiny or crowded animals | 3 of 6 joke rankings seen had a bad clip: a sloth bear as the sloth, a cow too far away, an owl with no head |
@@ -41,6 +43,17 @@ None yet.
 
 | Date | Video | Format | Length | Verdict | Edited | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | animals-ranked-as-your-boss | joke_ranking | 36s | rejected | yes | the capybara clip is an empty riverbed |
+| 2026-12-24 | animals-ranked-as-roommates | joke_ranking | 37s | approved | yes | lines written by hand |
+| 2026-12-24 | i-was-challenged-to-a-race | monologue | 18s | approved | yes | lines written by hand |
+| 2026-12-24 | i-make-the-sun-come-up | monologue | 16s | approved | yes | lines written by hand |
+| 2026-12-24 | my-doctor-said-get-some-sun | monologue | 18s | approved | yes | lines written by hand |
+| 2026-12-24 | i-sleep-twenty-hours-a-day | monologue | 21s | approved | yes | looked: one koala, counted across frames |
+| 2026-12-24 | animals-ranked-as-your-lawyer | joke_ranking | 35s | approved | yes | looked: a husky, not a wolf; llama is visible |
+| 2026-12-24 | they-call-me-stubborn | monologue | 20s | approved | yes | looked: one donkey, counted across frames |
+| 2026-12-24 | animals-ranked-as-wedding-guests | joke_ranking | 36s | approved | yes | lines written by hand |
+| 2026-12-24 | animals-ranked-as-getaway-drivers | joke_ranking | 36s | approved | yes | lines written by hand |
+| 2026-12-24 | my-tenant-has-never-paid-rent | monologue | 19s | approved | yes | lines written by hand |
 | 2026-12-24 | i-work-in-home-security | monologue | 19s | approved | yes | lines written by hand |
 | 2026-12-24 | i-am-on-lookout-duty | monologue | 17s | approved | yes | lines written by hand |
 | 2026-12-24 | the-goose-who-bought-a-lake | monologue | 19s | approved | yes | looked: it is a domestic goose, not a duck |

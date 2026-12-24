@@ -36,6 +36,18 @@ def test_a_clip_is_not_reused_between_items(pexels, monkeypatch):
         pexels.clips(SHARK, 1)
 
 
+def test_a_pinned_clip_is_looked_up_once(monkeypatch):
+    asked = []
+
+    class Reply:
+        def json(self):
+            return video(7, "a-goose")
+
+    finder = footage.PexelsFootage()
+    monkeypatch.setattr(finder, "_get", lambda *a, **k: asked.append(a) or Reply())
+    assert finder.get(7)["id"] == footage.PexelsFootage().get(7)["id"] == 7 and len(asked) == 1
+
+
 def test_file_choice_avoids_upscaling_and_waste():
     files = [{"link": "s", "width": 540, "height": 960}, {"link": "m", "width": 1080, "height": 1920},
              {"link": "l", "width": 2160, "height": 3840}]

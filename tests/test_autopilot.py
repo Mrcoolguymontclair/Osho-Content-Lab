@@ -104,6 +104,20 @@ def test_experiments_go_first_and_nothing_posts_twice(channel, posting, clock):
     assert "empty" in autopilot.post_next(channel, google)
 
 
+def test_a_rehearsal_makes_the_next_video_but_never_posts(channel, posting, monkeypatch):
+    from types import SimpleNamespace
+
+    from studio import footage, voice
+    monkeypatch.setattr(voice, "EdgeVoice", lambda *a: SimpleNamespace(
+        speak=lambda *a: SimpleNamespace(words=["one"])))
+    monkeypatch.setattr(footage, "PexelsFootage", lambda: None)
+    queued(channel, "reserve-001")
+    assert "not posted" in autopilot.rehearse(channel)
+    assert posting == [] and len(channel.queue()) == 1
+    monkeypatch.setenv("PEXELS_API_KEY", "")
+    assert "No Pexels key" in autopilot.rehearse(channel)
+
+
 def test_a_video_already_up_is_recorded_not_reposted(channel, posting):
     queued(channel, "reserve-001")
     google = Google()

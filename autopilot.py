@@ -13,6 +13,7 @@
 The timer in .github/workflows/autopilot.yml runs these:
 
     python autopilot.py rankriot check                            # sign in, post nothing
+    python autopilot.py rankriot rehearse                         # make the next video, post nothing
     python autopilot.py rankriot tick                             # check, measure, post one
 """
 from __future__ import annotations
@@ -31,7 +32,7 @@ def main() -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("channel")
     parser.add_argument("command", choices=(
-        "look", "approve", "reject", "add", "note", "report", "session", "run", "pause", "check", "tick"))
+        "look", "approve", "reject", "add", "note", "report", "session", "run", "pause", "check", "rehearse", "tick"))
     parser.add_argument("folder", nargs="?", type=Path, help="a video's folder, or the text of a note")
     parser.add_argument("--experiment", default="")
     parser.add_argument("--arm", default="", choices=("a", "b"))
@@ -66,6 +67,8 @@ def main() -> int:
             channel.save_plan()
             (channel.folder / "LOG.md").write_text(autopilot.logbook(channel), encoding="utf-8")
             print(f"{channel.plan['name']} is {channel.plan['status']}")
+        elif args.command == "rehearse":
+            print(autopilot.rehearse(channel))
         else:
             print("\n".join(autopilot.tick(channel, post=args.command == "tick")))
         return 0

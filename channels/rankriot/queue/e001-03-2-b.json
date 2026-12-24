@@ -1,0 +1,82 @@
+{
+  "title": "They Call Me Stubborn",
+  "description": "They Call Me Stubborn\n\nClips: Vlada Karpovich",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "b",
+  "script": {
+    "title": "They Call Me Stubborn",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "They call me stubborn.",
+        "queries": [
+          "donkey"
+        ],
+        "clip_ids": [
+          8486956
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "In 2016 a man told me to walk. I asked him where.",
+        "queries": [
+          "donkey"
+        ],
+        "clip_ids": [
+          8486962
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He didn't know. So I stayed.",
+        "queries": [
+          "donkey"
+        ],
+        "clip_ids": [
+          8486956
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He pulled the rope for an hour. I had lunch.",
+        "queries": [
+          "donkey"
+        ],
+        "clip_ids": [
+          8486962
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Eventually he sat on me and called it teamwork.",
+        "queries": [
+          "donkey"
+        ],
+        "clip_ids": [
+          8486956
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "That was ten years ago. We are both still here.",
+        "queries": [
+          "donkey"
+        ],
+        "clip_ids": [
+          8486962
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

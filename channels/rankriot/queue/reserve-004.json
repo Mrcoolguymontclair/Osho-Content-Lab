@@ -1,0 +1,82 @@
+{
+  "title": "My Doctor Said Get Some Sun",
+  "description": "My Doctor Said Get Some Sun\n\nClips: Tường Chopper",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "My Doctor Said Get Some Sun",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "My doctor told me to get some sun. That was eleven hours ago.",
+        "queries": [
+          "iguana"
+        ],
+        "clip_ids": [
+          33875778
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "At noon a fly landed on me. We got talking.",
+        "queries": [
+          "iguana"
+        ],
+        "clip_ids": [
+          33876012
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He had three days to live, and four big plans.",
+        "queries": [
+          "iguana"
+        ],
+        "clip_ids": [
+          33875917
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I ate him at five.",
+        "queries": [
+          "iguana"
+        ],
+        "clip_ids": [
+          33875778
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I think about him a lot.",
+        "queries": [
+          "iguana"
+        ],
+        "clip_ids": [
+          33876012
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I'm starting on his plans Monday.",
+        "queries": [
+          "iguana"
+        ],
+        "clip_ids": [
+          33875917
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

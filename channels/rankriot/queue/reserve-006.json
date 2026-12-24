@@ -1,0 +1,82 @@
+{
+  "title": "I Was Challenged To A Race",
+  "description": "I Was Challenged To A Race\n\nClips: Joolsmagools  ®️",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "I Was Challenged To A Race",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Somebody challenged me to a race.",
+        "queries": [
+          "tortoise"
+        ],
+        "clip_ids": [
+          37082243
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "It was a rabbit. He seemed to need it.",
+        "queries": [
+          "tortoise"
+        ],
+        "clip_ids": [
+          37082052
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "That was in 1974.",
+        "queries": [
+          "tortoise"
+        ],
+        "clip_ids": [
+          37082511
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He stopped for a nap. I sent flowers to the family.",
+        "queries": [
+          "tortoise"
+        ],
+        "clip_ids": [
+          37082413
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "So technically, I'm winning.",
+        "queries": [
+          "tortoise"
+        ],
+        "clip_ids": [
+          37082511
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I can see the finish line. I'd say March.",
+        "queries": [
+          "tortoise"
+        ],
+        "clip_ids": [
+          37082243
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

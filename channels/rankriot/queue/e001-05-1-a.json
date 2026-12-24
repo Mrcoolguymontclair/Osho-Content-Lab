@@ -1,0 +1,71 @@
+{
+  "title": "Animals Ranked As Roommates",
+  "description": "Animals Ranked As Roommates\n\nClips: joodz, iddea photo, Joolsmagools  ®️, Mohammed Sadiq Mohammed Sadiq, Crisbel Solano",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "a",
+  "script": {
+    "title": "Animals Ranked As Roommates",
+    "hook": "Animals, ranked as roommates.",
+    "items": [
+      {
+        "rank": 5,
+        "name": "The Squirrel",
+        "narration": "I found walnuts in the toaster. He calls it a savings account.",
+        "queries": [
+          "squirrel"
+        ],
+        "clip_ids": [
+          30299197
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "The Owl",
+        "narration": "Gets home at five in the morning and asks who I am.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          35882823
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "The Husky",
+        "narration": "Screams when I leave. Screams when I come back. Pays on time.",
+        "queries": [
+          "husky"
+        ],
+        "clip_ids": [
+          28144833
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Sheep",
+        "narration": "Copies everything I do. We both have bangs now.",
+        "queries": [
+          "sheep"
+        ],
+        "clip_ids": [
+          35288543
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Sloth",
+        "narration": "Hasn't moved since he moved in. Best roommate I've ever had.",
+        "queries": [
+          "sloth"
+        ],
+        "clip_ids": [
+          38758131
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "There's a walnut in my shampoo."
+  }
+}

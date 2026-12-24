@@ -125,7 +125,14 @@ class PexelsFootage:
         return response.json().get("videos", [])
 
     def get(self, number: int) -> dict:
-        return self._get(f"{VIDEO_URL}/{number}", headers={"Authorization": self.key}).json()
+        """One clip's details, remembered on disk: Pexels allows few requests an hour."""
+        saved = config.CACHE_DIR / "footage" / f"{number}.json"
+        if saved.exists():
+            return json.loads(saved.read_text(encoding="utf-8"))
+        video = self._get(f"{VIDEO_URL}/{number}", headers={"Authorization": self.key}).json()
+        saved.parent.mkdir(parents=True, exist_ok=True)
+        saved.write_text(json.dumps(video), encoding="utf-8")
+        return video
 
     def clips(self, item: Item, wanted: int) -> list[Clip]:
         """Up to `wanted` different clips, best first, never reused in a video.

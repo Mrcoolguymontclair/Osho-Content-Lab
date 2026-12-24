@@ -141,6 +141,127 @@
       "seconds": 19.4,
       "render_seconds": 78,
       "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-214350-my-tenant-has-never-paid-rent",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 19.43,
+      "render_seconds": 71,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-212754-animals-ranked-as-getaway-drivers",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 35.97,
+      "render_seconds": 96,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-214501-animals-ranked-as-wedding-guests",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 35.73,
+      "render_seconds": 126,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-215355-they-call-me-stubborn",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "looked: one donkey, counted across frames",
+      "seconds": 19.5,
+      "render_seconds": 139,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-214852-animals-ranked-as-your-lawyer",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "looked: a husky, not a wolf; llama is visible",
+      "seconds": 34.57,
+      "render_seconds": 147,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-214314-i-sleep-twenty-hours-a-day",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "looked: one koala, counted across frames",
+      "seconds": 20.97,
+      "render_seconds": 94,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-214450-my-doctor-said-get-some-sun",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 17.73,
+      "render_seconds": 55,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-215615-i-make-the-sun-come-up",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 15.83,
+      "render_seconds": 105,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-215801-i-was-challenged-to-a-race",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 17.73,
+      "render_seconds": 108,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-213822-animals-ranked-as-roommates",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 36.6,
+      "render_seconds": 93,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-213555-animals-ranked-as-your-boss",
+      "format": "joke_ranking",
+      "verdict": "rejected",
+      "edited": true,
+      "vouched": false,
+      "why": "the capybara clip is an empty riverbed",
+      "seconds": 35.9,
+      "render_seconds": 97,
+      "on": "2026-12-24"
     }
   ]
 }

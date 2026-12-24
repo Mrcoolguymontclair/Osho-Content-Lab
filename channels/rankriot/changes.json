@@ -47,6 +47,18 @@
       "experiment": "",
       "change": "A new video may share at most 2 clips with earlier ones",
       "why": "Repeats look mass-produced; the first batch reused 10 clips"
+    },
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "Clip details are remembered on disk",
+      "why": "9 of 21 renders failed on Pexels' hourly limit; one video looked up the same clip up to 6 times"
+    },
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "GitHub rehearses the next video whenever the plan changes, without posting",
+      "why": "Posting depends on the voice service working from GitHub, which had never been tried"
     }
   ]
 }

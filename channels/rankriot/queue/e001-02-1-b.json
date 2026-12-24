@@ -1,0 +1,82 @@
+{
+  "title": "My Tenant Has Never Paid Rent",
+  "description": "My Tenant Has Never Paid Rent\n\nClips: Sam Lion",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "b",
+  "script": {
+    "title": "My Tenant Has Never Paid Rent",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I've let a woman live in my apartment for six years.",
+        "queries": [
+          "cat"
+        ],
+        "clip_ids": [
+          6000650
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "She has never once paid me.",
+        "queries": [
+          "cat"
+        ],
+        "clip_ids": [
+          6000747
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I let her pet me, so she feels useful.",
+        "queries": [
+          "cat"
+        ],
+        "clip_ids": [
+          6000650
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "She leaves for eight hours a day. I assume she has nowhere to go.",
+        "queries": [
+          "cat"
+        ],
+        "clip_ids": [
+          6000764
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Last night she brought home a second cat.",
+        "queries": [
+          "cat"
+        ],
+        "clip_ids": [
+          6001288
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "So I've started the eviction. It's on her pillow.",
+        "queries": [
+          "cat"
+        ],
+        "clip_ids": [
+          6000226
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

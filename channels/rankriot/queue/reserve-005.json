@@ -1,0 +1,82 @@
+{
+  "title": "I Make The Sun Come Up",
+  "description": "I Make The Sun Come Up\n\nClips: Papy Nounn",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "I Make The Sun Come Up",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I make the sun come up.",
+        "queries": [
+          "rooster"
+        ],
+        "clip_ids": [
+          35807489
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Every morning at four, I scream until it does.",
+        "queries": [
+          "rooster"
+        ],
+        "clip_ids": [
+          35807485
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Nobody has ever thanked me.",
+        "queries": [
+          "rooster"
+        ],
+        "clip_ids": [
+          35807488
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "On Sunday I overslept. It came up anyway.",
+        "queries": [
+          "rooster"
+        ],
+        "clip_ids": [
+          35807489
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I have told no one.",
+        "queries": [
+          "rooster"
+        ],
+        "clip_ids": [
+          35807488
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I still scream. But now I'm asking.",
+        "queries": [
+          "rooster"
+        ],
+        "clip_ids": [
+          35807489
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

@@ -38,7 +38,8 @@ def doubts(clips: list, animals: list[str], alone: bool) -> list[str]:
     """What looks wrong, one line per bad clip. Clips and animals are matched by position."""
     with tempfile.TemporaryDirectory(prefix="studio_") as temp:
         picture = base64.b64encode(grid(clips, Path(temp) / "grid.jpg").read_bytes()).decode()
-    prompt = (f"{len(clips)} video frames side by side, numbered from the left. For each, say which animal it "
+    prompt = (f"{len(clips)} separate video frames side by side, numbered from the left. Neighbours may show the same "
+              "animal again: count only within one frame. For each, say which animal it "
               "is (look carefully at fur, feet and shape), how many there are, and how easy it is to see: "
               '"clear", "small" or "hidden". Return JSON {"frames":[{"n":1,"animal":"","count":1,"seen":""}]}')
     answer = json.loads(ask_llm([{"role": "user", "content": [

@@ -1,0 +1,71 @@
+{
+  "title": "Animals Ranked As Your Lawyer",
+  "description": "Animals Ranked As Your Lawyer\n\nClips: Carlos  Basstos, Joolsmagools  ®️, Dr Photographer, iddea photo, md Jahangir alam",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "a",
+  "script": {
+    "title": "Animals Ranked As Your Lawyer",
+    "hook": "Animals, ranked as your lawyer.",
+    "items": [
+      {
+        "rank": 5,
+        "name": "The Husky",
+        "narration": "Objected to everything, including his own opening statement.",
+        "queries": [
+          "husky"
+        ],
+        "clip_ids": [
+          29781558
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "The Owl",
+        "narration": "Only says one word in court, and it's a question.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          40363074
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "The Camel",
+        "narration": "Bills by the hour. He walked to the courthouse on purpose.",
+        "queries": [
+          "camel"
+        ],
+        "clip_ids": [
+          35664968
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Llama",
+        "narration": "Stared at the jury for an hour. Two of them confessed.",
+        "queries": [
+          "llama"
+        ],
+        "clip_ids": [
+          37880364
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Goat",
+        "narration": "Ate the evidence. I'm a free man.",
+        "queries": [
+          "goat"
+        ],
+        "clip_ids": [
+          34765556
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The husky is appealing. We won."
+  }
+}
