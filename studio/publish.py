@@ -34,6 +34,7 @@ class Review:
     status: str = WAITING
     made_for_kids: bool = False
     synthetic: bool = False  # realistic altered or AI-made scenes, which YouTube wants disclosed
+    vouched: bool = False    # a person has checked the facts and footage the tool doubts
     session: str = ""        # an upload in progress, so a retry can't post it twice
     video_id: str = ""
     channel: str = ""
@@ -55,6 +56,8 @@ class Finished:
     def problems(self) -> list[str]:
         """Reasons this video can't go up as it stands."""
         found = list(self.manifest.get("problems", []))
+        if not self.review.vouched:
+            found += self.doubts
         title, text = self.review.title.strip(), self.review.description
         if not title or len(title) > 100:
             found.append("the title must be 1-100 characters")
@@ -62,6 +65,17 @@ class Finished:
             found.append("the description is over 5000 characters")
         if any(c in title + text for c in "<>"):
             found.append("YouTube doesn't allow < or > in the title or description")
+        return found
+
+    @property
+    def doubts(self) -> list[str]:
+        """What the tool couldn't confirm, which a person can settle."""
+        found = [f"the footage may not show {name}" for name in self.manifest.get("footage_doubts", [])]
+        if self.manifest.get("format", "ranking") == "ranking":
+            facts = self.manifest.get("facts", [])
+            if not facts:
+                found.append("the facts haven't been checked")
+            found += [f"not proven: {f['claim']}" for f in facts if f["verdict"] != "supported"]
         return found
 
     def save(self) -> None:

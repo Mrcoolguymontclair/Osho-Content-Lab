@@ -97,6 +97,7 @@ class PexelsFootage:
     def __init__(self) -> None:
         self.key = config.require_key("PEXELS_API_KEY", "https://www.pexels.com/api/")
         self.used: set[int] = set()
+        self.doubts: list[str] = []  # subjects shown with footage of something else
         self.cache = config.CACHE_DIR / "footage"
         self.cache.mkdir(parents=True, exist_ok=True)
 
@@ -150,6 +151,7 @@ class PexelsFootage:
             chosen = [v for score, v in ranked if score > 0 and score >= 0.7 * ranked[0][0]]
         if not chosen and ranked:
             log.warning("  no footage really shows %s: check this item by eye", item.name)
+            self.doubts.append(item.name)
             chosen = [ranked[0][1]]
         return self._take(item, chosen, wanted)
 

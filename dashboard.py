@@ -77,6 +77,12 @@ def card(item: publish.Finished) -> None:
         review.synthetic = st.checkbox(
             "Contains realistic altered or AI-made scenes", review.synthetic, key=f"s{key}", disabled=locked,
             help="For example, making a real person seem to say something they didn't.")
+        if item.doubts:
+            review.vouched = st.checkbox(
+                "I checked the doubts below myself", review.vouched, key=f"f{key}", disabled=locked,
+                help="Facts the tool couldn't prove, or footage that may show something else.")
+            if review.vouched:
+                st.caption("; ".join(item.doubts))
         if locked:
             st.info("An upload was interrupted. Upload again to resume it.")
         for problem in item.problems:
@@ -87,6 +93,8 @@ def card(item: publish.Finished) -> None:
                          script.get("outro")]:
                 if line:
                     st.write(line)
+            for fact in item.manifest.get("facts", []):
+                st.caption(f"{fact['verdict'].upper()}: {fact['claim']} {fact['url']}")
             for source in item.manifest.get("footage", []):
                 st.caption(f"{source['by']}: {source['url']}")
         left, right, _ = st.columns([1, 1, 2])

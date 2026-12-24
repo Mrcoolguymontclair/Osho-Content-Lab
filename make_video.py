@@ -18,13 +18,22 @@ import re
 import sys
 from pathlib import Path
 
-from studio import comedy, config, demo
+from studio import comedy, config, demo, facts
 from studio.clips import make_clip_video
 from studio.config import StudioError
 from studio.footage import PexelsFootage
 from studio.pipeline import make_video, past_titles
-from studio.script import load_script, write_script
+from studio.script import Script, load_script, write_script
 from studio.voice import EdgeVoice
+
+
+def save_draft(script: Script, unused: list | None = None) -> Path:
+    slug = re.sub(r"[^a-z0-9]+", "-", script.title.lower()).strip("-")
+    path = config.OUTPUT_DIR / "drafts" / f"{slug}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = {**script.to_dict(), "unused_drafts": unused} if unused else script.to_dict()
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    return path
 
 
 def main() -> int:
@@ -34,6 +43,8 @@ def main() -> int:
     parser.add_argument("--format", choices=("ranking", "jokes", "monologue", "clips"), default="ranking")
     parser.add_argument("--script", type=Path, help="render this script file instead of writing one")
     parser.add_argument("--script-only", action="store_true", help="write the script and stop")
+    parser.add_argument("--unproven-ok", action="store_true",
+                        help="render a countdown even if some facts couldn't be proven")
     parser.add_argument("--count", type=int, default=5, choices=range(3, 8), help="items (default 5)")
     parser.add_argument("--voice", default="", help="Edge voice name, e.g. en-US-AriaNeural")
     parser.add_argument("--demo", action="store_true", help="offline test with a fake voice and footage")
@@ -59,17 +70,24 @@ def main() -> int:
             script, drafts = write(args.topic or "", PexelsFootage(), past_titles())
         else:
             script = write_script(args.topic, args.count, past_titles())
+            save_draft(script)  # so a failed fact check doesn't lose it
+        if script.format == "ranking" and not args.demo:
+            facts.check_and_repair(script, rounds=0 if args.script else 2)  # never reword a person's script
         print(f"\n{script.title}\n  {script.hook}")
         for item in script.items:
             print(f"  #{item.rank} {item.name}: {item.narration}" if item.rank else f"  {item.narration}")
         print(f"  {script.outro}\n" if script.outro else "")
 
+        doubts = facts.unproven(script.facts)
+        if script.facts:
+            print(f"Fact check\n{facts.report(script)}\n")
+        if doubts and not (args.script_only or args.unproven_ok):
+            args.script_only = True
+            print("Not rendering: some facts aren't proven. Fix them in the draft, or check them "
+                  "yourself and add --unproven-ok.")
+
         if args.script_only:
-            slug = re.sub(r"[^a-z0-9]+", "-", script.title.lower()).strip("-")
-            path = config.OUTPUT_DIR / "drafts" / f"{slug}.json"
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps({**script.to_dict(), "unused_drafts": drafts} if drafts else script.to_dict(),
-                                       indent=2, ensure_ascii=False), encoding="utf-8")
+            path = save_draft(script, drafts)
             print(f"Saved {path}\n{'Swap in better lines from unused_drafts' if drafts else 'Check the facts, edit it'}, then: python make_video.py --script {path}")
             return 0
 

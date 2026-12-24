@@ -206,6 +206,8 @@ def finish(folder: Path, title: str, total: float, problems: list[str], music: t
     }, indent=2, ensure_ascii=False), encoding="utf-8")
     people = ", ".join(dict.fromkeys(by for by in credits.values() if by))
     lines = [title, ""] + ([f"Clips: {people}"] if people else []) + ([f"Music: {credit}"] if credit else [])
+    sources = dict.fromkeys(f["url"] for f in details.get("facts", []) if f["url"])
+    lines += ["", "Sources:", *sources] if sources else []
     (folder / "description.txt").write_text("\n".join(lines).strip() + "\n", encoding="utf-8")
     if problems:
         raise StudioError(f"{video} was rendered but failed checks: {'; '.join(problems)}")
@@ -236,6 +238,7 @@ def make_video(script: Script, voice, footage, out_dir: Path | None = None) -> P
 
     credits = {c.source: c.credit for s in segments for c in s.clips}
     return finish(folder, script.title, total, problems, music, credits, format=script.format,
+                  facts=script.facts, footage_doubts=getattr(footage, "doubts", []),
                   items=[item.name for item in script.items if item.name])
 
 

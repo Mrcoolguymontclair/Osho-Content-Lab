@@ -69,4 +69,4 @@ def test_nothing_suitable_uses_one_clip_not_several(monkeypatch):
     monkeypatch.setattr(footage, "judge", lambda item, videos: [])
     monkeypatch.setattr(finder, "_download", lambda v: footage.Clip(f"{v['id']}.mp4", 8, v["url"]))
     monkeypatch.setattr(finder, "search", lambda q: [video(1, "ocean"), video(2, "boat")])
-    assert len(finder.clips(SHARK, 3)) == 1
+    assert len(finder.clips(SHARK, 3)) == 1 and finder.doubts == [SHARK.name]

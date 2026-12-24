@@ -71,3 +71,11 @@ def test_missing_key_says_where_to_get_one(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "your_groq_api_key_here")
     with pytest.raises(StudioError, match="console.groq.com"):
         config.require_key("GROQ_API_KEY", "https://console.groq.com/keys")
+
+
+def test_a_model_that_runs_out_of_room_is_told_to_think_less(monkeypatch):
+    sent, replies = [], [Reply('{"error": {"code": "json_validate_failed"}}', 400), Reply("{}")]
+    monkeypatch.setattr(script.requests, "post",
+                        lambda *a, json, **k: sent.append(dict(json)) or replies.pop(0))
+    assert script.ask_llm([]) == "{}"
+    assert "reasoning_effort" not in sent[0] and sent[1]["reasoning_effort"] == "low"

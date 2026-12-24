@@ -38,6 +38,17 @@ python make_video.py --format jokes --script-only
 python make_video.py --script output/drafts/the-title.json
 ```
 
+### Fact checking
+
+Factual countdowns are checked against Wikipedia before they render. Every claim needs a quote
+that really is in the article, with matching figures. Lines that fail are rewritten from the
+article and checked again; a script you wrote yourself is checked but never reworded. If
+anything is still unproven, the tool saves a draft instead of rendering.
+
+"Unsupported" means the articles it read don't settle a claim, not that it's false. If you
+have checked it yourself, add `--unproven-ok`, then tick "I checked the doubts below
+myself" in the dashboard. The same goes for items whose footage may show something else. The checker can't judge the order of the ranking, and Wikipedia can be wrong.
+
 ### The funny clip library
 
 These videos use your own library, because stock sites have almost no funny moments. Only
@@ -87,6 +98,7 @@ posting twice.
 | File | Job |
 |---|---|
 | `script.py` | The script format; writes factual ones with an LLM and rejects bad ones |
+| `facts.py` | Checks countdowns against Wikipedia and repairs what's wrong |
 | `comedy.py` | Finds clips first, drafts several jokes for each, keeps the best |
 | `clips.py` | The funny clip library and the videos cut from it |
 | `voice.py` | Narration with a timestamp for every word |
@@ -117,6 +129,8 @@ facts, so none can be trusted on factual scripts without a check. To try another
 Run the tests with `pytest`. They render real videos, so they take about a minute.
 
 Groq's free tier is slow for comedy: expect to wait a minute or two for a script.
+A fact check takes a few minutes, and the free tier covers roughly three or four checked
+countdowns a day (100 requests per model).
 
 ## Roadmap
 
@@ -124,7 +138,7 @@ Groq's free tier is slow for comedy: expect to wait a minute or two for a script
 2. ~~Video maker~~ done, and run against the live Groq, Pexels and Edge TTS services
 3. Formats, in this order:
    - ~~Animal joke rankings, animal monologues, funny clip library~~ built
-   - Factual countdowns: work, but still need facts checked against sources
+   - ~~Factual countdowns, with facts checked against Wikipedia~~ built
    - Maybe later: fake nature documentaries, quizzes with on-screen timers
 4. Publishing: dashboard and private uploads built and tested against a stand-in for YouTube;
    still to do: a first real upload

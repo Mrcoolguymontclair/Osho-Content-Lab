@@ -156,3 +156,12 @@ def test_the_dashboard_edits_approves_and_uploads(monkeypatch):
     next(b for b in app.button if b.label == "Upload as private").click().run()
     assert not app.exception and youtube.started[0]["snippet"]["title"] == "A Better Title"
     assert publish.load(item.folder).review.status == "uploaded"
+
+
+def test_wrong_looking_footage_blocks_approval_until_a_person_vouches():
+    item = finished()
+    item.manifest["footage_doubts"] = ["Vampire Squid"]
+    with pytest.raises(StudioError, match="Vampire Squid"):
+        publish.decide(item, "approved")
+    item.review.vouched = True
+    publish.decide(item, "approved")

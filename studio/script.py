@@ -42,6 +42,7 @@ class Script:
     items: list[Item]  # in playing order; a countdown ends at 1
     format: str = "ranking"
     outro: str = ""
+    facts: list[dict] = field(default_factory=list)  # filled in by facts.py, never loaded
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -174,6 +175,12 @@ def ask_llm(messages: list[dict], temperature: float = 0.8, max_tokens: int = 40
         if response.status_code == 200:
             return response.json()["choices"][0]["message"]["content"] or ""
         detail = f"HTTP {response.status_code}: {response.text[:300]}"
+        if "json_validate_failed" in response.text and attempt < 3:
+            # It ran out of room while thinking, or slipped in the JSON: think less, try again
+            if "gpt-oss" in body["model"]:
+                body["reasoning_effort"] = "low"
+            body["temperature"] = max(temperature, 0.3 * (attempt + 1))  # or it may repeat itself
+            continue
         if response.status_code != 429 and response.status_code < 500:
             break  # a bad key or retired model won't fix itself
         try:
