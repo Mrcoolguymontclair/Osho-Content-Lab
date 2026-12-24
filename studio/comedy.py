@@ -1,7 +1,7 @@
 """Joke rankings and animal monologues, written around footage that exists.
 
 Finding the clips first means every joke has a picture. The writer then drafts
-several jokes per clip and a separate, stricter pass keeps the few that work.
+several jokes per animal, and a separate, stricter judge keeps the few that work.
 """
 from __future__ import annotations
 
@@ -30,7 +30,6 @@ SECONDS_A_LINE = 3.5  # roughly how long a monologue line stays on screen
 VOICE_NOTES = """How to be funny here:
 - Deadpan. State the ridiculous as plain fact. Never signal that it's a joke.
 - Specific beats general: a named habit, object, time or sum of money.
-- The joke must come from how this animal looks or behaves in the clip.
 - Surprise in the last few words, then stop. Do not explain it.
 - The viewer can already see the clip, so never describe it ("the goose floats on the pond").
 - One idea per joke, in one or two sentences. Never a list of three actions
@@ -41,13 +40,32 @@ VOICE_NOTES = """How to be funny here:
   "judging you", "living its best life", "chief ... officer"."""
 
 
-# One device per draft, or every joke comes out the same shape
-DEVICES = """A) a petty rule or paperwork the animal takes seriously
-B) a past incident mentioned as if everyone knows about it
-C) an oddly exact number, date or price
-D) faint praise that is worse than an insult
-E) the narrator quietly admitting the animal is better than them
-F) what the neighbours, the landlord or a colleague said about it"""
+JOKES = """Write deadpan jokes for a short video that ranks animals by: {topic}. Animals: {animals}.
+
+How each joke is built:
+1. trait: one thing everybody already knows about the animal (camels cross deserts slowly, cats
+   sleep all day, squirrels hide nuts and forget them, geese attack people).
+2. duty: one thing everybody knows this situation involves. Use a different duty for every joke.
+3. joke: what happened when that trait met that duty, told as plain fact by a tired customer.
+   The listener works out the reason alone, so never name the trait or explain it.
+
+{samples}
+The second sentence is the joke. It must add news, never repeat or extend the first. Use one of:
+  - the customer calmly accepts it, or is better off for it
+  - a reason that is worse than the act
+  - how far it went
+Bad, because the second half only repeats the trait: "Pulled the chair. Stopped halfway."
+Rules: 8 to 14 words in all, in two natural sentences a person would really say. Start with the
+verb or "He"/"She"; the animal's name is already on screen. Something must happen.
+No invented years or prices, complaints, leases, similes, puns or exclamation marks.
+Write 4 jokes per animal, with different duties and different kinds of second sentence. Return JSON
+{{"jokes": [{{"animal": "", "trait": "", "duty": "", "joke": ""}}]}}"""
+JUDGE = """You book acts for a dry, clever comedy show. This one ranks animals by: {topic}.
+For each joke ask: does it make sense at once, does it use something true about the animal, does
+the second sentence surprise? Score 1-10. Most jokes deserve 3-5, and 8 means people would repeat
+it to a friend.
+{jokes}
+Return JSON {{"scores": [{{"id": 0, "score": 0}}]}}"""
 
 
 def _ask(prompt: str, temperature: float) -> dict:
@@ -175,14 +193,30 @@ def _finish(build, notes: str) -> Script:
     raise StudioError(f"No usable {notes} after 3 tries.{problem}")
 
 
+def _score(jokes: list[dict], topic: str) -> None:
+    """Have the main model grade every joke, and sort them best first.
+
+    There is no stand-in: on 16 jokes the small model's order didn't match (-0.19)."""
+    listing = "\n".join(f"{j['id']}. ({j['animal']}) {j['joke']}" for j in jokes)
+    try:
+        answer = json.loads(ask_llm([{"role": "user", "content": JUDGE.format(topic=topic, jokes=listing)}],
+                                    0.2, 4000))
+        scores = {_number(grade["id"]): float(grade["score"]) for grade in answer["scores"]}
+    except (ValueError, KeyError, TypeError) as error:
+        raise StudioError(f"The judge's answer made no sense: {error}") from error
+    for joke in jokes:
+        joke["score"] = scores.get(joke["id"], 0.0)
+    jokes.sort(key=lambda j: -j["score"])
+
+
 def write_joke_ranking(topic: str, footage: PexelsFootage, avoid: list[str]) -> tuple[Script, list[dict]]:
     """Returns the script and every joke drafted, so a person can swap some in."""
     cast: dict[str, dict[int, str]] = {}
     for animal in random.sample(ANIMALS, len(ANIMALS)):
-        clips = _find(footage, animal, 5)
-        if clips:
-            cast[animal] = clips
-        if len(cast) == 7:
+        clips = {n: text for n, text in _find(footage, animal, 80).items() if _alone(text, animal)}
+        if clips:  # any good clip will do: the joke comes from the animal, not the picture
+            cast[animal] = dict(random.sample(list(clips.items()), 1))
+        if len(cast) == 8:
             break
     if len(cast) < 5:
         raise StudioError("Not enough animal footage found")
@@ -196,66 +230,46 @@ def write_joke_ranking(topic: str, footage: PexelsFootage, avoid: list[str]) -> 
     log.info("Premise: %s", topic)
 
     samples, lines = _examples("joke_ranking")
-    drafts: list[dict] = []
     animals = list(cast)
-    for group in (animals[:4], animals[4:]):
-        if not group:
-            continue
-        listing = "\n".join(
-            f"{animal}: " + "; ".join(f"[{number}] {text}" for number, text in cast[animal].items())
-            for animal in group
-        )
-        drafts += _ask(f"""Write jokes for a short video ranking animals by: {topic}
-
-{VOICE_NOTES}
-{samples}
-Clips you have, by animal:
-{listing}
-
-For every animal write 3 jokes of 6-14 words, each about one of its clips. Every joke uses a
-different one of these devices from the animal's other two:
-{DEVICES}
-Refer to the animal by name or "it". Never write "claims to", "promises to", "offers to",
-"insists on" or "says he'll ..., but".
-Return compact JSON {{"jokes": [{{"clip": 123, "joke": ""}}]}}""", 0.9).get("jokes", [])
-    owner = {number: animal for animal, clips in cast.items() for number in clips}
-    jokes = []
-    for draft in drafts:
-        clip = _number(draft.get("clip"))
-        if clip in owner and draft.get("joke") and not _copied(draft["joke"], lines):
-            jokes.append({"id": len(jokes), "animal": owner[clip], "clip": clip,
-                          "joke": draft["joke"]})
-    if len({j["animal"] for j in jokes}) < 5:
+    jokes: list[dict] = []
+    for pair in zip(animals[::2], [*animals[1::2], None]):
+        names = [name for name in pair if name]
+        answer = _ask(JOKES.format(topic=topic, animals=", ".join(names), samples=samples), 0.8)
+        for draft in answer.get("jokes", []):
+            animal = next((n for n in names if n.split()[0] in str(draft.get("animal", "")).lower()), "")
+            joke = str(draft.get("joke", ""))
+            if animal and 5 <= len(joke.split()) <= 15 and not _copied(joke, lines):
+                jokes.append({"id": len(jokes), "animal": animal, "joke": joke})
+    _score(jokes, topic)
+    best: dict[str, dict] = {}
+    for joke in jokes:  # sorted, so the first of each animal is its best
+        best.setdefault(joke["animal"], joke)
+    if len(best) < 5:
         raise StudioError("The writer didn't produce enough jokes. Run it again.")
+    first, second, *rest = list(best.values())[:5]
+    order = [second, *reversed(rest), first]  # a strong opener, then build to the best
+    log.info("Best jokes score %s out of 10", ", ".join(str(j["score"]) for j in order))
 
     def build(problem: str) -> dict:
-        pick = _ask(f"""You are a hard-to-please comedy editor. Video: animals ranked by: {topic}
+        words = _ask(f"""A deadpan video ranks animals by: {topic}. The countdown:
+{chr(10).join(f"#{5 - i} The {j['animal']}: {j['joke']}" for i, j in enumerate(order))}
 
-Drafts:
-{chr(10).join(f"{j['id']}. ({j['animal']}) {j['joke']}" for j in jokes)}
-
-Choose the 5 funniest, all different animals, no two with the same kind of joke. Order them
-for a countdown: a strong one opens at #5, the funniest is #1, and the order must make sense
-as a ranking by the premise. You may tighten wording, never pad it: 14 words at most each.
-{VOICE_NOTES}
-Also write:
-- title: at most 45 characters
-- hook: one sentence of at most 9 words, says the premise plainly
-- outro: one sentence of at most 9 words, a last dry line that calls back to the #5 animal{problem}
-Return JSON {{"title": "", "hook": "", "outro": "",
- "picks": [{{"rank": 5, "id": 0, "name": "The Goose", "joke": ""}}]}}""", 0.4)
-        by_id = {joke["id"]: joke for joke in jokes}
-        picks = [(p, by_id[_number(p["id"])]) for p in pick["picks"]]
-        shown = {joke["animal"] for _, joke in picks}
-        absent = [a for a in cast if a not in shown and a.split()[0] in pick.get("outro", "").lower()]
+Write:
+- title: "Animals Ranked As ..." or similar, plain, at most 45 characters
+- hook: at most 9 words, says the premise plainly, like "Animals, ranked as roommates."
+- outro: at most 9 words, one last dry fact about the {order[0]['animal']} from #5, as if it is
+  still going on. Mention no animal that isn't in the countdown.{problem}
+Return JSON {{"title": "", "hook": "", "outro": ""}}""", 0.5)
+        shown = {joke["animal"] for joke in order}
+        absent = [a for a in cast if a not in shown and a.split()[0] in words.get("outro", "").lower()]
         if absent:
-            raise ValueError(f"the outro mentions the {absent[0]}, which isn't one of your picks")
+            raise ValueError(f"the outro mentions the {absent[0]}, which isn't in the countdown")
         return {
-            "format": "joke_ranking", "title": pick["title"], "hook": pick["hook"],
-            "outro": pick.get("outro", ""),
-            "items": [{"rank": p["rank"], "name": p["name"], "narration": p["joke"],
-                       "clip_ids": [joke["clip"]], "queries": [joke["animal"]]}
-                      for p, joke in picks],
+            "format": "joke_ranking", "title": words["title"], "hook": words["hook"],
+            "outro": words.get("outro", ""),
+            "items": [{"rank": 5 - i, "name": f"The {j['animal'].removesuffix(' dog').title()}",
+                       "narration": j["joke"], "clip_ids": [next(iter(cast[j["animal"]]))],
+                       "queries": [j["animal"]]} for i, j in enumerate(order)],
         }
 
     return _finish(build, "joke ranking"), jokes

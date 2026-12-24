@@ -32,43 +32,44 @@ def writer(monkeypatch, *answers):
 
 
 def drafts(prompt):
-    ids = [part.split("]")[0] for part in prompt.split("[") if part.split("]")[0].isdigit()]
-    return {"jokes": [{"clip": f"[{i}]", "joke": f"Joke about clip {i}."}
-                      for i in ids] + [{"clip": 1, "joke": "about a clip that does not exist"}]}
+    names = prompt.split("Animals: ")[1].split(".\n")[0].split(", ")
+    return {"jokes": [{"animal": n, "joke": f"The {n} did thing {i} today. I paid."}
+                      for n in names for i in range(4)] + [{"animal": "unicorn", "joke": "It is not here. I paid."}]}
 
 
-def picks(prompt):
-    chosen, seen = [], set()
-    for line in prompt.splitlines():
-        number, _, rest = line.partition(". (")
-        animal = rest.partition(")")[0]
-        if number.isdigit() and animal not in seen and len(chosen) < 5:
-            seen.add(animal)
-            chosen.append({"rank": 5 - len(chosen), "id": int(number), "name": f"The {animal}",
-                           "joke": "It paid rent once and still brings it up."})
-    return {"title": "Roommates", "hook": "Animals ranked as roommates.", "outro": "Rent is due.",
-            "picks": chosen}
+def grades(prompt):
+    ids = [int(line.split(".")[0]) for line in prompt.splitlines() if line.split(".")[0].isdigit()]
+    return {"scores": [{"id": i, "score": i % 10} for i in ids]}
 
 
-def test_each_joke_keeps_the_clip_it_was_written_for(monkeypatch):
-    writer(monkeypatch, drafts, drafts, picks)
+WORDS = {"title": "Roommates", "hook": "Animals ranked as roommates.", "outro": "Rent is due."}
+ROUND = [drafts] * 4 + [grades]  # eight animals, two at a time
+
+
+def test_only_the_best_joke_of_each_animal_is_used(monkeypatch):
+    writer(monkeypatch, *ROUND, WORDS)
     made, spare = comedy.write_joke_ranking("roommates", Search(), [])
-    clip_of = {j["animal"]: j["clip"] for j in reversed(spare)}
     assert [i.rank for i in made.items] == [5, 4, 3, 2, 1] and made.outro
-    assert all(i.clip_ids == [clip_of[i.queries[0]]] for i in made.items)
-    assert all("not exist" not in j["joke"] for j in spare)
+    assert len({i.queries[0] for i in made.items}) == 5
+    score = {j["joke"]: j["score"] for j in spare}
+    marks = [score[i.narration] for i in made.items]
+    assert marks[-1] == max(marks) and marks[0] == sorted(marks)[-2]  # best last, second best first
+    for item in made.items:  # each joke is shown over a clip of its own animal
+        assert item.clip_ids[0] in {clip["id"] for clip in Search().search(item.queries[0])[:-1]}
+    assert all("not here" not in j["joke"] for j in spare)
 
 
 def test_the_outro_cannot_mention_an_animal_that_was_cut(monkeypatch):
     def with_absent(prompt):
-        answer = picks(prompt)
-        shown = {p["name"].split()[1] for p in answer["picks"]}
-        cut = next(line.split("(")[1].split(")")[0] for line in prompt.splitlines()
-                   if ". (" in line and line.split("(")[1].split(")")[0].split()[0] not in shown)
-        return {**answer, "outro": f"The {cut} is still here."}
-    prompts = writer(monkeypatch, drafts, drafts, with_absent, picks)
+        cut = next(a for a in cast if f"The {a}:" not in prompt)
+        return {**WORDS, "outro": f"The {cut} is still here."}
+    cast = []
+    def remember(prompt):
+        cast.extend(prompt.split("Animals: ")[1].split(".\n")[0].split(", "))
+        return drafts(prompt)
+    prompts = writer(monkeypatch, *[remember] * 4, grades, with_absent, WORDS)
     comedy.write_joke_ranking("roommates", Search(), [])
-    assert "isn't one of your picks" in prompts[3]
+    assert "isn't in the countdown" in prompts[6]
 
 
 @pytest.mark.parametrize("text,alone", [
@@ -88,15 +89,15 @@ def test_the_writer_learns_from_approved_videos(monkeypatch, tmp_path):
     line = "Head out the window. The police got a lovely photo."
     (queue / "a.json").write_text(json.dumps(
         {"script": {"format": "joke_ranking", "items": [{"narration": line}]}}))
-    prompts = writer(monkeypatch, drafts, drafts, picks)
+    prompts = writer(monkeypatch, *ROUND, WORDS)
     comedy.write_joke_ranking("roommates", Search(), [])
     assert line in prompts[0] and comedy.approved("monologue") == []
 
 
-def test_a_bad_edit_is_sent_back_with_the_reason(monkeypatch):
-    prompts = writer(monkeypatch, drafts, drafts, {"title": "x", "hook": "y", "picks": []}, picks)
+def test_a_bad_title_is_sent_back_with_the_reason(monkeypatch):
+    prompts = writer(monkeypatch, *ROUND, {"title": "x", "outro": "y"}, WORDS)
     comedy.write_joke_ranking("roommates", Search(), [])
-    assert "rejected" in prompts[3] and "items" in prompts[3]
+    assert "rejected" in prompts[6] and "hook" in prompts[6]
 
 
 def test_a_monologue_only_uses_clips_of_its_animal(monkeypatch):
@@ -147,3 +148,13 @@ def test_the_main_model_steps_in_when_the_comedy_one_refuses(monkeypatch):
 
     monkeypatch.setattr(comedy, "ask_llm", ask)
     assert comedy._ask("hi", 1) == {"ok": 1} and models == [config.COMEDY_MODEL, ""]
+
+
+def test_a_used_up_daily_limit_says_when_to_come_back(monkeypatch):
+    class Refused:
+        status_code, text, headers = 429, "requests per day", {"retry-after": "864"}
+
+    monkeypatch.setenv("GROQ_API_KEY", "x")
+    monkeypatch.setattr(script.requests, "post", lambda *a, **k: Refused())
+    with pytest.raises(StudioError, match="Try again in 14 minutes"):
+        script.ask_llm([{"role": "user", "content": "hi"}])

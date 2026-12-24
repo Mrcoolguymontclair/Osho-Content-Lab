@@ -99,7 +99,7 @@ posting twice.
 |---|---|
 | `script.py` | The script format; writes factual ones with an LLM and rejects bad ones |
 | `facts.py` | Checks countdowns against Wikipedia and repairs what's wrong |
-| `comedy.py` | Finds clips first, drafts several jokes for each, keeps the best |
+| `comedy.py` | Finds clips first, drafts four jokes per animal, and a second model picks the best |
 | `clips.py` | The funny clip library and the videos cut from it |
 | `voice.py` | Narration with a timestamp for every word |
 | `footage.py` | Finds Pexels clips; an LLM keeps only those whose description fits the subject |

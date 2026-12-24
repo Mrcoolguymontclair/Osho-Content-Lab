@@ -188,7 +188,8 @@ def ask_llm(messages: list[dict], temperature: float = 0.8, max_tokens: int = 40
         except ValueError:
             wait = 2**attempt
         if wait > 60:
-            break
+            raise StudioError(f"Groq's free limit for {body['model']} is used up. "
+                              f"Try again in {wait / 60:.0f} minutes.")
         log.info("  Groq is busy or at its free limit, waiting %.0fs", wait)
         time.sleep(wait + 0.5)
     raise StudioError(f"Groq failed. {detail}")
