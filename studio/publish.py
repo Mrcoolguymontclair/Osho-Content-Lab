@@ -1,7 +1,7 @@
-"""Review finished videos and send approved ones to YouTube, always as private.
+"""Review finished videos and send approved ones to YouTube.
 
-Going public stays a click by a person in YouTube Studio: this tool never asks
-Google for the permission that would let it change a video after uploading.
+Uploads are private unless the caller asks for public, which only the autopilot
+does, for a channel it was told to run. Protected channels are never touched.
 """
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ from .config import StudioError
 log = logging.getLogger(__name__)
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
           "https://www.googleapis.com/auth/youtube.readonly"]  # to show which channel it is
+PROTECTED = "oshostudios"  # the owner's own channel: nothing here may act on it
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
 CHANNEL_URL = "https://www.googleapis.com/youtube/v3/channels"
 CATEGORIES = {"ranking": "27"}  # Education; everything else is Comedy
@@ -202,14 +203,28 @@ def _explain(response) -> str:
         return f"HTTP {response.status_code}: {response.text[:200]}"
 
 
+def _plain(name: str) -> str:
+    return "".join(c for c in name.lower() if c.isalnum())
+
+
 def channel(google=None) -> str:
-    response = _call(google or _google(), "GET", CHANNEL_URL, params={"part": "snippet", "mine": "true"})
+    """The signed-in channel's name. Refuses the protected channel."""
+    return channel_details(google)["snippet"]["title"]
+
+
+def channel_details(google=None) -> dict:
+    response = _call(google or _google(), "GET", CHANNEL_URL, params={
+        "part": "snippet,contentDetails,brandingSettings", "mine": "true"})
     if response.status_code != 200:
         raise StudioError(f"Couldn't read your channel. {_explain(response)}")
     items = response.json().get("items")
     if not items:
         raise StudioError("That Google account has no YouTube channel")
-    return items[0]["snippet"]["title"]
+    names = items[0]["snippet"]["title"], items[0]["snippet"].get("customUrl", "")
+    if any(_plain(name).startswith(PROTECTED) for name in names):
+        raise StudioError(f"This sign-in is for the channel '{names[0]}', which is off limits. "
+                          "Sign in again and pick another channel.")
+    return items[0]
 
 
 # ---- Uploading ----
@@ -219,13 +234,13 @@ def uploads_today() -> int:
     return sum(item.review.uploaded_at.startswith(today) for item in finished_videos())
 
 
-def _start(item: Finished, google) -> str:
+def _start(item: Finished, google, privacy: str) -> str:
     review = item.review
     body = {
         "snippet": {"title": review.title.strip(), "description": review.description,
                     "categoryId": CATEGORIES.get(item.manifest.get("format", "ranking"), COMEDY)},
         # YouTube makes a video public if privacyStatus is left out
-        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": review.made_for_kids,
+        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": review.made_for_kids,
                    "containsSyntheticMedia": review.synthetic},
     }
     response = _call(google, "POST", UPLOAD_URL, json=body,
@@ -271,28 +286,29 @@ def _send(item: Finished, google) -> dict:
     raise StudioError(f"The upload didn't finish. Upload again to resume it. {detail}")
 
 
-def upload(item: Finished, google=None) -> str:
-    """Upload one approved video as private. Returns its YouTube Studio link."""
+def upload(item: Finished, google=None, privacy: str = "private", most_a_day: int = 0) -> str:
+    """Upload one approved video. Returns its YouTube Studio link."""
     item = load(item.folder)  # the decision on disk counts, not a stale screen
     review = item.review
     if review.status != APPROVED:
         raise StudioError(f"Only approved videos can be uploaded; this one is {review.status}")
     if item.problems:
         raise StudioError("Can't upload: " + "; ".join(item.problems))
-    if uploads_today() >= config.MAX_UPLOADS_PER_DAY:
-        raise StudioError(f"Today's limit of {config.MAX_UPLOADS_PER_DAY} is used up. A flood of "
+    limit = most_a_day or config.MAX_UPLOADS_PER_DAY
+    if uploads_today() >= limit:
+        raise StudioError(f"Today's limit of {limit} is used up. A flood of "
                           "uploads looks like spam to YouTube. Try tomorrow.")
     google = google or _google()
     review.channel = channel(google)
     if not review.session:
-        review.session = _start(item, google)
+        review.session = _start(item, google, privacy)
         item.save()
     result = _send(item, google)
     review.video_id, review.status, review.session = result["id"], UPLOADED, ""
     review.uploaded_at = datetime.now().isoformat(timespec="seconds")
     item.save()
-    if result.get("status", {}).get("privacyStatus") != "private":
-        raise StudioError(f"The video went up but YouTube didn't report it as private. "
+    if result.get("status", {}).get("privacyStatus") != privacy:
+        raise StudioError(f"The video went up but YouTube didn't report it as {privacy}. "
                           f"Check it now: {studio_link(review.video_id)}")
     return studio_link(review.video_id)
 

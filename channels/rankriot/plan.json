@@ -1,0 +1,12 @@
+{
+  "name": "RankRiot",
+  "status": "paused",
+  "last_session": "2026-12-24T00:00:00+00:00",
+  "experiments": {
+    "e001": {
+      "question": "Do joke rankings or animal monologues keep people watching?",
+      "a": "joke ranking",
+      "b": "animal monologue"
+    }
+  }
+}

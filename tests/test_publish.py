@@ -111,6 +111,17 @@ def test_the_tool_cannot_ask_to_change_videos_later():
     assert {s.rsplit("/", 1)[1] for s in publish.SCOPES} == {"youtube.upload", "youtube.readonly"}
 
 
+@pytest.mark.parametrize("name", ["oshostudios", "Osho Studios", "OshoStudios.official"])
+def test_the_owners_own_channel_is_never_touched(name, monkeypatch):
+    youtube = YouTube()
+    normal = youtube.request
+    monkeypatch.setattr(youtube, "request", lambda method, url, **k: Reply(
+        200, {"items": [{"snippet": {"title": name}}]}) if url == publish.CHANNEL_URL else normal(method, url, **k))
+    with pytest.raises(StudioError, match="off limits"):
+        publish.upload(finished(status="approved"), youtube)
+    assert not youtube.started
+
+
 def test_an_expired_sign_in_says_what_to_do():
     from google.auth.exceptions import RefreshError
 

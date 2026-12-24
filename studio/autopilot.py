@@ -1,0 +1,347 @@
+"""Run a YouTube channel as a series of experiments.
+
+Two files per channel, so the two workers never edit the same one:
+- plan.json and queue/: what to post. Written by whoever makes the videos.
+- log.json: what happened. Written by the timer that posts and reads stats.
+"""
+from __future__ import annotations
+
+import itertools
+import json
+import logging
+import statistics
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from . import config, publish
+from .config import StudioError
+from .pipeline import make_video
+from .script import parse_script
+
+log = logging.getLogger(__name__)
+POSTS_A_DAY = 4
+QUIET_AFTER = timedelta(days=3)   # no session for this long: stretch the reserve
+MIN_GAP = timedelta(hours=2)
+WATCH_DAYS = 2                    # stats cover the posting day and this many after it
+STATS_DELAY = 3                   # days YouTube needs to finish its numbers
+GIVE_UP_DAYS = 7                  # no numbers by then means nobody watched
+MIN_VIEWS, MIN_VIDEOS = 50, 4
+MIN_GAIN, MAX_LUCK = 1.10, 0.10
+VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos"
+PLAYLIST_URL = "https://www.googleapis.com/youtube/v3/playlistItems"
+REPORTS_URL = "https://youtubeanalytics.googleapis.com/v2/reports"
+
+
+def now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+@dataclass
+class Channel:
+    slug: str
+
+    @property
+    def folder(self) -> Path:
+        return config.CHANNELS_DIR / self.slug
+
+    def __post_init__(self) -> None:
+        if not (self.folder / "plan.json").exists():
+            raise StudioError(f"There's no channel called {self.slug} in {config.CHANNELS_DIR}")
+        self.plan: dict = publish._read(self.folder / "plan.json")
+        self.log: dict = {"posted": [], **publish._read(self.folder / "log.json")}
+
+    @property
+    def problem(self) -> str:
+        """Why posting stopped, unless someone has looked and resumed since."""
+        found = self.log.get("problem", {})
+        return found["what"] if found and found["at"] > self.plan.get("resumed_at", "") else ""
+
+    def save_plan(self) -> None:
+        publish._write(self.folder / "plan.json", self.plan)
+
+    def save_log(self) -> None:
+        publish._write(self.folder / "log.json", self.log)
+
+    def queue(self) -> list[dict]:
+        """Everything not posted yet: experiments first, then the reserve, by file name."""
+        done = {p["id"] for p in self.log["posted"]}
+        entries = [{**publish._read(path), "id": path.stem}
+                   for path in sorted((self.folder / "queue").glob("*.json")) if path.stem not in done]
+        return sorted(entries, key=lambda e: not e.get("experiment"))
+
+    # ---- signing in ----
+
+    def google(self):
+        """Sign in as this channel, and make sure it really is this channel."""
+        from google.auth.transport.requests import AuthorizedSession
+        from google.oauth2.credentials import Credentials
+
+        client = config.setting("YOUTUBE_CLIENT")
+        token = config.setting(f"YOUTUBE_TOKEN_{self.slug.upper()}")
+        if not client or not token:
+            raise StudioError(f"{self.slug} isn't connected to YouTube yet")
+        try:
+            details = next(iter(json.loads(client).values()))
+            google = AuthorizedSession(Credentials(
+                None, refresh_token=token.strip(), client_id=details["client_id"],
+                client_secret=details["client_secret"], token_uri="https://oauth2.googleapis.com/token"))
+        except (ValueError, KeyError, StopIteration, AttributeError) as error:
+            raise StudioError("YOUTUBE_CLIENT must hold the whole JSON file from Google") from error
+        self.details(google)
+        return google
+
+    def details(self, google) -> dict:
+        found = publish.channel_details(google)
+        name = found["snippet"]["title"]
+        expected = self.log.get("channel_id")
+        if (expected and found["id"] != expected) or (
+                not expected and publish._plain(name) != publish._plain(self.plan["name"])):
+            raise StudioError(f"This sign-in is for '{name}', not {self.plan['name']}. "
+                              "Sign in again and pick the right channel.")
+        self.log["channel_id"] = found["id"]
+        return found
+
+
+# ---- filling the queue ----
+
+def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "") -> str:
+    """Queue a finished video, as its script. It is rendered again just before posting."""
+    from . import listen
+
+    item = publish.load(folder)
+    if item.review.status != publish.APPROVED:
+        raise StudioError("Watch the video and approve it first")
+    script = parse_script(item.script)
+    if not all(i.clip_ids for i in script.items):
+        raise StudioError("This script doesn't name its exact clips, so it could come out different")
+    if script.format == "ranking":
+        raise StudioError("Countdowns can't be queued yet: their fact check isn't carried along")
+    if experiment and (experiment not in channel.plan["experiments"] or arm not in ("a", "b")):
+        raise StudioError("Name an experiment from plan.json, and arm a or b")
+    titles = [publish._plain(e["title"]) for e in channel.queue() + channel.log["posted"]]
+    if publish._plain(item.review.title) in titles:
+        raise StudioError(f"There's already a video called '{item.review.title}'")
+    found = listen.problems(item.video, script)
+    if found:
+        raise StudioError("; ".join(found))
+    queue = channel.folder / "queue"
+    queue.mkdir(parents=True, exist_ok=True)
+    prefix = f"{experiment}-" if experiment else "reserve-"
+    taken = [int(p.stem[len(prefix):].split("-")[0]) for p in queue.glob(f"{prefix}*.json")
+             if not experiment or p.stem.endswith(f"-{arm}")]
+    number = max(taken, default=0) + 1
+    if experiment:  # a b, b a, a b, ... so neither side always gets the same time of day
+        first = "a" if number % 2 else "b"
+        name = f"{prefix}{number:02d}-{1 if arm == first else 2}-{arm}"
+    else:
+        name = f"{prefix}{number:03d}"
+    data = script.to_dict()
+    data.pop("facts")
+    publish._write(queue / f"{name}.json", {
+        "title": item.review.title.strip(), "description": item.review.description,
+        "made_for_kids": item.review.made_for_kids, "synthetic": item.review.synthetic,
+        "experiment": experiment, "arm": arm, "script": data})
+    return name
+
+
+# ---- posting ----
+
+def posts_allowed(channel: Channel, at: datetime) -> str:
+    """Why nothing may be posted right now, or an empty string."""
+    if channel.plan.get("status") != "running":
+        return "the plan is paused"
+    if channel.problem:
+        return f"stopped: {channel.problem}"
+    times = [datetime.fromisoformat(p["at"]) for p in channel.log["posted"]]
+    seen = datetime.fromisoformat(channel.plan["last_session"])
+    limit = 1 if at - seen > QUIET_AFTER else POSTS_A_DAY
+    if sum(t.date() == at.date() for t in times) >= limit:
+        return f"today's {limit} already posted"
+    if times and at - max(times) < MIN_GAP:
+        return "the last post was under 2 hours ago"
+    return ""
+
+
+def on_channel(google, details: dict, title: str) -> str:
+    """The id of a recent upload with this title, in case a run died after posting it."""
+    playlist = details["contentDetails"]["relatedPlaylists"]["uploads"]
+    response = publish._call(google, "GET", PLAYLIST_URL,
+                             params={"part": "snippet", "playlistId": playlist, "maxResults": 50})
+    if response.status_code == 404:  # a channel with no videos has no list
+        return ""
+    if response.status_code != 200:
+        raise StudioError(f"Couldn't list the channel's videos. {publish._explain(response)}")
+    return next((v["snippet"]["resourceId"]["videoId"] for v in response.json().get("items", [])
+                 if publish._plain(v["snippet"]["title"]) == publish._plain(title)), "")
+
+
+def post_next(channel: Channel, google, voice=None, footage=None) -> str:
+    reason = posts_allowed(channel, now())
+    if reason:
+        return f"Not posting: {reason}"
+    queue = channel.queue()
+    if not queue:
+        return "Not posting: the queue and the reserve are empty"
+    entry = queue[0]
+    video_id = on_channel(google, channel.details(google), entry["title"])
+    if not video_id:
+        from .footage import PexelsFootage
+        from .voice import EdgeVoice
+
+        script = parse_script(entry["script"])
+        voice = voice or EdgeVoice(*config.FORMAT_VOICES.get(script.format, ("", "")))
+        item = publish.load(make_video(script, voice, footage or PexelsFootage()).parent)
+        for key in ("title", "description", "made_for_kids", "synthetic"):
+            setattr(item.review, key, entry[key])
+        publish.decide(item, publish.APPROVED)
+        publish.upload(item, google, privacy="public", most_a_day=POSTS_A_DAY)
+        video_id = publish.load(item.folder).review.video_id
+    channel.log["posted"].append({
+        "id": entry["id"], "video_id": video_id, "title": entry["title"],
+        "experiment": entry.get("experiment", ""), "arm": entry.get("arm", ""),
+        "at": now().isoformat(timespec="seconds")})
+    channel.save_log()
+    return f"Posted {entry['title']}: https://youtube.com/shorts/{video_id}"
+
+
+def health(channel: Channel, google) -> None:
+    """Stop posting if YouTube took down, rejected or hid something. Raises once per video."""
+    posted = [p for p in channel.log["posted"] if "problem" not in p][-50:]
+    if not posted:
+        return
+    response = publish._call(google, "GET", VIDEOS_URL, params={
+        "part": "status,statistics", "id": ",".join(p["video_id"] for p in posted), "maxResults": 50})
+    if response.status_code != 200:
+        raise StudioError(f"Couldn't check the channel's videos. {publish._explain(response)}")
+    new = []
+    found = {v["id"]: v for v in response.json().get("items", [])}
+    for post in posted:
+        video = found.get(post["video_id"])
+        status = video["status"] if video else {}
+        if video:
+            post["views_now"] = int(video.get("statistics", {}).get("viewCount", 0))
+        if not video or status.get("uploadStatus") in ("rejected", "failed", "deleted"):
+            why = status.get("rejectionReason") or status.get("failureReason") or "it's gone"
+            post["problem"] = f"YouTube removed or refused '{post['title']}' ({why})"
+        elif status.get("privacyStatus") != "public":
+            post["problem"] = f"'{post['title']}' is not public"
+        if "problem" in post:
+            new.append(post["problem"])
+    if new:
+        channel.log["problem"] = {"what": "; ".join(new), "at": now().isoformat(timespec="seconds")}
+        raise StudioError(f"Posting stopped. {channel.log['problem']['what']}")
+
+
+# ---- measuring ----
+
+def _report(google, video_id: str, start: date, end: date, metrics: str) -> dict:
+    response = publish._call(google, "GET", REPORTS_URL, params={
+        "ids": "channel==MINE", "startDate": start.isoformat(), "endDate": end.isoformat(),
+        "metrics": metrics, "filters": f"video=={video_id}"})
+    if response.status_code != 200:
+        raise StudioError(f"Couldn't read the stats. {publish._explain(response)}")
+    data = response.json()
+    rows = data.get("rows") or []
+    return dict(zip((h["name"] for h in data.get("columnHeaders", [])), rows[0])) if rows else {}
+
+
+def measure(channel: Channel, google) -> int:
+    """Read stats for every video whose window is complete. Returns how many."""
+    count = 0
+    for post in channel.log["posted"]:
+        start = datetime.fromisoformat(post["at"]).date()
+        end = start + timedelta(days=WATCH_DAYS)
+        if "stats" in post or now().date() < end + timedelta(days=STATS_DELAY):
+            continue
+        late = now().date() >= end + timedelta(days=GIVE_UP_DAYS)
+        counts = _report(google, post["video_id"], start, end, "views,engagedViews,likes,subscribersGained")
+        if not counts and not late:
+            continue  # YouTube hasn't finished its numbers; ask again next time
+        watched = _report(google, post["video_id"], start, end, "averageViewPercentage,averageViewDuration")
+        post["stats"] = {"views": 0, "engagedViews": 0, **counts, **watched}
+        count += 1
+    return count
+
+
+def luck(a: list[float], b: list[float]) -> float:
+    """Chance of a gap in medians this big if A and B were really the same (permutation test)."""
+    everything, size = a + b, len(a)
+    gap = abs(statistics.median(a) - statistics.median(b))
+    hits = total = 0
+    for chosen in itertools.combinations(range(len(everything)), size):
+        left = [everything[i] for i in chosen]
+        right = [v for i, v in enumerate(everything) if i not in chosen]
+        hits += abs(statistics.median(left) - statistics.median(right)) >= gap - 1e-12
+        total += 1
+    return hits / total
+
+
+def compare(channel: Channel, experiment: str) -> dict:
+    """Decide an experiment by the rule fixed in the README."""
+    posts = [p for p in channel.log["posted"] if p["experiment"] == experiment]
+    waiting = sum(e.get("experiment") == experiment for e in channel.queue())
+    if not posts or waiting or any("stats" not in p for p in posts):
+        return {"result": "running", "posted": len(posts), "to_post": waiting}
+    stay, watched = {"a": [], "b": []}, {"a": [], "b": []}
+    for post in posts:
+        stats = post["stats"]
+        if stats["views"] >= MIN_VIEWS:
+            stay[post["arm"]].append(stats["engagedViews"] / stats["views"])
+            watched[post["arm"]].append(stats.get("averageViewPercentage", 0))
+    if min(len(stay["a"]), len(stay["b"])) < MIN_VIDEOS:
+        return {"result": "not enough reach", "counted": {k: len(v) for k, v in stay.items()}}
+    middle = {arm: statistics.median(values) for arm, values in stay.items()}
+    kept = {arm: statistics.median(values) for arm, values in watched.items()}
+    chance = luck(stay["a"], stay["b"])
+    result = "tie"
+    for best, other in (("a", "b"), ("b", "a")):
+        if (middle[best] >= MIN_GAIN * middle[other] and chance < MAX_LUCK
+                and kept[best] >= 0.9 * kept[other]):
+            result = best
+    return {"result": result, "stayed": middle, "watched": kept, "luck": round(chance, 3)}
+
+
+# ---- everything the timer does ----
+
+def tick(channel: Channel, post: bool = True) -> list[str]:
+    """One run of the timer. Every outcome is saved in the log, errors included."""
+    said: list[str] = []
+    try:
+        google = channel.google()
+        said.append(f"Connected to {channel.plan['name']}")
+        if post:
+            health(channel, google)
+            said.append(f"Measured {measure(channel, google)} videos")
+            said.append(post_next(channel, google))
+        channel.log.pop("last_error", None)
+    except StudioError as error:
+        channel.log["last_error"] = str(error)
+        raise
+    finally:
+        channel.log["last_run"] = now().isoformat(timespec="seconds")
+        channel.log["said"] = said
+        channel.save_log()
+    return said
+
+
+def summary(channel: Channel) -> str:
+    """The channel's state in plain words, for the weekly report."""
+    week = now() - timedelta(days=7)
+    posted = [p for p in channel.log["posted"] if datetime.fromisoformat(p["at"]) > week]
+    queue = channel.queue()
+    reserve = sum(not e.get("experiment") for e in queue)
+    lines = [f"# {channel.plan['name']}", "",
+             f"- Posted this week: {len(posted)} (all time {len(channel.log['posted'])})",
+             f"- Views on this week's videos so far: {sum(p.get('views_now', 0) for p in posted)}",
+             f"- Waiting to post: {len(queue) - reserve}, plus {reserve} in reserve",
+             f"- Status: {channel.problem or channel.plan.get('status')}"]
+    if channel.log.get("last_error"):
+        lines.append(f"- Last error: {channel.log['last_error']}")
+    lines += ["", "## Experiments"]
+    for name, details in channel.plan["experiments"].items():
+        lines.append(f"- **{details['question']}** {json.dumps(compare(channel, name))}")
+    lines += ["", "## This week's videos"]
+    lines += [f"- [{p['title']}](https://youtube.com/shorts/{p['video_id']}): {p.get('views_now', 0)} views"
+              for p in posted] or ["- none"]
+    return "\n".join(lines) + "\n"

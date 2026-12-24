@@ -1,0 +1,211 @@
+import json
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from studio import autopilot, config, listen, publish
+from studio.config import StudioError
+from studio.script import parse_script
+
+START = datetime(2027, 1, 4, 14, 17, tzinfo=timezone.utc)
+
+
+class Reply:
+    def __init__(self, status, data):
+        self.status_code, self.data, self.text = status, data, str(data)
+
+    def json(self):
+        return self.data
+
+
+class Google:
+    def __init__(self, name="RankRiot"):
+        self.name, self.videos, self.stats, self.titles = name, {}, {}, {}
+
+    def request(self, method, url, timeout, params=None, **_):
+        if url == publish.CHANNEL_URL:
+            return Reply(200, {"items": [{"id": "UC1", "snippet": {"title": self.name},
+                                          "contentDetails": {"relatedPlaylists": {"uploads": "UU1"}}}]})
+        if url == autopilot.PLAYLIST_URL:
+            return Reply(200, {"items": [{"snippet": {"title": t, "resourceId": {"videoId": v}}}
+                                         for v, t in self.titles.items()]})
+        if url == autopilot.VIDEOS_URL:
+            return Reply(200, {"items": [{"id": v, **self.videos[v]} for v in params["id"].split(",")
+                                         if v in self.videos]})
+        assert url == autopilot.REPORTS_URL
+        row = self.stats.get(params["filters"].split("==")[1])
+        names = params["metrics"].split(",")
+        return Reply(200, {"columnHeaders": [{"name": n} for n in names],
+                           "rows": [[row[n] for n in names]] if row else []})
+
+
+def stats(stay, watched=80, views=100):
+    return {"views": views, "engagedViews": stay * views, "likes": 1, "subscribersGained": 0,
+            "averageViewPercentage": watched, "averageViewDuration": 20}
+
+
+@pytest.fixture
+def clock(monkeypatch):
+    time = {"now": START}
+    monkeypatch.setattr(autopilot, "now", lambda: time["now"])
+    return time
+
+
+@pytest.fixture
+def channel(clock):
+    folder = config.CHANNELS_DIR / "rankriot"
+    (folder / "queue").mkdir(parents=True)
+    (folder / "plan.json").write_text(json.dumps({
+        "name": "RankRiot", "status": "running", "last_session": START.isoformat(),
+        "experiments": {"e1": {"question": "Which?", "a": "x", "b": "y"}}}))
+    return autopilot.Channel("rankriot")
+
+
+SCRIPT = {"title": "Goose", "hook": "Look at this goose.", "format": "monologue", "outro": "Bye now.",
+          "items": [{"narration": f"This is line number {n} from the goose.", "footage": ["goose"],
+                     "clip_ids": [n]} for n in (1, 2, 3)]}
+
+
+def queued(channel, name, experiment="", arm=""):
+    (channel.folder / "queue" / f"{name}.json").write_text(json.dumps({
+        "title": name, "description": "", "made_for_kids": False, "synthetic": False,
+        "experiment": experiment, "arm": arm, "script": SCRIPT}))
+
+
+@pytest.fixture
+def posting(monkeypatch):
+    """Rendering and uploading are tested elsewhere; record what would go up."""
+    sent = []
+
+    def make(script, voice, footage):
+        folder = config.OUTPUT_DIR / f"v{len(sent)}"
+        folder.mkdir(parents=True)
+        (folder / "manifest.json").write_text(json.dumps({"title": script.title, "format": script.format}))
+        return folder / "video.mp4"
+
+    def upload(item, google, privacy, most_a_day):
+        sent.append((item.review.title, privacy))
+        item.review.video_id = f"id{len(sent)}"
+        item.save()
+
+    monkeypatch.setattr(autopilot, "make_video", make)
+    monkeypatch.setattr(publish, "upload", upload)
+    return sent
+
+
+def test_experiments_go_first_and_nothing_posts_twice(channel, posting, clock):
+    queued(channel, "reserve-001")
+    queued(channel, "e1-01-1-a", "e1", "a")
+    google = Google()
+    for _ in range(3):
+        autopilot.post_next(channel, google, voice=1, footage=1)
+        clock["now"] += timedelta(hours=3)
+    assert posting == [("e1-01-1-a", "public"), ("reserve-001", "public")]
+    assert "empty" in autopilot.post_next(channel, google)
+
+
+def test_a_video_already_up_is_recorded_not_reposted(channel, posting):
+    queued(channel, "reserve-001")
+    google = Google()
+    google.titles = {"old": "reserve-001"}
+    autopilot.post_next(channel, google, voice=1, footage=1)
+    assert posting == [] and channel.log["posted"][0]["video_id"] == "old"
+
+
+def test_posting_slows_down_when_no_session_comes(channel, clock):
+    def allowed_in_a_day():
+        channel.log["posted"], count = [], 0
+        for hour in range(0, 24, 2):
+            at = clock["now"].replace(hour=hour)
+            if not autopilot.posts_allowed(channel, at):
+                channel.log["posted"].append({"id": str(hour), "at": at.isoformat()})
+                count += 1
+        return count
+    assert allowed_in_a_day() == 4
+    clock["now"] += timedelta(days=5)
+    assert allowed_in_a_day() == 1
+
+
+def test_a_pause_or_a_wrong_channel_stops_everything(channel, posting):
+    queued(channel, "reserve-001")
+    channel.plan["status"] = "paused"
+    assert "paused" in autopilot.post_next(channel, Google())
+    for name in ("OshoStudios", "Someone Else"):
+        with pytest.raises(StudioError):
+            channel.details(Google(name))
+    assert posting == []
+
+
+def test_a_takedown_stops_posting_until_someone_resumes(channel, clock):
+    channel.log["posted"] = [{"id": "a", "video_id": "gone", "title": "Goose", "at": START.isoformat()}]
+    clock["now"] += timedelta(days=1)
+    with pytest.raises(StudioError, match="removed"):
+        autopilot.health(channel, Google())
+    assert "stopped" in autopilot.posts_allowed(channel, clock["now"])
+    autopilot.health(channel, Google())  # reported once, not on every run
+    channel.plan["resumed_at"] = (clock["now"] + timedelta(hours=1)).isoformat()
+    assert not autopilot.posts_allowed(channel, clock["now"])
+
+
+def test_late_stats_are_asked_for_again_not_saved_as_zero(channel, clock):
+    channel.log["posted"] = [{"id": "a", "video_id": "v", "title": "G", "at": START.isoformat()}]
+    google = Google()
+    clock["now"] += timedelta(days=4)
+    assert autopilot.measure(channel, google) == 0
+    clock["now"] += timedelta(days=2)
+    assert autopilot.measure(channel, google) == 0 and "stats" not in channel.log["posted"][0]
+    google.stats["v"] = stats(0.5)
+    assert autopilot.measure(channel, google) == 1
+    assert channel.log["posted"][0]["stats"]["engagedViews"] == 50
+
+
+@pytest.mark.parametrize("a,b,watched_b,views,result", [
+    ([.5, .52, .54, .51, .53, .5], [.7, .72, .74, .71, .73, .7], 80, 100, "b"),
+    ([.5, .52, .54, .51, .53, .5], [.7, .72, .74, .71, .73, .7], 50, 100, "tie"),   # people left sooner
+    ([.5, .52, .54, .51, .53, .5], [.51, .53, .55, .52, .54, .51], 80, 100, "tie"),  # under 10%
+    ([.3, .9, .5, .7, .4, .8], [.9, .4, .8, .5, .95, .6], 80, 100, "tie"),           # could be luck
+    ([.5] * 6, [.9] * 6, 80, 20, "not enough reach"),
+])
+def test_the_rule_for_a_winner(channel, a, b, watched_b, views, result):
+    channel.log["posted"] = [
+        {"id": f"{arm}{i}", "experiment": "e1", "arm": arm, "stats": stats(v, w, views)}
+        for arm, values, w in (("a", a, 80), ("b", b, watched_b)) for i, v in enumerate(values)]
+    assert autopilot.compare(channel, "e1")["result"] == result
+
+
+def approved(name="v", **changes):
+    folder = config.OUTPUT_DIR / name
+    folder.mkdir(parents=True)
+    script = parse_script({**SCRIPT, **changes})
+    (folder / "video.mp4").write_bytes(b"x")
+    (folder / "manifest.json").write_text(json.dumps({"title": name, "format": script.format}))
+    (folder / "script.json").write_text(json.dumps(script.to_dict()))
+    publish.decide(publish.load(folder), publish.APPROVED)
+    return folder
+
+
+def test_only_videos_that_sound_right_are_queued(channel, monkeypatch):
+    folder = approved()
+    heard = {"text": "static noise"}
+    monkeypatch.setattr(listen, "transcribe", lambda video: heard["text"])
+    with pytest.raises(StudioError, match="can be heard"):
+        autopilot.add(channel, folder)
+    heard["text"] = listen.spoken(parse_script(SCRIPT))
+    assert autopilot.add(channel, folder, "e1", "a") == "e1-01-1-a"
+    with pytest.raises(StudioError, match="already"):
+        autopilot.add(channel, folder)
+
+
+def test_arms_swap_order_so_neither_owns_a_time_slot(channel, monkeypatch):
+    monkeypatch.setattr(listen, "problems", lambda *_: [])
+    for i in range(2):
+        for arm in "ab":
+            autopilot.add(channel, approved(f"{arm}{i}"), "e1", arm)
+    assert [e["arm"] for e in channel.queue()] == ["a", "b", "b", "a"]
+
+
+def test_an_error_is_saved_in_the_log(channel):
+    with pytest.raises(StudioError, match="isn't connected"):
+        autopilot.tick(channel)
+    assert "isn't connected" in autopilot.Channel("rankriot").log["last_error"]
+    assert "Last error" in autopilot.summary(channel)

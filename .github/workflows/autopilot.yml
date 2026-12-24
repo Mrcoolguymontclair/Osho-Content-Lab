@@ -1,0 +1,64 @@
+name: Autopilot
+
+# Posts and measures on a timer, with no person or Claude session needed.
+on:
+  schedule:  # four times a day, away from the busy top of the hour
+    - cron: "17 14 * * *"
+    - cron: "17 17 * * *"
+    - cron: "17 20 * * *"
+    - cron: "17 23 * * *"
+  push:      # a change to a plan only checks the sign-in; it never posts
+    branches: [main]
+    paths: ["channels/*/plan.json", ".github/workflows/autopilot.yml"]
+
+concurrency: autopilot   # two runs at once could post the same video twice
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  rankriot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      YOUTUBE_CLIENT: ${{ secrets.YOUTUBE_CLIENT }}
+      YOUTUBE_TOKEN_RANKRIOT: ${{ secrets.YOUTUBE_TOKEN_RANKRIOT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q -r requirements.txt
+      - name: Check, measure and post
+        if: env.YOUTUBE_TOKEN_RANKRIOT != ''
+        run: python autopilot.py rankriot ${{ github.event_name == 'schedule' && 'tick' || 'check' }}
+      - name: Save what happened
+        if: always() && env.YOUTUBE_TOKEN_RANKRIOT != ''
+        run: |
+          git config user.name "autopilot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add channels/rankriot/log.json
+          git diff --cached --quiet || git commit -m "chore: Record autopilot run"
+          for try in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+      - name: Weekly report, if Claude hasn't been here
+        if: github.event.schedule == '17 14 * * *' && env.YOUTUBE_TOKEN_RANKRIOT != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ "$(date -u +%u)" = 7 ] || exit 0
+          python - <<'PY' || exit 0
+          import sys
+          from studio.autopilot import Channel, QUIET_AFTER, now
+          from datetime import datetime
+          seen = datetime.fromisoformat(Channel("rankriot").plan["last_session"])
+          sys.exit(0 if now() - seen > QUIET_AFTER else 1)
+          PY
+          python autopilot.py rankriot report > report.md
+          gh issue create --title "RankRiot weekly report" --body-file report.md --assignee "${{ github.repository_owner }}"

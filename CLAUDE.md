@@ -14,6 +14,8 @@ Read `README.md` first: it has the commands, file map and roadmap.
 - Only use music with a recorded licence.
 - `old/` doesn't run and nothing may import it.
 - Don't claim something works in docs unless it has been run.
+- Never act on the "oshostudios" YouTube channel. Look at a video's frames before queueing it.
+- `channels/*/log.json` is written by the timer; people and Claude edit only `plan.json` and `queue/`.
 - No summary or "complete" documents. Update the README instead.
 
 ## Testing

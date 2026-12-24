@@ -11,6 +11,7 @@ CACHE_DIR = ROOT / "cache"
 MUSIC_DIR = ROOT / "music"
 CLIPS_DIR = ROOT / "clips"
 TOKENS_DIR = ROOT / "tokens"
+CHANNELS_DIR = ROOT / "channels"
 
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 SAMPLE_RATE = 48000

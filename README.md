@@ -142,19 +142,55 @@ countdowns a day (100 requests per model).
    - Maybe later: fake nature documentaries, quizzes with on-screen timers
 4. Publishing: dashboard and private uploads built and tested against a stand-in for YouTube;
    still to do: a first real upload
-5. Run RankRiot: experiments and daily app improvements, planned below, not built
+5. Run RankRiot: experiments and daily app improvements. Built, waiting for the channel's sign-in
 6. Automation: part of step 5
+
+### Running a channel
+
+`channels/<name>/` holds `plan.json` (status, experiments), `queue/` (reviewed scripts waiting
+to post) and `log.json` (what was posted, and its stats). `autopilot.py` works on them, and
+`.github/workflows/autopilot.yml` runs it four times a day.
+
+```bash
+python make_video.py --format monologue "pigeon"        # make it, then watch it
+python autopilot.py rankriot approve output/<folder>
+python autopilot.py rankriot add output/<folder> --experiment e001 --arm b
+python autopilot.py rankriot add output/<folder>        # no experiment: goes to the reserve
+python autopilot.py rankriot report
+python autopilot.py rankriot pause                      # and `run` to start; push to take effect
+```
+
+`add` transcribes the video and refuses it if under 90% of the script can be heard.
+
+**Connecting a channel** (once, in any browser)
+1. In [Google Cloud](https://console.cloud.google.com), signed in as the channel's account, make
+   a project. Enable **YouTube Data API v3** and **YouTube Analytics API**.
+2. Set up the sign-in screen as **External**, then publish it to **In production**. Left in
+   testing, the connection dies after 7 days.
+3. Create an OAuth client of type **Web application** with the redirect address
+   `https://developers.google.com/oauthplayground`. Download its JSON file.
+4. Open the [OAuth Playground](https://developers.google.com/oauthplayground). Under the gear,
+   tick **Use your own OAuth credentials** and paste the client's ID and secret. In step 1 enter
+   `https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/yt-analytics.readonly`,
+   authorize, and pick the right channel. In step 2 press **Exchange** and copy the refresh token.
+5. In the repository's Settings → Secrets and variables → Actions, add `YOUTUBE_CLIENT` (the
+   whole JSON file), `YOUTUBE_TOKEN_RANKRIOT` (the refresh token) and `PEXELS_API_KEY`.
+
+The next push to `plan.json` checks the connection without posting. Nothing posts until its
+status is `running`.
 
 ### RankRiot plan
 
 Claude runs the RankRiot channel through this app, for two equal goals: **make the app much
-better by using it every day**, and find what makes people stay. Nothing below is built yet.
+better by using it every day**, and find what makes people stay.
+The posting, stats and queue parts are built and tested against a stand-in for YouTube. They
+have never run on the real one, because the channel isn't connected yet.
 
 **Starting point:** the first version posted 34 videos in January 2026, minutes apart, many of
 them repeats. As last recorded: 539 views in total, a median of 0, a best of 186.
 
 **Who does what**
-- GitHub Actions posts, reads stats, runs the checks and sends the backup report, on a timer.
+- `autopilot.yml` on GitHub Actions posts, reads stats, runs the checks and sends the backup report, on a timer.
   It needs no Claude and no personal computer.
 - A daily scheduled Claude session reads results, improves the app, and refills the queue. It
   makes each video, looks at its frames, and queues only the good ones, as scripts with their
@@ -201,6 +237,12 @@ which premises; then posting more or less often.
 
 **Reports:** a weekly email with what was posted, results, app changes and problems. GitHub
 opens an issue with the numbers if Claude hasn't sent one.
+
+**What Claude may change:** the owner has given it full control of every channel on the project's
+Google account, new channels included, **except "oshostudios", which nothing may touch**. The
+code refuses any channel whose name or handle starts with that. YouTube lets apps change a
+channel's description, keywords, banner and playlists. Names, profile pictures and new channels
+can only be done on YouTube's own site, signed in.
 
 **Limits:** 4 posts a day until an experiment shows more is better. No clips without permission,
 no unproven facts, no faked engagement, nothing deleted from the channel, no channel but
