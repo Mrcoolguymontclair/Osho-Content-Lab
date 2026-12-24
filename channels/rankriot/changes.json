@@ -71,6 +71,12 @@
       "experiment": "",
       "change": "Qwen stays the joke writer",
       "why": "Tried gpt-oss-120b with the new examples: its 1 finished script was worse"
+    },
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "The sound check ignores numbers",
+      "why": "A clean video scored 89% because 'forty dollars' was heard as $40"
     }
   ]
 }

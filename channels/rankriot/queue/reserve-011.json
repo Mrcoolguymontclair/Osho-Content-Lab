@@ -1,0 +1,82 @@
+{
+  "title": "They Put Me In Charge",
+  "description": "They Put Me In Charge\n\nClips: David Pickup |  Advertising & Marketing  🇬🇧",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "They Put Me In Charge",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "We had a vote about the fence.",
+        "queries": [
+          "sheep"
+        ],
+        "clip_ids": [
+          30801173
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Everyone agreed, so I agreed.",
+        "queries": [
+          "sheep"
+        ],
+        "clip_ids": [
+          30801177
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Then I asked whose idea it was.",
+        "queries": [
+          "sheep"
+        ],
+        "clip_ids": [
+          30801173
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "It was mine. I had sneezed.",
+        "queries": [
+          "sheep"
+        ],
+        "clip_ids": [
+          30801166
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I'm in charge now. They stand wherever I stand.",
+        "queries": [
+          "sheep"
+        ],
+        "clip_ids": [
+          30801177
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I would love to lie down. I'm scared of what they'd do.",
+        "queries": [
+          "sheep"
+        ],
+        "clip_ids": [
+          30801173
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

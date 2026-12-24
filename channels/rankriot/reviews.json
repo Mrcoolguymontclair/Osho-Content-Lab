@@ -317,6 +317,127 @@
       "seconds": 35.93,
       "render_seconds": 150,
       "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-221248-we-went-for-a-short-run",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 20.07,
+      "render_seconds": 60,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-221338-animals-ranked-as-gym-partners",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "looked: a llama or alpaca, not a sheep",
+      "seconds": 34.8,
+      "render_seconds": 133,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-221349-i-teach-yoga-for-beginners",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 20.1,
+      "render_seconds": 86,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-221516-i-only-repeat-what-i-hear",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "looked: parrot is small in one shot but clear",
+      "seconds": 17.93,
+      "render_seconds": 98,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-221655-they-put-me-in-charge",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 18.2,
+      "render_seconds": 97,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-221832-i-buried-nine-hundred-nuts",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "looked: squirrel is small in some shots but clear",
+      "seconds": 18.7,
+      "render_seconds": 68,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-221941-i-quit-my-diet-on-day-one",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 18.2,
+      "render_seconds": 86,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-222019-animals-ranked-as-detectives",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 36.13,
+      "render_seconds": 121,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-222319-animals-ranked-as-blind-dates",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 34.83,
+      "render_seconds": 141,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-222541-animals-ranked-as-coworkers",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "lines written by hand",
+      "seconds": 36.87,
+      "render_seconds": 102,
+      "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-222108-animals-ranked-as-your-boss",
+      "format": "joke_ranking",
+      "verdict": "rejected",
+      "edited": true,
+      "vouched": false,
+      "why": "the capybara is really a nutria",
+      "seconds": 35.9,
+      "render_seconds": 174,
+      "on": "2026-12-24"
     }
   ]
 }

@@ -1,0 +1,82 @@
+{
+  "title": "I Only Repeat What I Hear",
+  "description": "I Only Repeat What I Hear\n\nClips: Joolsmagools  ®️",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "I Only Repeat What I Hear",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I only repeat what I hear.",
+        "queries": [
+          "parrot"
+        ],
+        "clip_ids": [
+          35457903
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "On Monday I said hello. Everybody clapped.",
+        "queries": [
+          "parrot"
+        ],
+        "clip_ids": [
+          35457818
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "On Tuesday I said what he calls his boss.",
+        "queries": [
+          "parrot"
+        ],
+        "clip_ids": [
+          35458063
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "On Wednesday his boss came over for dinner.",
+        "queries": [
+          "parrot"
+        ],
+        "clip_ids": [
+          35457903
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I have never had an audience go so quiet.",
+        "queries": [
+          "parrot"
+        ],
+        "clip_ids": [
+          35458063
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He's home all day now. We talk constantly.",
+        "queries": [
+          "parrot"
+        ],
+        "clip_ids": [
+          35457903
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

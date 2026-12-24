@@ -1,0 +1,71 @@
+{
+  "title": "Animals Ranked As Detectives",
+  "description": "Animals Ranked As Detectives\n\nClips: ROMAN ODINTSOV, Tường Chopper, cottonbro studio, Perro Cacahuate, [A] [B] [S]",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "Animals Ranked As Detectives",
+    "hook": "Animals, ranked as detectives.",
+    "items": [
+      {
+        "rank": 5,
+        "name": "The Pug",
+        "narration": "Solved the case of the missing sandwich. He did it.",
+        "queries": [
+          "pug"
+        ],
+        "clip_ids": [
+          34668622
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "The Squirrel",
+        "narration": "Found the evidence and buried it. Can't remember where.",
+        "queries": [
+          "squirrel"
+        ],
+        "clip_ids": [
+          6133212
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "The Iguana",
+        "narration": "Went undercover as a branch in May. Still hasn't come back.",
+        "queries": [
+          "iguana"
+        ],
+        "clip_ids": [
+          36543008
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Parrot",
+        "narration": "Told the suspect everything we know. Word for word.",
+        "queries": [
+          "parrot"
+        ],
+        "clip_ids": [
+          12715001
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Cat",
+        "narration": "Knew who did it on Monday. Didn't feel it was her place.",
+        "queries": [
+          "cat"
+        ],
+        "clip_ids": [
+          36241076
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The pug has asked for a lawyer, and lunch."
+  }
+}

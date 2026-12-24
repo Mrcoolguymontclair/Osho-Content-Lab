@@ -1,0 +1,82 @@
+{
+  "title": "We Went For A Short Run",
+  "description": "We Went For A Short Run\n\nClips: iddea photo",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "We Went For A Short Run",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He said we were going for a short run.",
+        "queries": [
+          "husky dog"
+        ],
+        "clip_ids": [
+          29781557
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I said eleven miles. He laughed.",
+        "queries": [
+          "husky dog"
+        ],
+        "clip_ids": [
+          29781555
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I wasn't joking. I have never joked.",
+        "queries": [
+          "husky dog"
+        ],
+        "clip_ids": [
+          29781558
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "At mile four he sat down and talked about his knees.",
+        "queries": [
+          "husky dog"
+        ],
+        "clip_ids": [
+          29781546
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I screamed, to motivate him. He cried.",
+        "queries": [
+          "husky dog"
+        ],
+        "clip_ids": [
+          29781556
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Best day of my life. We leave again at six.",
+        "queries": [
+          "husky dog"
+        ],
+        "clip_ids": [
+          29781557
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

@@ -20,8 +20,14 @@ def spoken(script: Script) -> str:
     return " ".join([script.hook, *(f"{i.intro} {i.narration}" for i in script.items), script.outro])
 
 
+NUMBERS = set("""zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen
+sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand
+million dollars percent""".split())
+
+
 def _words(text: str) -> list[str]:
-    return re.findall(r"[a-z]+|\d+", re.sub(r"[’']", "", text.lower()))
+    """Words without numbers, which are heard as "$40" when the script says "forty dollars"."""
+    return [w for w in re.findall(r"[a-z]+", re.sub(r"[’']", "", text.lower())) if w not in NUMBERS]
 
 
 def match(script_text: str, heard: str) -> float:

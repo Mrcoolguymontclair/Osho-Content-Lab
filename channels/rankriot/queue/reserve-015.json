@@ -1,0 +1,71 @@
+{
+  "title": "Animals Ranked As Blind Dates",
+  "description": "Animals Ranked As Blind Dates\n\nClips: Taryn Elliott, Joolsmagools  ®️, apertur 2.8, Sergej  *****",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "Animals Ranked As Blind Dates",
+    "hook": "Animals, ranked as blind dates.",
+    "items": [
+      {
+        "rank": 5,
+        "name": "The Meerkat",
+        "narration": "Spent dinner looking over my shoulder. I think he's married.",
+        "queries": [
+          "meerkat"
+        ],
+        "clip_ids": [
+          37784225
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "The Swan",
+        "narration": "Beautiful. Brought it up four times.",
+        "queries": [
+          "swan"
+        ],
+        "clip_ids": [
+          35656406
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "The Ostrich",
+        "narration": "Saw his ex and put his head in the bread basket.",
+        "queries": [
+          "ostrich"
+        ],
+        "clip_ids": [
+          35818540
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Penguin",
+        "narration": "Gave me a rock. It's the nicest thing anyone has ever done.",
+        "queries": [
+          "penguin"
+        ],
+        "clip_ids": [
+          9116188
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Horse",
+        "narration": "Wore his good blanket. I'm meeting his parents on Sunday.",
+        "queries": [
+          "horse"
+        ],
+        "clip_ids": [
+          37477073
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The meerkat just left through the window."
+  }
+}

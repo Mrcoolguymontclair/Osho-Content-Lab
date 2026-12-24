@@ -1,0 +1,82 @@
+{
+  "title": "I Buried Nine Hundred Nuts",
+  "description": "I Buried Nine Hundred Nuts\n\nClips: cottonbro studio",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "I Buried Nine Hundred Nuts",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Last autumn I buried nine hundred nuts.",
+        "queries": [
+          "squirrel"
+        ],
+        "clip_ids": [
+          6133212
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I drew no map. I was very confident.",
+        "queries": [
+          "squirrel"
+        ],
+        "clip_ids": [
+          6133096
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "So far I've found four. One was a button.",
+        "queries": [
+          "squirrel"
+        ],
+        "clip_ids": [
+          6133212
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "There's an oak tree by the gate now. I'm told it's one of mine.",
+        "queries": [
+          "squirrel"
+        ],
+        "clip_ids": [
+          6133096
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "So technically, I own a tree.",
+        "queries": [
+          "squirrel"
+        ],
+        "clip_ids": [
+          6133212
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I would trade it for a nut.",
+        "queries": [
+          "squirrel"
+        ],
+        "clip_ids": [
+          6133096
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

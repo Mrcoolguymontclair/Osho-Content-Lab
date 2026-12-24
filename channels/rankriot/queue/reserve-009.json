@@ -1,0 +1,71 @@
+{
+  "title": "Animals Ranked As Gym Partners",
+  "description": "Animals Ranked As Gym Partners\n\nClips: Joolsmagools  ®️, Murat Ak, Perro Cacahuate, Dmitry Marchenkov",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "Animals Ranked As Gym Partners",
+    "hook": "Animals, ranked as gym partners.",
+    "items": [
+      {
+        "rank": 5,
+        "name": "The Pug",
+        "narration": "Warmed up for an hour. Then he went home.",
+        "queries": [
+          "pug"
+        ],
+        "clip_ids": [
+          34668622
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "The Rabbit",
+        "narration": "Every day is leg day. He has no other ideas.",
+        "queries": [
+          "rabbit"
+        ],
+        "clip_ids": [
+          34583487
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "The Tortoise",
+        "narration": "Still on his first lap. He started before I joined.",
+        "queries": [
+          "tortoise"
+        ],
+        "clip_ids": [
+          36135273
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Llama",
+        "narration": "Stared at himself in the mirror for an hour. Fair enough.",
+        "queries": [
+          "llama"
+        ],
+        "clip_ids": [
+          28656359
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Horse",
+        "narration": "Doesn't lift. Looks like that anyway.",
+        "queries": [
+          "horse"
+        ],
+        "clip_ids": [
+          15032687
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The pug has canceled his membership."
+  }
+}

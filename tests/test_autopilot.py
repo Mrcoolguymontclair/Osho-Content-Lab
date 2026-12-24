@@ -221,6 +221,11 @@ def test_a_video_made_of_used_clips_is_refused(channel, monkeypatch):
         autopilot.add(channel, approved("b", items=SCRIPT["items"]))
 
 
+def test_numbers_written_differently_still_match():
+    assert listen.match("Step two. I charge forty dollars.", "Step 2. I charge $40.") == 1
+    assert listen.match("Step two. I charge forty dollars.", "static noise") == 0
+
+
 def test_arms_swap_order_so_neither_owns_a_time_slot(channel, monkeypatch):
     monkeypatch.setattr(listen, "problems", lambda *_: [])
     for i in range(2):

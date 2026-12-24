@@ -6,13 +6,13 @@ Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.
 
 | Measure | Number |
 |---|---|
-| Videos reviewed | 30 |
-| Approved | 17 |
+| Videos reviewed | 41 |
+| Approved | 27 |
 | Approved without edits | 0 |
-| Rejected | 13 |
-| Median render time | 91s |
+| Rejected | 14 |
+| Median render time | 94s |
 | Waiting to post | 10 |
-| In reserve | 7 |
+| In reserve | 17 |
 | Posted | 0 |
 | Views so far | 0 |
 
@@ -28,6 +28,7 @@ None yet.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-24 |  | The sound check ignores numbers | A clean video scored 89% because 'forty dollars' was heard as $40 |
 | 2026-12-24 |  | Qwen stays the joke writer | Tried gpt-oss-120b with the new examples: its 1 finished script was worse |
 | 2026-12-24 |  | The writer is shown approved lines as examples, different ones each time | It had 3 fixed examples and copied them. First tries: 1 of 3 new scripts was usable, so jokes are still the weakest part |
 | 2026-12-24 |  | GitHub rehearses the next video whenever the plan changes, without posting | Posting depends on the voice service working from GitHub, which had never been tried |
@@ -45,6 +46,17 @@ None yet.
 
 | Date | Video | Format | Length | Verdict | Edited | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | animals-ranked-as-your-boss | joke_ranking | 36s | rejected | yes | the capybara is really a nutria |
+| 2026-12-24 | animals-ranked-as-coworkers | joke_ranking | 37s | approved | yes | lines written by hand |
+| 2026-12-24 | animals-ranked-as-blind-dates | joke_ranking | 35s | approved | yes | lines written by hand |
+| 2026-12-24 | animals-ranked-as-detectives | joke_ranking | 36s | approved | yes | lines written by hand |
+| 2026-12-24 | i-quit-my-diet-on-day-one | monologue | 18s | approved | yes | lines written by hand |
+| 2026-12-24 | i-buried-nine-hundred-nuts | monologue | 19s | approved | yes | looked: squirrel is small in some shots but clear |
+| 2026-12-24 | they-put-me-in-charge | monologue | 18s | approved | yes | lines written by hand |
+| 2026-12-24 | i-only-repeat-what-i-hear | monologue | 18s | approved | yes | looked: parrot is small in one shot but clear |
+| 2026-12-24 | i-teach-yoga-for-beginners | monologue | 20s | approved | yes | lines written by hand |
+| 2026-12-24 | animals-ranked-as-gym-partners | joke_ranking | 35s | approved | yes | looked: a llama or alpaca, not a sheep |
+| 2026-12-24 | we-went-for-a-short-run | monologue | 20s | approved | yes | lines written by hand |
 | 2026-12-24 | animals-ranked-as-your-doctor | joke_ranking | 36s | rejected | yes | the owl turns away during a joke about its face |
 | 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | rejected | yes | the title covers the owl's face |
 | 2026-12-24 | animals-ranked-as-babysitters | joke_ranking | 35s | approved | yes | looked: all five animals are right; the check had crashed |

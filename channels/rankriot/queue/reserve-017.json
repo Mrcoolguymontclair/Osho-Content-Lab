@@ -1,0 +1,82 @@
+{
+  "title": "I Teach Yoga For Beginners",
+  "description": "I Teach Yoga For Beginners\n\nClips: Joolsmagools  ®️",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "I Teach Yoga For Beginners",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I teach yoga for beginners.",
+        "queries": [
+          "lemur"
+        ],
+        "clip_ids": [
+          37769966
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Step one. Sit down and face the sun.",
+        "queries": [
+          "lemur"
+        ],
+        "clip_ids": [
+          37770154
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "There is no step two.",
+        "queries": [
+          "lemur"
+        ],
+        "clip_ids": [
+          37770218
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "A woman asked when we start moving. I asked her to leave.",
+        "queries": [
+          "lemur"
+        ],
+        "clip_ids": [
+          37770306
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I charge forty dollars. Nobody has asked why.",
+        "queries": [
+          "lemur"
+        ],
+        "clip_ids": [
+          37769823
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Last week eleven people cried. I was asleep.",
+        "queries": [
+          "lemur"
+        ],
+        "clip_ids": [
+          37770218
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

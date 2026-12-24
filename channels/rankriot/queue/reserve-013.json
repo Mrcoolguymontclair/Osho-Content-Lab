@@ -1,0 +1,82 @@
+{
+  "title": "I Quit My Diet On Day One",
+  "description": "I Quit My Diet On Day One\n\nClips: Joolsmagools  ®️",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "I Quit My Diet On Day One",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I started a diet this morning.",
+        "queries": [
+          "hippo"
+        ],
+        "clip_ids": [
+          29211708
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "It's grass only. I've always eaten grass only.",
+        "queries": [
+          "hippo"
+        ],
+        "clip_ids": [
+          29211766
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I weigh four thousand pounds. Nobody can explain it.",
+        "queries": [
+          "hippo"
+        ],
+        "clip_ids": [
+          29211708
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "My sister says it's water weight.",
+        "queries": [
+          "hippo"
+        ],
+        "clip_ids": [
+          29211766
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I live in water. That's all of my weight.",
+        "queries": [
+          "hippo"
+        ],
+        "clip_ids": [
+          29211708
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I had a salad to think about it.",
+        "queries": [
+          "hippo"
+        ],
+        "clip_ids": [
+          29211766
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

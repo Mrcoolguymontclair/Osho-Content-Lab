@@ -1,0 +1,71 @@
+{
+  "title": "Animals Ranked As Coworkers",
+  "description": "Animals Ranked As Coworkers\n\nClips: Boys in Bristol Photography, SABIK  NISAM, Joolsmagools  ®️, Hiva Sobhani",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "Animals Ranked As Coworkers",
+    "hook": "Animals, ranked as coworkers.",
+    "items": [
+      {
+        "rank": 5,
+        "name": "The Duck",
+        "narration": "Replies to everyone. Every time. With the same word.",
+        "queries": [
+          "duck"
+        ],
+        "clip_ids": [
+          15887676
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "The Lemur",
+        "narration": "Arrives at nine. Faces the window until five.",
+        "queries": [
+          "lemur"
+        ],
+        "clip_ids": [
+          37671902
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "The Monkey",
+        "narration": "That was my lunch. It had my name on it. He can read.",
+        "queries": [
+          "monkey"
+        ],
+        "clip_ids": [
+          27975033
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Goat",
+        "narration": "Handles all of our shredding. We never bought a shredder.",
+        "queries": [
+          "goat"
+        ],
+        "clip_ids": [
+          18857953
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Koala",
+        "narration": "Asleep since the merger. He just got promoted.",
+        "queries": [
+          "koala"
+        ],
+        "clip_ids": [
+          36134032
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The duck has replied to all."
+  }
+}
