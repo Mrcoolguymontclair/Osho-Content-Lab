@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import logging
 import random
+import re
 
 from .config import COMEDY_MODEL, StudioError, setting
 from .footage import PexelsFootage, describe
@@ -95,6 +96,15 @@ CROWDS = {"group", "flock", "herd", "pack", "two", "three", "pair", "family", "c
           "many", "gathering", "colony", "feeding"}
 
 
+def _copied(joke: str) -> bool:
+    """Whether a joke repeats four words in a row from the examples in the prompt."""
+    def runs(text: str) -> set[tuple[str, ...]]:
+        words = re.findall(r"[a-z0-9']+", text.lower())
+        return {tuple(words[i:i + 4]) for i in range(len(words) - 3)}
+    examples = " / ".join(line for line in VOICE_NOTES.splitlines() if line.startswith('  "'))
+    return bool(runs(joke) & runs(examples))
+
+
 def _alone(text: str, animal: str) -> bool:
     """Whether a description sounds like one animal, not a crowd of them."""
     words, word = set(text.split()), animal.split()[0]
@@ -160,7 +170,7 @@ Return compact JSON {{"jokes": [{{"clip": 123, "joke": ""}}]}}""", 0.9).get("jok
     jokes = []
     for draft in drafts:
         clip = _number(draft.get("clip"))
-        if clip in owner and draft.get("joke"):
+        if clip in owner and draft.get("joke") and not _copied(draft["joke"]):
             jokes.append({"id": len(jokes), "animal": owner[clip], "clip": clip,
                           "joke": draft["joke"]})
     if len({j["animal"] for j in jokes}) < 5:

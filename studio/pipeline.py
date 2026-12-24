@@ -216,6 +216,7 @@ def finish(folder: Path, title: str, total: float, problems: list[str], music: t
 
 def make_video(script: Script, voice, footage, out_dir: Path | None = None) -> Path:
     """Render `script`. Returns the video path; raises StudioError if it isn't good."""
+    started = time.monotonic()
     folder = new_folder(script.title, out_dir)
     funny = script.format != "ranking"
     (folder / "script.json").write_text(
@@ -238,6 +239,7 @@ def make_video(script: Script, voice, footage, out_dir: Path | None = None) -> P
 
     credits = {c.source: c.credit for s in segments for c in s.clips}
     return finish(folder, script.title, total, problems, music, credits, format=script.format,
+                  render_seconds=round(time.monotonic() - started),
                   facts=script.facts, footage_doubts=getattr(footage, "doubts", []),
                   items=[item.name for item in script.items if item.name])
 

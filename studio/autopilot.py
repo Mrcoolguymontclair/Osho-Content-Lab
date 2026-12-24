@@ -153,7 +153,18 @@ def judge(channel: Channel, folder: Path, status: str, why: str = "", edited: bo
     kept = [r for r in publish._read(path).get("reviews", []) if r["video"] != folder.name]
     publish._write(path, {"reviews": kept + [{
         "video": folder.name, "format": item.manifest.get("format", "ranking"), "verdict": status,
-        "edited": edited, "why": why, "on": now().date().isoformat()}]})
+        "edited": edited, "why": why, "seconds": item.manifest.get("seconds"),
+        "render_seconds": item.manifest.get("render_seconds"), "on": now().date().isoformat()}]})
+
+
+def note(channel: Channel, change: str, why: str, experiment: str = "") -> None:
+    """Record a change to the app or how it's used, and the evidence behind it."""
+    if not change or not why:
+        raise StudioError("Say what changed, and --why with the numbers behind it")
+    path = channel.folder / "changes.json"
+    entries = publish._read(path).get("changes", [])
+    publish._write(path, {"changes": entries + [{
+        "on": now().date().isoformat(), "experiment": experiment, "change": change, "why": why}]})
 
 
 # ---- posting ----
@@ -276,14 +287,17 @@ def measure(channel: Channel, google) -> int:
 
 
 def luck(a: list[float], b: list[float]) -> float:
-    """Chance of a gap in medians this big if A and B were really the same (permutation test)."""
+    """Chance of a gap in averages this big if A and B were really the same (permutation test).
+
+    Averages, not medians: with six values a side, medians hardly move when shuffled.
+    """
     everything, size = a + b, len(a)
-    gap = abs(statistics.median(a) - statistics.median(b))
+    gap = abs(statistics.mean(a) - statistics.mean(b))
     hits = total = 0
     for chosen in itertools.combinations(range(len(everything)), size):
         left = [everything[i] for i in chosen]
         right = [v for i, v in enumerate(everything) if i not in chosen]
-        hits += abs(statistics.median(left) - statistics.median(right)) >= gap - 1e-12
+        hits += abs(statistics.mean(left) - statistics.mean(right)) >= gap - 1e-9
         total += 1
     return hits / total
 
@@ -360,3 +374,73 @@ def summary(channel: Channel) -> str:
     lines += [f"- [{p['title']}](https://youtube.com/shorts/{p['video_id']}): {p.get('views_now', 0)} views"
               for p in posted] or ["- none"]
     return "\n".join(lines) + "\n"
+
+
+def _table(heads: list[str], rows: list[list]) -> list[str]:
+    def line(cells):
+        return "| " + " | ".join("" if c is None else str(c).replace("|", "/") for c in cells) + " |"
+    return [line(heads), "|" + "---|" * len(heads), *map(line, rows), ""] if rows else ["None yet.", ""]
+
+
+def _percent(value) -> str:
+    return f"{value:.0%}"
+
+
+def _result(outcome: dict) -> list[str]:
+    if outcome["result"] == "running":
+        return [f"Running: {outcome['posted']} posted, {outcome['to_post']} still to post."]
+    if outcome["result"] == "not enough reach":
+        counted = outcome["counted"]
+        return [f"**Not enough reach.** Videos with {MIN_VIEWS}+ views: {counted['a']} of A, {counted['b']} of B. "
+                f"{MIN_VIDEOS} of each are needed."]
+    stay, kept = outcome["stayed"], outcome["watched"]
+    verdict = "Tie" if outcome["result"] == "tie" else f"{outcome['result'].upper()} wins"
+    return [f"**{verdict}.** Median share who stayed: A {_percent(stay['a'])}, B {_percent(stay['b'])}. "
+            f"Median watched: A {kept['a']:.0f}%, B {kept['b']:.0f}%. "
+            f"Chance of a gap this big by luck: {_percent(outcome['luck'])}. "
+            f"To win: {MIN_GAIN - 1:.0%} better, under {MAX_LUCK:.0%} luck, and not clearly worse on watching."]
+
+
+def logbook(channel: Channel) -> str:
+    """The whole history with its numbers. Built from the data files, never edited by hand."""
+    posted = channel.log["posted"]
+    reviews = publish._read(channel.folder / "reviews.json").get("reviews", [])
+    changes = publish._read(channel.folder / "changes.json").get("changes", [])
+    queue = channel.queue()
+    lines = [f"# {channel.plan['name']} log", "",
+             "Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.", "",
+             "## Totals", ""]
+    good = [r for r in reviews if r["verdict"] == publish.APPROVED]
+    clean = [r for r in good if not r["edited"]]
+    times = [r["render_seconds"] for r in reviews if r.get("render_seconds")]
+    lines += _table(["Measure", "Number"], [
+        ["Videos reviewed", len(reviews)],
+        ["Approved", len(good)],
+        ["Approved without edits", len(clean)],
+        ["Rejected", len(reviews) - len(good)],
+        ["Median render time", f"{statistics.median(times):.0f}s" if times else "not measured"],
+        ["Waiting to post", sum(bool(e.get("experiment")) for e in queue)],
+        ["In reserve", sum(not e.get("experiment") for e in queue)],
+        ["Posted", len(posted)],
+        ["Views so far", sum(p.get("views_now", 0) for p in posted)]])
+    for name, details in channel.plan["experiments"].items():
+        rows = []
+        for post in (p for p in posted if p["experiment"] == name):
+            stats = post.get("stats")
+            stayed = _percent(stats["engagedViews"] / stats["views"]) if stats and stats["views"] else ""
+            rows.append([post["at"][:16].replace("T", " "), post["arm"].upper(),
+                         f"[{post['title']}](https://youtube.com/shorts/{post['video_id']})",
+                         *([stats["views"], stayed, f"{stats.get('averageViewPercentage', 0):.0f}%",
+                            stats.get("likes", 0), stats.get("subscribersGained", 0)]
+                           if stats else ["waiting", "", "", "", ""])])
+        lines += [f"## Experiment {name}: {details['question']}", "",
+                  f"A: {details['a']}. B: {details['b']}.", "", *_result(compare(channel, name)), "",
+                  *_table(["Posted (UTC)", "Arm", "Video", "Views", "Stayed", "Watched", "Likes", "Subs"], rows)]
+    lines += ["## App changes and why", "",
+              *_table(["Date", "Experiment", "Change", "Evidence"],
+                      [[c["on"], c["experiment"], c["change"], c["why"]] for c in reversed(changes)]),
+              "## Reviews", "",
+              *_table(["Date", "Video", "Format", "Length", "Verdict", "Edited", "Notes"],
+                      [[r["on"], r["video"][16:], r["format"], f"{r['seconds']:.0f}s" if r.get("seconds") else "",
+                        r["verdict"], "yes" if r["edited"] else "no", r["why"]] for r in reversed(reviews)])]
+    return "\n".join(lines)

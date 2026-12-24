@@ -1,0 +1,22 @@
+{
+  "changes": [
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "Sound check: every video is transcribed and compared with its script",
+      "why": "Nothing listened to the audio before. 10 finished videos scored 97-100%, so the pass mark is 90%"
+    },
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "Monologues only use clips of a single animal",
+      "why": "1 of 1 monologue rejected for showing flocks. Only 12 of 20 animals tested have 5+ solo clips"
+    },
+    {
+      "on": "2026-12-24",
+      "experiment": "",
+      "change": "The last line can't mention an animal that isn't in the video",
+      "why": "1 of 1 new joke ranking ended on a capybara that had been cut"
+    }
+  ]
+}

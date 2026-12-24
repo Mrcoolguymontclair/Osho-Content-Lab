@@ -77,6 +77,11 @@ def test_a_monologue_needs_the_animal_by_itself(text, alone):
     assert comedy._alone(text, "pigeon") is alone
 
 
+def test_example_jokes_are_not_reused():
+    assert comedy._copied("The dog has a better title.")
+    assert not comedy._copied("The llama spat during the vows.")
+
+
 def test_a_bad_edit_is_sent_back_with_the_reason(monkeypatch):
     prompts = writer(monkeypatch, drafts, drafts, {"title": "x", "hook": "y", "picks": []}, picks)
     comedy.write_joke_ranking("roommates", Search(), [])

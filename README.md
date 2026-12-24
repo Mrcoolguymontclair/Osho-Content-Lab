@@ -149,7 +149,8 @@ countdowns a day (100 requests per model).
 
 `channels/<name>/` holds `plan.json` (status, experiments), `queue/` (reviewed scripts waiting
 to post) and `log.json` (what was posted, and its stats). `reviews.json` records why
-videos were rejected or edited. `autopilot.py` works on them, and
+videos were rejected or edited, and `changes.json` every app change with the evidence for it.
+`LOG.md` puts all of it in one readable page with the numbers. `autopilot.py` works on them, and
 `.github/workflows/autopilot.yml` runs it four times a day.
 
 ```bash
@@ -225,7 +226,7 @@ teaches reaches the videos about three cycles later.
 **Deciding a winner** (fixed before posting)
 - Main measure: share of views that go past the first seconds (`engagedViews / views`), each
   video over its own first 2 days. Then average percentage watched.
-- B wins by beating A by at least 10%, with under a 10% chance of luck (permutation test), and
+- B wins by beating A by at least 10%, with under a 10% chance of luck (permutation test on the averages), and
   not being clearly worse on percentage watched. Otherwise it's a tie.
 - Videos with under 50 views don't count. Fewer than 4 left on a side means "not enough reach".
 

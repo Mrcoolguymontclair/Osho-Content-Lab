@@ -6,8 +6,9 @@
     python autopilot.py rankriot reject output/<folder> --why "crowds, not one animal"
     python autopilot.py rankriot add output/<folder> --experiment e001 --arm a
     python autopilot.py rankriot add output/<folder>              # into the reserve
+    python autopilot.py rankriot note "what changed in the app" --why "the numbers behind it"
     python autopilot.py rankriot report
-    python autopilot.py rankriot session                          # "someone was here today"
+    python autopilot.py rankriot session                          # "someone was here", rebuilds LOG.md
 
 The timer in .github/workflows/autopilot.yml runs these:
 
@@ -30,8 +31,8 @@ def main() -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("channel")
     parser.add_argument("command", choices=(
-        "look", "approve", "reject", "add", "report", "session", "run", "pause", "check", "tick"))
-    parser.add_argument("folder", nargs="?", type=Path)
+        "look", "approve", "reject", "add", "note", "report", "session", "run", "pause", "check", "tick"))
+    parser.add_argument("folder", nargs="?", type=Path, help="a video's folder, or the text of a note")
     parser.add_argument("--experiment", default="")
     parser.add_argument("--arm", default="", choices=("a", "b"))
     parser.add_argument("--why", default="", help="what was wrong, or had to be edited")
@@ -50,6 +51,9 @@ def main() -> int:
             print(status.capitalize())
         elif args.command == "add":
             print(f"Queued as {autopilot.add(channel, args.folder, args.experiment, args.arm)}")
+        elif args.command == "note":
+            autopilot.note(channel, str(args.folder or ""), args.why, args.experiment)
+            print("Noted")
         elif args.command == "report":
             print(autopilot.summary(channel))
         elif args.command in ("session", "run", "pause"):
@@ -59,6 +63,7 @@ def main() -> int:
             if args.command != "session":
                 channel.plan["status"] = "running" if args.command == "run" else "paused"
             channel.save_plan()
+            (channel.folder / "LOG.md").write_text(autopilot.logbook(channel), encoding="utf-8")
             print(f"{channel.plan['name']} is {channel.plan['status']}")
         else:
             print("\n".join(autopilot.tick(channel, post=args.command == "tick")))

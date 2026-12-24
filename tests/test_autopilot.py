@@ -210,6 +210,20 @@ def test_reviews_are_counted(channel):
     assert "without edits: 1 of 2" in autopilot.summary(channel)
 
 
+def test_the_log_shows_the_numbers_behind_a_result(channel):
+    channel.log["posted"] = [
+        {"id": f"{arm}{i}", "experiment": "e1", "arm": arm, "stats": stats(v), "title": "G",
+         "video_id": "v", "at": START.isoformat()}
+        for arm, v in (("a", .5), ("b", .75)) for i in range(6)]
+    autopilot.judge(channel, approved("20260101-000000-goose"), "rejected", "crowds")
+    autopilot.note(channel, "Film one animal", "1 of 1 rejected")
+    text = autopilot.logbook(channel)
+    for part in ("**B wins.**", "A 50%, B 75%", "| 100 | 75% | 80% |", "crowds", "Film one animal"):
+        assert part in text
+    with pytest.raises(StudioError, match="why"):
+        autopilot.note(channel, "Something", "")
+
+
 def test_an_error_is_saved_in_the_log(channel):
     with pytest.raises(StudioError, match="isn't connected"):
         autopilot.tick(channel)
