@@ -142,7 +142,44 @@ countdowns a day (100 requests per model).
    - Maybe later: fake nature documentaries, quizzes with on-screen timers
 4. Publishing: dashboard and private uploads built and tested against a stand-in for YouTube;
    still to do: a first real upload
-5. Learning from real YouTube retention data
-6. Automation, once the videos are good
+5. Experiments on the RankRiot channel: planned below, not built
+6. Automation: the experiment cycle, run on a schedule
+
+### Experiment plan (RankRiot)
+
+**Goal:** find what makes people stay. **Starting point:** the first version posted 34 videos
+in January 2026, minutes apart, many of them repeats. As last recorded they had 539 views in
+total, a median of 0 and a best of 186.
+
+Claude runs the channel through this app's own commands: make, check, post, read stats. It
+never edits the channel any other way.
+
+**One cycle**
+1. Write down one question, two versions (A and B), and what result would settle it, before posting.
+2. Make 5 videos of each that differ only in that one thing. Post one a day, alternating A and B,
+   at the same time of day.
+3. Read each video's stats when it is exactly 7 days old, so older videos get no head start.
+4. Compare, then record the result even if it's a failure or a tie.
+5. Change the app, or how it's used, to match. The winner becomes A in the next cycle.
+
+**What counts**
+- Main measure: share of views that go past the first seconds (`engagedViews / views`), then
+  average percentage watched. Raw views on a small channel are mostly luck.
+- B wins only if it beats A on the main measure by at least 10%, with under a 10% chance of a
+  gap that big by luck (a permutation test), and isn't clearly worse on percentage watched.
+  Otherwise it's a tie, and the simpler version stays.
+- A video with under 50 views says too little to use. If most of a cycle is like that, the
+  finding is "not enough reach", not a winner.
+
+**First questions, in order**
+1. Joke rankings or animal monologues?
+2. Start with the hook line, or straight on the first joke?
+3. About 20 seconds or about 35?
+4. Which premises work: jobs, homes or relationships?
+
+**Limits:** at most one post a day. Every video is watched frame by frame and its script read
+first; anything doubtful isn't posted. No clips without permission, no unproven facts, no
+bought or faked engagement, nothing deleted from the channel. Posting stops, and the owner is
+told, on any strike, copyright claim or YouTube warning, or after two cycles without progress.
 
 `old/` holds the first version's code for the later phases. It doesn't run.
