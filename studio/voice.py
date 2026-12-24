@@ -7,6 +7,7 @@ import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.request import getproxies
 
 from . import config
 from .config import StudioError
@@ -53,7 +54,8 @@ class EdgeVoice:
 
         words: list[Word] = []
         stream = edge_tts.Communicate(
-            text, self.voice, rate=self.rate, boundary="WordBoundary"
+            text, self.voice, rate=self.rate, boundary="WordBoundary",
+            proxy=getproxies().get("https"),  # edge-tts ignores the system proxy itself
         ).stream()
         with open(path, "wb") as out:
             async for chunk in stream:

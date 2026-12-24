@@ -72,7 +72,7 @@ def test_edge_voice_reads_word_timings_and_retries(monkeypatch, tmp_path):
     attempts = []
 
     class Communicate:
-        def __init__(self, text, voice, *, rate, boundary):
+        def __init__(self, text, voice, *, rate, boundary, proxy):
             assert boundary == "WordBoundary"
             attempts.append(voice)
 
