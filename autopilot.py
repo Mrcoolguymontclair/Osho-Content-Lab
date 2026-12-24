@@ -37,6 +37,7 @@ def main() -> int:
     parser.add_argument("--arm", default="", choices=("a", "b"))
     parser.add_argument("--why", default="", help="what was wrong, or had to be edited")
     parser.add_argument("--edited", action="store_true", help="the script needed changes by hand")
+    parser.add_argument("--vouched", action="store_true", help="approve: I looked, and the doubts are wrong")
     args = parser.parse_args()
     if args.command in ("look", "approve", "reject", "add") and not args.folder:
         parser.error("name the video's folder")
@@ -47,7 +48,7 @@ def main() -> int:
             print(media.sheet(args.folder / "video.mp4", args.folder / "sheet.jpg"))
         elif args.command in ("approve", "reject"):
             status = publish.APPROVED if args.command == "approve" else publish.REJECTED
-            autopilot.judge(channel, args.folder, status, args.why, args.edited)
+            autopilot.judge(channel, args.folder, status, args.why, args.edited, args.vouched)
             print(status.capitalize())
         elif args.command == "add":
             print(f"Queued as {autopilot.add(channel, args.folder, args.experiment, args.arm)}")

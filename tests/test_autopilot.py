@@ -221,6 +221,18 @@ def test_reviews_are_counted(channel):
     assert "without edits: 1 of 2" in autopilot.summary(channel)
 
 
+def test_a_doubted_video_needs_someone_to_vouch_and_say_why(channel):
+    folder = approved("a")
+    (folder / "review.json").unlink()
+    data = json.loads((folder / "manifest.json").read_text())
+    (folder / "manifest.json").write_text(json.dumps({**data, "footage_doubts": ["goose"]}))
+    with pytest.raises(StudioError, match="may not show"):
+        autopilot.judge(channel, folder, "approved")
+    with pytest.raises(StudioError, match="why"):
+        autopilot.judge(channel, folder, "approved", vouched=True)
+    autopilot.judge(channel, folder, "approved", "looked: it is a goose", vouched=True)
+
+
 def test_the_log_shows_the_numbers_behind_a_result(channel):
     channel.log["posted"] = [
         {"id": f"{arm}{i}", "experiment": "e1", "arm": arm, "stats": stats(v), "title": "G",

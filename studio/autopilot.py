@@ -151,15 +151,19 @@ def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "") -> 
     return name
 
 
-def judge(channel: Channel, folder: Path, status: str, why: str = "", edited: bool = False) -> None:
+def judge(channel: Channel, folder: Path, status: str, why: str = "", edited: bool = False,
+          vouched: bool = False) -> None:
     """Approve or reject a video and remember why, so the commonest fault gets fixed first."""
     item = publish.load(folder)
+    if vouched and not why:
+        raise StudioError("Say --why the doubts are wrong")
+    item.review.vouched = item.review.vouched or vouched
     publish.decide(item, status)
     path = channel.folder / "reviews.json"
     kept = [r for r in publish._read(path).get("reviews", []) if r["video"] != folder.name]
     publish._write(path, {"reviews": kept + [{
         "video": folder.name, "format": item.manifest.get("format", "ranking"), "verdict": status,
-        "edited": edited, "why": why, "seconds": item.manifest.get("seconds"),
+        "edited": edited, "vouched": vouched, "why": why, "seconds": item.manifest.get("seconds"),
         "render_seconds": item.manifest.get("render_seconds"), "on": now().date().isoformat()}]})
 
 
