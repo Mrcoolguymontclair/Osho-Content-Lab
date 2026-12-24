@@ -2,6 +2,9 @@ import pytest
 
 from studio import footage
 from studio.config import StudioError
+from studio.script import Item
+
+SHARK = Item(1, "White Shark", "It bites.", ["great white shark"])
 
 
 def video(number, slug, **extra):
@@ -11,6 +14,7 @@ def video(number, slug, **extra):
 
 @pytest.fixture
 def pexels(monkeypatch):
+    monkeypatch.setattr(footage, "judge", lambda item, videos: None if videos else [])
     finder = footage.PexelsFootage()
     monkeypatch.setattr(finder, "_download",
                         lambda v: footage.Clip(f"{v['id']}.mp4", 8, v["url"]))
@@ -20,16 +24,16 @@ def pexels(monkeypatch):
 def test_picks_what_the_clip_shows_not_search_order(pexels, monkeypatch):
     results = [video(1, "a-woman-drinking-coffee"), video(2, "a-great-white-shark-swimming")]
     monkeypatch.setattr(pexels, "search", lambda q: results)
-    clips = pexels.clips(["great white shark"], 2)
+    clips = pexels.clips(SHARK, 2)
     assert [c.path for c in clips] == ["2.mp4"]  # and the coffee is never used
 
 
 def test_a_clip_is_not_reused_between_items(pexels, monkeypatch):
     monkeypatch.setattr(pexels, "search", lambda q: [video(1, "white-shark"), video(2, "white-shark")])
-    assert pexels.clips(["white shark"], 1)[0].path == "1.mp4"
-    assert pexels.clips(["white shark"], 1)[0].path == "2.mp4"
+    assert pexels.clips(SHARK, 1)[0].path == "1.mp4"
+    assert pexels.clips(SHARK, 1)[0].path == "2.mp4"
     with pytest.raises(StudioError, match="No footage"):
-        pexels.clips(["white shark"], 1)
+        pexels.clips(SHARK, 1)
 
 
 def test_file_choice_avoids_upscaling_and_waste():
@@ -47,3 +51,22 @@ def test_http_error_is_reported(monkeypatch):
     monkeypatch.setattr(footage.requests, "get", lambda *a, **k: Refused())
     with pytest.raises(StudioError, match="401"):
         footage.PexelsFootage().search("shark")
+
+
+def test_the_judge_overrules_keywords(monkeypatch):
+    videos = [video(1, "uncooked-shrimps"), video(2, "mantis-shrimp"), video(3, "praying-mantis")]
+    seen = []
+    monkeypatch.setattr(footage, "ask_llm",
+                        lambda m, temperature: seen.append(m[0]["content"]) or '{"ids": [2, 99, "2"]}')
+    assert footage.judge(SHARK, videos) == [videos[1]]  # unknown and repeated ids dropped
+    assert "1: uncooked shrimps" in seen[0]
+    monkeypatch.setattr(footage, "ask_llm", lambda m, temperature: "not json")
+    assert footage.judge(SHARK, videos) is None
+
+
+def test_nothing_suitable_uses_one_clip_not_several(monkeypatch):
+    finder = footage.PexelsFootage()
+    monkeypatch.setattr(footage, "judge", lambda item, videos: [])
+    monkeypatch.setattr(finder, "_download", lambda v: footage.Clip(f"{v['id']}.mp4", 8, v["url"]))
+    monkeypatch.setattr(finder, "search", lambda q: [video(1, "ocean"), video(2, "boat")])
+    assert len(finder.clips(SHARK, 3)) == 1

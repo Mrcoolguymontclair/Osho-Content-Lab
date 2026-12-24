@@ -123,7 +123,7 @@ def choose_footage(segments: list[Segment], footage) -> list[Shot]:
     for segment in items:
         log.info("Footage for #%d %s", segment.item.rank, segment.item.name)
         lengths = split_frames(segment.frames, config.SHOT_SECONDS)
-        segment.clips = footage.clips(segment.item.queries, len(lengths))
+        segment.clips = footage.clips(segment.item, len(lengths))
         planned[id(segment)] = plan_shots(segment.clips, lengths)
     shots: list[Shot] = []
     for segment in segments:
@@ -153,21 +153,25 @@ def render_shot(shot: Shot, path: Path) -> None:
     )
 
 
-def assemble(shots: list[Shot], ass: Path, soundtrack: Path, total: float, work: Path, out: Path) -> None:
+def assemble(shots: list[Shot], ass: Path, soundtrack: Path, total: float, work: Path, out: Path) -> list[str]:
+    """Render everything to `out`; returns any problems seen in the footage."""
     paths = [work / f"shot_{i:03d}.mp4" for i in range(len(shots))]
     with ThreadPoolExecutor(2) as pool:  # each ffmpeg is itself multi-threaded
         list(pool.map(render_shot, shots, paths))
     (work / "shots.txt").write_text("".join(f"file '{p.name}'\n" for p in paths), encoding="utf-8")
+    footage = ("-f", "concat", "-safe", "0", "-i", "shots.txt")
+    problems = check.picture(*footage, cwd=work)
     shutil.copytree(config.FONTS_DIR, work / "fonts", dirs_exist_ok=True)
     # Run inside `work` with bare names: no path escaping inside filters
     media.ffmpeg(
-        "-f", "concat", "-safe", "0", "-i", "shots.txt", "-i", soundtrack.name,
+        *footage, "-i", soundtrack.name,
         "-vf", f"ass={ass.name}:fontsdir=fonts",
         "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SAMPLE_RATE}",
         "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-profile:v", "high",
         "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart",
         out.resolve(), cwd=work,
     )
+    return problems
 
 
 def make_video(script: Script, voice, footage, out_dir: Path | None = None) -> Path:
@@ -188,9 +192,9 @@ def make_video(script: Script, voice, footage, out_dir: Path | None = None) -> P
         music = audio.mix(segments, total, work / "sound.wav", seed=len(script.hook))
         log.info("Rendering %.1fs from %d shots", total, len(shots))
         video = folder / "video.mp4"
-        assemble(shots, work / "overlay.ass", work / "sound.wav", total, work, video)
+        problems = assemble(shots, work / "overlay.ass", work / "sound.wav", total, work, video)
 
-    problems = check.inspect(video, total)
+    problems += check.inspect(video, total)
     credits = {c.source: c.credit for s in segments for c in s.clips}
     (folder / "manifest.json").write_text(json.dumps({
         "title": script.title,

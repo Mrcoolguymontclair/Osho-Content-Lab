@@ -1,6 +1,7 @@
 """Find stock footage that actually shows what the narration is about."""
 from __future__ import annotations
 
+import json
 import logging
 import re
 import time
@@ -11,6 +12,7 @@ import requests
 
 from . import config, media
 from .config import StudioError
+from .script import Item, ask_llm
 
 log = logging.getLogger(__name__)
 SEARCH_URL = "https://api.pexels.com/videos/search"
@@ -29,11 +31,16 @@ def _words(text: str) -> set[str]:
     return {w[:-1] if w.endswith("s") and not w.endswith("ss") else w for w in found}
 
 
+def _describe(video: dict) -> str:
+    """Pexels puts a clip's description in its URL and nowhere else."""
+    slug = video.get("url", "").rstrip("/").rsplit("/", 1)[-1]
+    return re.sub(r"-?\d+$", "", slug).replace("-", " ")
+
+
 def relevance(query: str, video: dict) -> float:
     """0-1: share of the query's words that appear in the clip's own description."""
     wanted = _words(query)
-    slug = video.get("url", "").rstrip("/").rsplit("/", 1)[-1]
-    return len(wanted & _words(slug.replace("-", " "))) / len(wanted) if wanted else 0.0
+    return len(wanted & _words(_describe(video))) / len(wanted) if wanted else 0.0
 
 
 def best_file(video: dict) -> dict | None:
@@ -50,6 +57,39 @@ def best_file(video: dict) -> dict | None:
 
     enough = [f for f in files if cover(f) >= 1]
     return min(enough, key=cover) if enough else max(files, key=cover)
+
+
+JUDGE = """Pick stock clips for one part of a video. You only see their descriptions.
+
+Subject: {name}
+Narration: {narration}
+
+Clips:
+{clips}
+
+Return JSON {{"ids": [...]}}, best first, at most 6. Include a clip only if a viewer
+would accept it as showing the subject. When the exact subject is rare, a close
+relative that looks alike is fine, ranked lower (a flying hawk for a falcon). Leave out
+lookalike names (a praying mantis is not a mantis shrimp), seafood or meat as food
+(raw or cooked), abstract graphics, toys, and general scenery. If nothing qualifies, return an empty list."""
+
+
+def judge(item: Item, videos: list[dict]) -> list[dict] | None:
+    """Ask the LLM which clips show the subject. None means it couldn't answer."""
+    if not videos:
+        return []
+    if not config.setting("GROQ_API_KEY"):
+        return None
+    listing = "\n".join(f"{v['id']}: {_describe(v)}" for v in videos)
+    prompt = JUDGE.format(name=item.name, narration=item.narration, clips=listing)
+    try:
+        answer = json.loads(ask_llm([{"role": "user", "content": prompt}], temperature=0))
+        ids = [int(number) for number in answer["ids"]]
+    except (StudioError, ValueError, KeyError, TypeError) as error:
+        log.warning("  couldn't judge the footage (%s); matching by keywords", error)
+        return None
+    by_id = {v["id"]: v for v in videos}
+    return [by_id[number] for number in dict.fromkeys(ids) if number in by_id]
 
 
 class PexelsFootage:
@@ -82,40 +122,42 @@ class PexelsFootage:
         )
         return response.json().get("videos", [])
 
-    def clips(self, queries: list[str], wanted: int) -> list[Clip]:
-        """Up to `wanted` different clips, best match first, never reused in a video."""
-        candidates: list[tuple[float, dict]] = []
-        seen: set[int] = set()
-        for order, query in enumerate(queries):
+    def clips(self, item: Item, wanted: int) -> list[Clip]:
+        """Up to `wanted` different clips, best first, never reused in a video.
+
+        Returns fewer rather than pad with footage of something else: another
+        moment of a good clip beats an unrelated one.
+        """
+        candidates: dict[int, tuple[float, dict]] = {}
+        for order, query in enumerate(item.queries):
             for video in self.search(query):
-                if video["id"] in seen or video["id"] in self.used:
+                if video["id"] in candidates or video["id"] in self.used:
                     continue
                 if video.get("duration", 0) < 2 or not best_file(video):
                     continue
-                seen.add(video["id"])
                 # earlier queries are more specific, so they win ties
-                candidates.append((relevance(query, video) - 0.1 * order, video))
-            if sum(score >= 0.5 for score, _ in candidates) >= wanted:
-                break
-        candidates.sort(key=lambda pair: -pair[0])
+                candidates[video["id"]] = (relevance(query, video) - 0.1 * order, video)
+        ranked = sorted(candidates.values(), key=lambda pair: -pair[0])
+        chosen = judge(item, [video for _, video in ranked[:40]])
+        if chosen is None:  # no LLM: keep only clips about as relevant as the best
+            chosen = [v for score, v in ranked if score > 0 and score >= 0.7 * ranked[0][0]]
+        if not chosen and ranked:
+            log.warning("  no footage really shows %s: check this item by eye", item.name)
+            chosen = [ranked[0][1]]
 
         clips: list[Clip] = []
-        for score, video in candidates:
+        for video in chosen:
             if len(clips) == wanted:
                 break
-            if clips and score <= 0:
-                break  # a second angle of a good clip beats an unrelated one
             try:
                 clips.append(self._download(video))
             except StudioError as error:
-                log.warning("Skipping clip %s: %s", video["id"], error)
+                log.warning("  skipping clip %s: %s", video["id"], error)
                 continue
             self.used.add(video["id"])
-            log.info("  clip %.2f %s", score, video.get("url", ""))
+            log.info("  %s", video.get("url", ""))
         if not clips:
-            raise StudioError(f"No footage found for {queries}. Try different queries.")
-        if candidates[0][0] <= 0:
-            log.warning("Weak footage match for %s: check this item by eye", queries)
+            raise StudioError(f"No footage found for {item.name}. Try different queries.")
         return clips
 
     def _download(self, video: dict) -> Clip:

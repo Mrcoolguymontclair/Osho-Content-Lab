@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import config, media
 from .footage import Clip
-from .script import Script, parse_script
+from .script import Item, Script, parse_script
 from .voice import Speech, Word
 
 
@@ -50,7 +50,7 @@ class DemoFootage:
         self.cache.mkdir(parents=True, exist_ok=True)
         self.next = 0
 
-    def clips(self, queries: list[str], wanted: int) -> list[Clip]:
+    def clips(self, item: Item, wanted: int) -> list[Clip]:
         clips = []
         for _ in range(wanted):
             index, self.next = self.next, self.next + 1

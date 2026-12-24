@@ -43,7 +43,7 @@ listing the footage used and who filmed it.
 |---|---|
 | `script.py` | Writes the script with an LLM; rejects and retries bad ones |
 | `voice.py` | Narration with a timestamp for every word |
-| `footage.py` | Picks Pexels clips by what they show, never repeating one in a video |
+| `footage.py` | Finds Pexels clips; an LLM keeps only those whose description fits the subject |
 | `pipeline.py` | Sets all timing from the narration, cuts and renders |
 | `captions.py` | Title, ranking list, reveal cards, word-by-word captions |
 | `audio.py` | Mixes voice, ducked music and reveal sounds |
@@ -55,10 +55,13 @@ Run the tests with `pytest`. They render real videos, so they take about a minut
 ## Roadmap
 
 1. ~~Clean up~~ done
-2. Video maker: built and tested offline; not yet run against live Groq, Pexels and Edge TTS
+2. ~~Video maker~~ done, and run against the live Groq, Pexels and Edge TTS services
 3. Content: pick a niche, check facts against sources, check footage by looking at it
 4. Publishing: approve videos in a dashboard, upload as private first, about one a day
 5. Learning from real YouTube retention data
 6. Automation, once the videos are good
+
+**Idea to explore:** a funnier genre that could be easier to automate, because it
+doesn't depend on facts being accurate. Example: https://www.youtube.com/shorts/bsVvbcmulj8
 
 Uploading is not connected yet. `old/` holds the first version's code for it.

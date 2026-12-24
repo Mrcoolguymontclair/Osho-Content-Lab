@@ -134,12 +134,12 @@ Return only JSON:
             "narration": "...", "queries": ["...", "...", "..."]}}]}}"""
 
 
-def _ask_llm(messages: list[dict]) -> str:
+def ask_llm(messages: list[dict], temperature: float = 0.8) -> str:
     key = config.require_key("GROQ_API_KEY", "https://console.groq.com/keys")
     body = {
         "model": config.setting("LLM_MODEL", config.LLM_MODEL),
         "messages": messages,
-        "temperature": 0.8,
+        "temperature": temperature,
         "max_completion_tokens": 6000,
         "response_format": {"type": "json_object"},
     }
@@ -168,7 +168,7 @@ def _ask_llm(messages: list[dict]) -> str:
         if wait > 60:
             break
         time.sleep(wait)
-    raise StudioError(f"The script writer (Groq) failed. {detail}")
+    raise StudioError(f"Groq failed. {detail}")
 
 
 def write_script(topic: str, count: int = 5, avoid: list[str] | None = None) -> Script:
@@ -187,7 +187,7 @@ def write_script(topic: str, count: int = 5, avoid: list[str] | None = None) -> 
     ]
     problem = ""
     for _ in range(3):
-        answer = _ask_llm(messages)
+        answer = ask_llm(messages)
         try:
             return parse_script(json.loads(answer), count)
         except ValueError as error:

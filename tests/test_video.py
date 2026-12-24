@@ -21,7 +21,7 @@ def test_a_whole_video_is_made_and_passes_inspection(tmp_path):
 def render(path, picture, sound):
     media.ffmpeg("-f", "lavfi", "-i", picture, "-f", "lavfi", "-i", sound, "-t", "4",
                  "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", path)
-    return " ".join(check.inspect(path, 4))
+    return " ".join(check.picture("-i", path) + check.inspect(path, 4))
 
 
 @pytest.mark.parametrize("picture, sound, problem", [
@@ -33,3 +33,11 @@ def render(path, picture, sound):
 ])
 def test_defects_are_caught(tmp_path, picture, sound, problem):
     assert problem in render(tmp_path / "bad.mp4", picture, sound)
+
+
+def test_a_lit_subject_on_black_is_not_a_black_screen(tmp_path):
+    path = tmp_path / "dark.mp4"
+    media.ffmpeg("-f", "lavfi", "-i", "color=black:s=1080x1920:r=30:d=3", "-f", "lavfi", "-i",
+                 "testsrc2=s=400x400:r=30:d=3", "-filter_complex", "overlay=340:700",
+                 "-c:v", "libx264", "-preset", "ultrafast", path)
+    assert check.picture("-i", path) == []
