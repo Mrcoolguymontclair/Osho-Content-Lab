@@ -204,6 +204,12 @@ def test_arms_swap_order_so_neither_owns_a_time_slot(channel, monkeypatch):
     assert [e["arm"] for e in channel.queue()] == ["a", "b", "b", "a"]
 
 
+def test_reviews_are_counted(channel):
+    autopilot.judge(channel, approved("a"), "approved")
+    autopilot.judge(channel, approved("b"), "rejected", "crowds")
+    assert "without edits: 1 of 2" in autopilot.summary(channel)
+
+
 def test_an_error_is_saved_in_the_log(channel):
     with pytest.raises(StudioError, match="isn't connected"):
         autopilot.tick(channel)

@@ -145,6 +145,17 @@ def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "") -> 
     return name
 
 
+def judge(channel: Channel, folder: Path, status: str, why: str = "", edited: bool = False) -> None:
+    """Approve or reject a video and remember why, so the commonest fault gets fixed first."""
+    item = publish.load(folder)
+    publish.decide(item, status)
+    path = channel.folder / "reviews.json"
+    kept = [r for r in publish._read(path).get("reviews", []) if r["video"] != folder.name]
+    publish._write(path, {"reviews": kept + [{
+        "video": folder.name, "format": item.manifest.get("format", "ranking"), "verdict": status,
+        "edited": edited, "why": why, "on": now().date().isoformat()}]})
+
+
 # ---- posting ----
 
 def posts_allowed(channel: Channel, at: datetime) -> str:
@@ -338,6 +349,10 @@ def summary(channel: Channel) -> str:
              f"- Status: {channel.problem or channel.plan.get('status')}"]
     if channel.log.get("last_error"):
         lines.append(f"- Last error: {channel.log['last_error']}")
+    reviews = publish._read(channel.folder / "reviews.json").get("reviews", [])
+    if reviews:
+        good = sum(r["verdict"] == publish.APPROVED and not r["edited"] for r in reviews)
+        lines.append(f"- Videos good enough without edits: {good} of {len(reviews)}")
     lines += ["", "## Experiments"]
     for name, details in channel.plan["experiments"].items():
         lines.append(f"- **{details['question']}** {json.dumps(compare(channel, name))}")

@@ -12,6 +12,12 @@ import numpy as np
 from .config import SAMPLE_RATE, StudioError
 
 
+def sheet(video: Path, out: Path) -> Path:
+    """One picture with a frame from every second, for a quick look."""
+    ffmpeg("-i", video, "-vf", "fps=1,scale=216:-1,tile=10x5", "-frames:v", 1, "-update", 1, out)
+    return out
+
+
 def ffmpeg(*args: object, cwd: Path | None = None, timeout: int = 600) -> str:
     """Run ffmpeg, returning its log. Raises with the useful end of the log."""
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):

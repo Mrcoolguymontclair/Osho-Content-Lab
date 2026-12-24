@@ -59,6 +59,24 @@ def test_each_joke_keeps_the_clip_it_was_written_for(monkeypatch):
     assert all("not exist" not in j["joke"] for j in spare)
 
 
+def test_the_outro_cannot_mention_an_animal_that_was_cut(monkeypatch):
+    def with_absent(prompt):
+        answer = picks(prompt)
+        shown = {p["name"].split()[1] for p in answer["picks"]}
+        cut = next(line.split("(")[1].split(")")[0] for line in prompt.splitlines()
+                   if ". (" in line and line.split("(")[1].split(")")[0].split()[0] not in shown)
+        return {**answer, "outro": f"The {cut} is still here."}
+    prompts = writer(monkeypatch, drafts, drafts, with_absent, picks)
+    comedy.write_joke_ranking("roommates", Search(), [])
+    assert "isn't one of your picks" in prompts[3]
+
+
+@pytest.mark.parametrize("text,alone", [
+    ("a pigeon on a wall", True), ("pigeons in a park", False), ("flock of birds and a pigeon", False)])
+def test_a_monologue_needs_the_animal_by_itself(text, alone):
+    assert comedy._alone(text, "pigeon") is alone
+
+
 def test_a_bad_edit_is_sent_back_with_the_reason(monkeypatch):
     prompts = writer(monkeypatch, drafts, drafts, {"title": "x", "hook": "y", "picks": []}, picks)
     comedy.write_joke_ranking("roommates", Search(), [])

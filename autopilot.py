@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Run a channel: queue reviewed videos, post them, read their stats.
 
-    python autopilot.py rankriot approve output/<folder>          # after watching it
+    python autopilot.py rankriot look output/<folder>             # makes sheet.jpg of its frames
+    python autopilot.py rankriot approve output/<folder> [--edited]
+    python autopilot.py rankriot reject output/<folder> --why "crowds, not one animal"
     python autopilot.py rankriot add output/<folder> --experiment e001 --arm a
     python autopilot.py rankriot add output/<folder>              # into the reserve
     python autopilot.py rankriot report
@@ -19,7 +21,7 @@ import logging
 import sys
 from pathlib import Path
 
-from studio import autopilot, publish
+from studio import autopilot, media, publish
 from studio.config import StudioError
 
 
@@ -28,19 +30,24 @@ def main() -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("channel")
     parser.add_argument("command", choices=(
-        "approve", "add", "report", "session", "run", "pause", "check", "tick"))
+        "look", "approve", "reject", "add", "report", "session", "run", "pause", "check", "tick"))
     parser.add_argument("folder", nargs="?", type=Path)
     parser.add_argument("--experiment", default="")
     parser.add_argument("--arm", default="", choices=("a", "b"))
+    parser.add_argument("--why", default="", help="what was wrong, or had to be edited")
+    parser.add_argument("--edited", action="store_true", help="the script needed changes by hand")
     args = parser.parse_args()
-    if args.command in ("approve", "add") and not args.folder:
+    if args.command in ("look", "approve", "reject", "add") and not args.folder:
         parser.error("name the video's folder")
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     try:
         channel = autopilot.Channel(args.channel)
-        if args.command == "approve":
-            publish.decide(publish.load(args.folder), publish.APPROVED)
-            print("Approved")
+        if args.command == "look":
+            print(media.sheet(args.folder / "video.mp4", args.folder / "sheet.jpg"))
+        elif args.command in ("approve", "reject"):
+            status = publish.APPROVED if args.command == "approve" else publish.REJECTED
+            autopilot.judge(channel, args.folder, status, args.why, args.edited)
+            print(status.capitalize())
         elif args.command == "add":
             print(f"Queued as {autopilot.add(channel, args.folder, args.experiment, args.arm)}")
         elif args.command == "report":

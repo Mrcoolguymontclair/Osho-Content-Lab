@@ -21,8 +21,9 @@ ANIMALS = [
     "pug dog", "hamster", "penguin", "ostrich", "capybara", "seagull", "donkey", "owl",
     "camel", "monkey", "rooster", "sheep", "cow", "duck", "squirrel", "lemur", "husky dog",
 ]
-SOLOISTS = ["cat", "pigeon", "goose", "raccoon", "goat", "seagull", "pug dog", "squirrel",
-            "duck", "llama", "husky dog", "hamster"]
+# Animals with at least five clips on Pexels showing just one of them
+SOLOISTS = ["cat", "goose", "squirrel", "duck", "llama", "husky dog", "penguin", "camel", "owl",
+            "sheep", "donkey", "cow"]
 
 VOICE_NOTES = """How to be funny here:
 - Deadpan. State the ridiculous as plain fact. Never signal that it's a joke.
@@ -88,6 +89,17 @@ def _find(footage: PexelsFootage, animal: str, most: int) -> dict[int, str]:
         if word in text and 4 <= video.get("duration", 0) <= 60:
             found[video["id"]] = text
     return dict(list(found.items())[:most])
+
+
+CROWDS = {"group", "flock", "herd", "pack", "two", "three", "pair", "family", "crowd", "several",
+          "many", "gathering", "colony", "feeding"}
+
+
+def _alone(text: str, animal: str) -> bool:
+    """Whether a description sounds like one animal, not a crowd of them."""
+    words, word = set(text.split()), animal.split()[0]
+    plurals = {word + "s", word + "es", {"goose": "geese"}.get(word, word + "s")}
+    return not words & (CROWDS | plurals)
 
 
 def _finish(build, notes: str) -> Script:
@@ -172,6 +184,10 @@ Return JSON {{"title": "", "hook": "", "outro": "",
  "picks": [{{"rank": 5, "id": 0, "name": "The Goose", "joke": ""}}]}}""", 0.4)
         by_id = {joke["id"]: joke for joke in jokes}
         picks = [(p, by_id[_number(p["id"])]) for p in pick["picks"]]
+        shown = {joke["animal"] for _, joke in picks}
+        absent = [a for a in cast if a not in shown and a.split()[0] in pick.get("outro", "").lower()]
+        if absent:
+            raise ValueError(f"the outro mentions the {absent[0]}, which isn't one of your picks")
         return {
             "format": "joke_ranking", "title": pick["title"], "hook": pick["hook"],
             "outro": pick.get("outro", ""),
@@ -186,9 +202,10 @@ Return JSON {{"title": "", "hook": "", "outro": "",
 def write_monologue(animal: str, footage: PexelsFootage, avoid: list[str]) -> tuple[Script, list[dict]]:
     """One animal, one petty grievance, told over several clips of it."""
     animal = animal or random.choice(SOLOISTS)
-    clips = _find(footage, animal, 14)
-    if len(clips) < 4:
-        raise StudioError(f"Pexels has too few clips of '{animal}'. Try another animal.")
+    clips = {n: text for n, text in _find(footage, animal, 60).items() if _alone(text, animal)}
+    clips = dict(list(clips.items())[:14])
+    if len(clips) < 5:
+        raise StudioError(f"Pexels has too few clips of one {animal} by itself. Try another animal.")
     log.info("Starring: %s (%d clips)", animal, len(clips))
     listing = "\n".join(f"[{number}] {text}" for number, text in clips.items())
     drafts = _ask(f"""A video is the inner monologue of one {animal}: a petty grievance treated as

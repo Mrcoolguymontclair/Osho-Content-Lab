@@ -148,12 +148,14 @@ countdowns a day (100 requests per model).
 ### Running a channel
 
 `channels/<name>/` holds `plan.json` (status, experiments), `queue/` (reviewed scripts waiting
-to post) and `log.json` (what was posted, and its stats). `autopilot.py` works on them, and
+to post) and `log.json` (what was posted, and its stats). `reviews.json` records why
+videos were rejected or edited. `autopilot.py` works on them, and
 `.github/workflows/autopilot.yml` runs it four times a day.
 
 ```bash
 python make_video.py --format monologue "pigeon"        # make it, then watch it
-python autopilot.py rankriot approve output/<folder>
+python autopilot.py rankriot look output/<folder>       # one picture of its frames
+python autopilot.py rankriot approve output/<folder>    # or: reject ... --why "..."
 python autopilot.py rankriot add output/<folder> --experiment e001 --arm b
 python autopilot.py rankriot add output/<folder>        # no experiment: goes to the reserve
 python autopilot.py rankriot report
