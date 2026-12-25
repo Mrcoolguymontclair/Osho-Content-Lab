@@ -95,6 +95,12 @@
       "experiment": "",
       "change": "New joke writer: trait plus duty, four jokes per animal, scored by a second model",
       "why": "Only 1 in 3 scripts was usable before. Not yet run end to end: daily model limit reached. The small model can't judge: its order agreed -0.19 with the main one's on 16 jokes"
+    },
+    {
+      "on": "2026-12-25",
+      "experiment": "",
+      "change": "The new joke writer ran end to end for the first time",
+      "why": "1 script, 32 jokes from 8 animals: best scored 6 of 10, and 3 of the 5 chosen were usable as written. Still needs edits by hand"
     }
   ]
 }

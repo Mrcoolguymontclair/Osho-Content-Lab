@@ -28,6 +28,7 @@ None yet.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-25 |  | The new joke writer ran end to end for the first time | 1 script, 32 jokes from 8 animals: best scored 6 of 10, and 3 of the 5 chosen were usable as written. Still needs edits by hand |
 | 2026-12-25 |  | New joke writer: trait plus duty, four jokes per animal, scored by a second model | Only 1 in 3 scripts was usable before. Not yet run end to end: daily model limit reached. The small model can't judge: its order agreed -0.19 with the main one's on 16 jokes |
 | 2026-12-25 |  | Videos render in 58s instead of 87s | Same script timed twice. Voice lines recorded 3 at a time (13s to 2s); encoder on veryfast at crf 17, SSIM 0.9692 against 0.9690 before |
 | 2026-12-24 |  | The vision check looks at the moment shown, not the start of the clip | It called an owl a 'flicker' 6 times out of 6: every look was at the same empty hole |
