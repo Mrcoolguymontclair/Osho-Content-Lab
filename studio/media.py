@@ -31,6 +31,29 @@ def ffmpeg(*args: object, cwd: Path | None = None, timeout: int = 600) -> str:
     return result.stderr
 
 
+def liveliest(path: Path, latest: float, seconds: float = 1.5) -> float:
+    """When, up to `latest`, the subject moves most over the next `seconds`.
+
+    Movement in part of the picture counts; the whole picture moving is only the camera.
+    """
+    rate, size, block = 5, 80, 10
+    latest = min(latest, 20.0)  # reading a whole long clip takes too long
+    result = subprocess.run(
+        ["ffmpeg", "-v", "error", "-nostdin", "-t", f"{latest + seconds:.2f}", "-i", str(path), "-an", "-vf",
+         f"fps={rate},scale={size}:{size},format=gray", "-f", "rawvideo", "-"], capture_output=True, timeout=300)
+    if result.returncode:
+        raise StudioError(f"Can't read {path}: {result.stderr[-300:]!r}")
+    frames = np.frombuffer(result.stdout, np.uint8).reshape(-1, size, size).astype(float)
+    window = round(rate * seconds)
+    if latest <= 0 or len(frames) <= window + 1:
+        return 0.0
+    change = np.abs(np.diff(frames, axis=0)).reshape(-1, size // block, block, size // block, block).mean((2, 4))
+    flat = change.reshape(len(change), -1)
+    alive = np.percentile(flat, 90, axis=1) - np.median(flat, axis=1)
+    totals = np.convolve(alive, np.ones(window), "valid")[:int(latest * rate) + 1]
+    return float(np.argmax(totals)) / rate
+
+
 def probe(path: Path) -> dict:
     result = subprocess.run(
         ["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],

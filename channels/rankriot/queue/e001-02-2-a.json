@@ -1,16 +1,17 @@
 {
-  "title": "Animals Ranked As Getaway Drivers",
-  "description": "Animals Ranked As Getaway Drivers\n\nClips: iddea photo, Alican Helik, Blue Arauz, Crisbel Solano, Hafize  Balcı",
+  "title": "Worst Getaway Drivers, Ranked",
+  "description": "Worst Getaway Drivers, Ranked\n\nClips: Crisbel Solano, iddea photo, Hafize  Balcı",
   "made_for_kids": false,
   "synthetic": false,
   "experiment": "e001",
   "arm": "a",
+  "follows": "",
   "script": {
-    "title": "Animals Ranked As Getaway Drivers",
-    "hook": "Animals, ranked as getaway drivers.",
+    "title": "Worst Getaway Drivers, Ranked",
+    "hook": "",
     "items": [
       {
-        "rank": 5,
+        "rank": 3,
         "name": "The Sloth",
         "narration": "He's on his way. The robbery was in April.",
         "queries": [
@@ -18,28 +19,6 @@
         ],
         "clip_ids": [
           36618215
-        ]
-      },
-      {
-        "rank": 4,
-        "name": "The Squirrel",
-        "narration": "Hid the money in nine hundred places. He remembers two.",
-        "queries": [
-          "squirrel"
-        ],
-        "clip_ids": [
-          11653658
-        ]
-      },
-      {
-        "rank": 3,
-        "name": "The Donkey",
-        "narration": "Stopped halfway there. He'd like to know why we're running.",
-        "queries": [
-          "donkey"
-        ],
-        "clip_ids": [
-          17552302
         ]
       },
       {

@@ -1,16 +1,17 @@
 {
-  "title": "Animals Ranked As New Neighbors",
-  "description": "Animals Ranked As New Neighbors\n\nClips: MART  PRODUCTION, One Trillion Views, Tony  Wu, Papy Nounn, mehmet öztürk",
+  "title": "New Neighbors Moved In. They're Animals.",
+  "description": "New Neighbors Moved In. They're Animals.\n\nClips: Papy Nounn, One Trillion Views, MART  PRODUCTION",
   "made_for_kids": false,
   "synthetic": false,
   "experiment": "",
   "arm": "",
+  "follows": "",
   "script": {
-    "title": "Animals Ranked As New Neighbors",
-    "hook": "Animals, ranked as new neighbors.",
+    "title": "New Neighbors Moved In. They're Animals.",
+    "hook": "",
     "items": [
       {
-        "rank": 5,
+        "rank": 3,
         "name": "The Rooster",
         "narration": "Introduced himself at four in the morning. Then again at five.",
         "queries": [
@@ -21,18 +22,7 @@
         ]
       },
       {
-        "rank": 4,
-        "name": "The Monkey",
-        "narration": "Borrowed a ladder in June. He's living at the top of it.",
-        "queries": [
-          "monkey"
-        ],
-        "clip_ids": [
-          16025651
-        ]
-      },
-      {
-        "rank": 3,
+        "rank": 2,
         "name": "The Toad",
         "narration": "Moved in under my front step. Calls it a basement apartment.",
         "queries": [
@@ -43,7 +33,7 @@
         ]
       },
       {
-        "rank": 2,
+        "rank": 1,
         "name": "The Rabbit",
         "narration": "Two of them moved in. There are now sixty on the lease.",
         "queries": [
@@ -51,17 +41,6 @@
         ],
         "clip_ids": [
           8434081
-        ]
-      },
-      {
-        "rank": 1,
-        "name": "The Cow",
-        "narration": "Mows my lawn for free. She won't discuss it.",
-        "queries": [
-          "cow"
-        ],
-        "clip_ids": [
-          17427612
         ]
       }
     ],

@@ -1,0 +1,50 @@
+{
+  "title": "The Worst Tour Guides On Earth",
+  "description": "The Worst Tour Guides On Earth\n\nClips: Anil Prasad  Shrestha, Pablo Buendia, Joolsmagools  ®️",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "follows": "",
+  "script": {
+    "title": "The Worst Tour Guides On Earth",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Goat",
+        "narration": "Took the scenic route. It was straight up.",
+        "queries": [
+          "goat"
+        ],
+        "clip_ids": [
+          39384149
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Duck",
+        "narration": "Promised us a walking tour. We were in the lake by noon.",
+        "queries": [
+          "duck"
+        ],
+        "clip_ids": [
+          25949846
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Ostrich",
+        "narration": "Covered the whole city in nine minutes. Nobody else finished.",
+        "queries": [
+          "ostrich"
+        ],
+        "clip_ids": [
+          35819006
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "Two of us are still on the cliff."
+  }
+}

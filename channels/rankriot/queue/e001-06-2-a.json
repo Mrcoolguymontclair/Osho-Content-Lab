@@ -1,16 +1,17 @@
 {
-  "title": "Animals Ranked As Your Boss",
-  "description": "Animals Ranked As Your Boss\n\nClips: celal keser, Nawed Ansari, MINEIA  MARTINS, Teju, Anna Lupa",
+  "title": "If Your Boss Was An Animal",
+  "description": "If Your Boss Was An Animal\n\nClips: Teju, celal keser, Anna Lupa",
   "made_for_kids": false,
   "synthetic": false,
   "experiment": "e001",
   "arm": "a",
+  "follows": "",
   "script": {
-    "title": "Animals Ranked As Your Boss",
-    "hook": "Animals, ranked as your boss.",
+    "title": "If Your Boss Was An Animal",
+    "hook": "",
     "items": [
       {
-        "rank": 5,
+        "rank": 3,
         "name": "The Goose",
         "narration": "Called a meeting to find out who called the meeting.",
         "queries": [
@@ -18,28 +19,6 @@
         ],
         "clip_ids": [
           18375674
-        ]
-      },
-      {
-        "rank": 4,
-        "name": "The Duck",
-        "narration": "Looks calm in meetings. Under the table, he's paddling for his life.",
-        "queries": [
-          "duck"
-        ],
-        "clip_ids": [
-          34641518
-        ]
-      },
-      {
-        "rank": 3,
-        "name": "The Cow",
-        "narration": "She's been considering your raise since 2019. Still chewing.",
-        "queries": [
-          "cow"
-        ],
-        "clip_ids": [
-          37779555
         ]
       },
       {

@@ -1,16 +1,17 @@
 {
-  "title": "Animals Ranked As Airline Passengers",
-  "description": "Animals Ranked As Airline Passengers\n\nClips: [A] [B] [S], Irina Fedotova, Joolsmagools  ®️, Koushalya  Karthikeyan, Paul Bredt",
+  "title": "Animals You Don't Want On Your Flight",
+  "description": "Animals You Don't Want On Your Flight\n\nClips: Koushalya  Karthikeyan, Joolsmagools  ®️, Paul Bredt",
   "made_for_kids": false,
   "synthetic": false,
   "experiment": "e001",
   "arm": "a",
+  "follows": "",
   "script": {
-    "title": "Animals Ranked As Airline Passengers",
-    "hook": "Animals, ranked as airline passengers.",
+    "title": "Animals You Don't Want On Your Flight",
+    "hook": "",
     "items": [
       {
-        "rank": 5,
+        "rank": 3,
         "name": "The Goose",
         "narration": "Boarded with group one. The goose is in group six.",
         "queries": [
@@ -21,7 +22,7 @@
         ]
       },
       {
-        "rank": 4,
+        "rank": 2,
         "name": "The Tortoise",
         "narration": "Asked for the window seat. He's been walking to it since boarding.",
         "queries": [
@@ -29,28 +30,6 @@
         ],
         "clip_ids": [
           36135513
-        ]
-      },
-      {
-        "rank": 3,
-        "name": "The Owl",
-        "narration": "Took the red eye. Stared at the man beside him for nine hours.",
-        "queries": [
-          "owl"
-        ],
-        "clip_ids": [
-          34656427
-        ]
-      },
-      {
-        "rank": 2,
-        "name": "The Cat",
-        "narration": "Pushed her drink off the tray, then asked for another one.",
-        "queries": [
-          "cat"
-        ],
-        "clip_ids": [
-          36241037
         ]
       },
       {

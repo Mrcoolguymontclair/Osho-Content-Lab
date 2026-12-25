@@ -1,16 +1,17 @@
 {
-  "title": "Animals Ranked As Your Lawyer",
-  "description": "Animals Ranked As Your Lawyer\n\nClips: Carlos  Basstos, Joolsmagools  ®️, Dr Photographer, iddea photo, md Jahangir alam",
+  "title": "I Hired A Goat As My Lawyer",
+  "description": "I Hired A Goat As My Lawyer\n\nClips: iddea photo, Joolsmagools  ®️, md Jahangir alam",
   "made_for_kids": false,
   "synthetic": false,
   "experiment": "e001",
   "arm": "a",
+  "follows": "",
   "script": {
-    "title": "Animals Ranked As Your Lawyer",
-    "hook": "Animals, ranked as your lawyer.",
+    "title": "I Hired A Goat As My Lawyer",
+    "hook": "",
     "items": [
       {
-        "rank": 5,
+        "rank": 3,
         "name": "The Husky",
         "narration": "Objected to everything, including his own opening statement.",
         "queries": [
@@ -21,18 +22,7 @@
         ]
       },
       {
-        "rank": 4,
-        "name": "The Owl",
-        "narration": "Only says one word in court, and it's a question.",
-        "queries": [
-          "owl"
-        ],
-        "clip_ids": [
-          40363074
-        ]
-      },
-      {
-        "rank": 3,
+        "rank": 2,
         "name": "The Camel",
         "narration": "Bills by the hour. He walked to the courthouse on purpose.",
         "queries": [
@@ -40,17 +30,6 @@
         ],
         "clip_ids": [
           35664968
-        ]
-      },
-      {
-        "rank": 2,
-        "name": "The Llama",
-        "narration": "Stared at the jury for an hour. Two of them confessed.",
-        "queries": [
-          "llama"
-        ],
-        "clip_ids": [
-          37880364
         ]
       },
       {

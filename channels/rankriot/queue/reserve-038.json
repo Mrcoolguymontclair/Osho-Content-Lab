@@ -1,16 +1,17 @@
 {
-  "title": "Animals Ranked As Life Coaches",
-  "description": "Animals Ranked As Life Coaches\n\nClips: Kenan Turguç, Joolsmagools  ®️, joodz, Alay Lv, Anna Lupa",
+  "title": "Life Advice From A Hamster",
+  "description": "Life Advice From A Hamster\n\nClips: Alay Lv, Joolsmagools  ®️, Anna Lupa",
   "made_for_kids": false,
   "synthetic": false,
   "experiment": "",
   "arm": "",
+  "follows": "",
   "script": {
-    "title": "Animals Ranked As Life Coaches",
-    "hook": "Animals, ranked as life coaches.",
+    "title": "Life Advice From A Hamster",
+    "hook": "",
     "items": [
       {
-        "rank": 5,
+        "rank": 3,
         "name": "The Hamster",
         "narration": "Runs nine miles a night. Has never left the room.",
         "queries": [
@@ -21,18 +22,7 @@
         ]
       },
       {
-        "rank": 4,
-        "name": "The Sheep",
-        "narration": "Says to follow your heart. Or whoever is in front of you.",
-        "queries": [
-          "sheep"
-        ],
-        "clip_ids": [
-          35288543
-        ]
-      },
-      {
-        "rank": 3,
+        "rank": 2,
         "name": "The Camel",
         "narration": "Told me to drink more water. He had some in March.",
         "queries": [
@@ -40,17 +30,6 @@
         ],
         "clip_ids": [
           35664968
-        ]
-      },
-      {
-        "rank": 2,
-        "name": "The Duck",
-        "narration": "Says to let it roll off your back. That's the whole program.",
-        "queries": [
-          "duck"
-        ],
-        "clip_ids": [
-          34565688
         ]
       },
       {

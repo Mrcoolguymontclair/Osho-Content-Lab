@@ -1,16 +1,17 @@
 {
-  "title": "Animals Ranked As Your Doctor",
-  "description": "Animals Ranked As Your Doctor\n\nClips: Darkshade Photos, Joolsmagools  ®️, Shuttercraftsman, Şahin Doğdu, Dr Photographer",
+  "title": "Do Not See This Doctor",
+  "description": "Do Not See This Doctor\n\nClips: Şahin Doğdu, Shuttercraftsman, Darkshade Photos",
   "made_for_kids": false,
   "synthetic": false,
   "experiment": "",
   "arm": "",
+  "follows": "",
   "script": {
-    "title": "Animals Ranked As Your Doctor",
-    "hook": "Animals, ranked as your doctor.",
+    "title": "Do Not See This Doctor",
+    "hook": "",
     "items": [
       {
-        "rank": 5,
+        "rank": 3,
         "name": "The Pigeon",
         "narration": "He isn't a doctor. He walked in and everyone assumed.",
         "queries": [
@@ -21,7 +22,7 @@
         ]
       },
       {
-        "rank": 4,
+        "rank": 2,
         "name": "The Rabbit",
         "narration": "Saw forty patients before lunch. Thirty were related to him.",
         "queries": [
@@ -32,18 +33,7 @@
         ]
       },
       {
-        "rank": 3,
-        "name": "The Koala",
-        "narration": "Prescribes a nap for everything. It has worked every time.",
-        "queries": [
-          "koala"
-        ],
-        "clip_ids": [
-          36133510
-        ]
-      },
-      {
-        "rank": 2,
+        "rank": 1,
         "name": "The Goat",
         "narration": "He can't read your chart. He did enjoy it, though.",
         "queries": [
@@ -51,17 +41,6 @@
         ],
         "clip_ids": [
           39529198
-        ]
-      },
-      {
-        "rank": 1,
-        "name": "The Owl",
-        "narration": "The only one who looks worried. I trust her completely.",
-        "queries": [
-          "owl"
-        ],
-        "clip_ids": [
-          40363073
         ]
       }
     ],

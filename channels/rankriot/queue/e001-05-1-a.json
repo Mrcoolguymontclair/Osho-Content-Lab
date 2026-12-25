@@ -1,16 +1,17 @@
 {
-  "title": "Animals Ranked As Roommates",
-  "description": "Animals Ranked As Roommates\n\nClips: joodz, iddea photo, Joolsmagools  ®️, Mohammed Sadiq Mohammed Sadiq, Crisbel Solano",
+  "title": "Living With Animals, Ranked",
+  "description": "Living With Animals, Ranked\n\nClips: Mohammed Sadiq Mohammed Sadiq, joodz, Crisbel Solano",
   "made_for_kids": false,
   "synthetic": false,
   "experiment": "e001",
   "arm": "a",
+  "follows": "",
   "script": {
-    "title": "Animals Ranked As Roommates",
-    "hook": "Animals, ranked as roommates.",
+    "title": "Living With Animals, Ranked",
+    "hook": "",
     "items": [
       {
-        "rank": 5,
+        "rank": 3,
         "name": "The Squirrel",
         "narration": "I found walnuts in the toaster. He calls it a savings account.",
         "queries": [
@@ -18,28 +19,6 @@
         ],
         "clip_ids": [
           30299197
-        ]
-      },
-      {
-        "rank": 4,
-        "name": "The Owl",
-        "narration": "Gets home at five in the morning and asks who I am.",
-        "queries": [
-          "owl"
-        ],
-        "clip_ids": [
-          35882823
-        ]
-      },
-      {
-        "rank": 3,
-        "name": "The Husky",
-        "narration": "Screams when I leave. Screams when I come back. Pays on time.",
-        "queries": [
-          "husky"
-        ],
-        "clip_ids": [
-          28144833
         ]
       },
       {
@@ -61,7 +40,7 @@
           "sloth"
         ],
         "clip_ids": [
-          38758131
+          36618215
         ]
       }
     ],

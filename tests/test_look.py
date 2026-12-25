@@ -55,3 +55,20 @@ def test_the_check_looks_at_the_moment_that_is_shown(monkeypatch):
     monkeypatch.setattr(look, "doubts", lambda *a, **k: seen.update(k) or [])
     pipeline.look_closely(SimpleNamespace(format="monologue"), segments, shots)
     assert seen["moments"] == [1.0, 11.0]
+
+
+def test_the_opening_shot_starts_on_the_movement(tmp_path):
+    """A small square moves only from 4s to 6s; a slow pan of everything doesn't count."""
+    clip = tmp_path / "clip.mp4"
+    media.ffmpeg("-f", "lavfi", "-i", "color=gray:s=240x240:r=20:d=10", "-f", "lavfi", "-i",
+                 "color=white:s=60x60:r=20:d=10", "-filter_complex",
+                 "[0][1]overlay=x='if(between(t,4,6),90+60*sin(12*t),90)':y=90", "-pix_fmt", "yuv420p", clip)
+    assert 3.5 <= media.liveliest(clip, 8) <= 5
+    assert media.liveliest(clip, 0) == 0
+    made = SimpleNamespace(source="a", seconds=10.0, path=clip)
+    alone, shared = [pipeline.Shot(made, 0.0, 60)], [pipeline.Shot(made, o, 60) for o in (0.0, 3.0, 6.9)]
+    pipeline.open_lively(alone)
+    pipeline.open_lively(shared)
+    assert alone[0].offset >= 3.5
+    offsets = [s.offset for s in shared]
+    assert offsets == sorted(offsets) and 0 < offsets[0] <= 7.9 / 3 and offsets[-1] <= 7.9

@@ -1,16 +1,17 @@
 {
-  "title": "Animals Ranked As Coworkers",
-  "description": "Animals Ranked As Coworkers\n\nClips: Boys in Bristol Photography, SABIK  NISAM, Joolsmagools  ®️, Hiva Sobhani",
+  "title": "My Coworkers Are All Animals",
+  "description": "My Coworkers Are All Animals\n\nClips: Hiva Sobhani, Boys in Bristol Photography, Joolsmagools  ®️",
   "made_for_kids": false,
   "synthetic": false,
   "experiment": "",
   "arm": "",
+  "follows": "",
   "script": {
-    "title": "Animals Ranked As Coworkers",
-    "hook": "Animals, ranked as coworkers.",
+    "title": "My Coworkers Are All Animals",
+    "hook": "",
     "items": [
       {
-        "rank": 5,
+        "rank": 3,
         "name": "The Duck",
         "narration": "Replies to everyone. Every time. With the same word.",
         "queries": [
@@ -18,28 +19,6 @@
         ],
         "clip_ids": [
           15887676
-        ]
-      },
-      {
-        "rank": 4,
-        "name": "The Lemur",
-        "narration": "Arrives at nine. Faces the window until five.",
-        "queries": [
-          "lemur"
-        ],
-        "clip_ids": [
-          37671902
-        ]
-      },
-      {
-        "rank": 3,
-        "name": "The Monkey",
-        "narration": "That was my lunch. It had my name on it. He can read.",
-        "queries": [
-          "monkey"
-        ],
-        "clip_ids": [
-          27975033
         ]
       },
       {

@@ -304,3 +304,60 @@ def test_another_channel_is_never_dressed(channel):
         with pytest.raises(StudioError):
             autopilot.dress(channel, google)
         assert not google.branding
+
+
+def test_a_hit_is_found_and_gets_one_post_in_four(channel, clock):
+    at = (START - timedelta(days=2)).isoformat()
+    def post(name, views, **more):
+        return {"id": name, "video_id": name, "title": name, "experiment": "", "arm": "", "at": at,
+                "views_now": views, "views_day_one": views, **more}
+    channel.log["posted"] = [post(f"v{n}", 50) for n in range(4)] + [post("big", 400)]
+    assert autopilot.hits(channel) == []  # too few videos to know what's usual
+    channel.log["posted"].append(post("v5", 50))
+    assert [h["id"] for h in autopilot.hits(channel)] == ["big"]
+    assert "Hit:** big" in autopilot.summary(channel)
+    for name, extra in (("e1-01-1-a", {"experiment": "e1"}), ("hit-001", {"follows": "big"}), ("reserve-001", {})):
+        (channel.folder / "queue" / f"{name}.json").write_text(json.dumps({"title": name, **extra}))
+    assert [e["id"] for e in channel.queue()] == ["hit-001", "e1-01-1-a", "reserve-001"]
+    channel.log["posted"].append(post("f", 50, follows="big"))
+    assert [e["id"] for e in channel.queue()] == ["e1-01-1-a", "reserve-001", "hit-001"]
+    clock["now"] = START + timedelta(days=8)
+    assert autopilot.hits(channel) == []  # old news
+
+
+def test_views_after_one_day_are_kept(channel, clock):
+    google = Google()
+    channel.log["posted"] = [{"id": "x", "video_id": "v", "title": "x", "at": START.isoformat()}]
+    for hours, views in ((3, "10"), (25, "70"), (50, "900")):
+        clock["now"] = START + timedelta(hours=hours)
+        google.videos["v"] = {"status": {"privacyStatus": "public"}, "statistics": {"viewCount": views}}
+        autopilot.health(channel, google)
+    assert channel.log["posted"][0]["views_day_one"] == 70 and channel.log["posted"][0]["views_now"] == 900
+
+
+def test_titles_that_all_start_the_same_are_refused(channel, monkeypatch):
+    monkeypatch.setattr("studio.listen.problems", lambda *a: [])
+    for n in range(autopilot.MAX_ALIKE):
+        (channel.folder / "queue" / f"reserve-{n:03d}.json").write_text(json.dumps(
+            {"title": f"Look Here {n}", "script": {"items": []}}))
+    folder = config.OUTPUT_DIR / "v"
+    folder.mkdir(parents=True)
+    (folder / "video.mp4").write_bytes(b"x")
+    (folder / "manifest.json").write_text(json.dumps({"title": "Look Here Again", "format": "monologue", "problems": []}))
+    (folder / "script.json").write_text(json.dumps({**SCRIPT, "title": "Look Here Again"}))
+    item = publish.load(folder)
+    publish.decide(item, publish.APPROVED)
+    with pytest.raises(StudioError, match="start with 'look here'"):
+        autopilot.add(channel, folder)
+    with pytest.raises(StudioError, match="has been posted"):
+        autopilot.add(channel, folder, follows="nothing")
+
+
+def test_the_sound_check_waits_out_a_busy_minute(monkeypatch, tmp_path):
+    replies = [Reply(429, {}), Reply(200, {"text": "hello"})]
+    naps = []
+    monkeypatch.setenv("GROQ_API_KEY", "x")
+    monkeypatch.setattr("studio.media.ffmpeg", lambda *a: (tmp_path / "v.listen.mp3").write_bytes(b"x"))
+    monkeypatch.setattr(listen.requests, "post", lambda *a, **k: replies.pop(0))
+    monkeypatch.setattr(listen.time, "sleep", naps.append)
+    assert listen.transcribe(tmp_path / "v.mp4") == "hello" and len(naps) == 1

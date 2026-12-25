@@ -29,11 +29,6 @@ class Item:
     queries: list[str] = field(default_factory=list)
     clip_ids: list[int] = field(default_factory=list)  # exact Pexels clips, tried first
 
-    @property
-    def intro(self) -> str:
-        """Spoken over the reveal card; everything after it gets captions."""
-        return f"Number {self.rank}, {self.name}." if self.rank else ""
-
 
 @dataclass
 class Script:
@@ -43,6 +38,14 @@ class Script:
     format: str = "ranking"
     outro: str = ""
     facts: list[dict] = field(default_factory=list)  # filled in by facts.py, never loaded
+
+    def intro(self, item: Item) -> str:
+        """Spoken over the reveal card; everything after it gets captions."""
+        if not item.rank:
+            return ""
+        # A joke starts at once: the number is on the card, so only the name is said.
+        # The comma matters: after a full stop the voice waits 0.75s, after a comma 0.2s.
+        return f"{item.name}," if self.format == "joke_ranking" else f"Number {item.rank}, {item.name}."
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -67,7 +70,7 @@ def parse_script(data: dict, count: int | None = None) -> Script:
         return re.sub(r"\s+", " ", value).strip()
 
     title = text(data, "title", "script")
-    hook = text(data, "hook", "script", required=ranked)
+    hook = text(data, "hook", "script", required=kind == "ranking")
     outro = text(data, "outro", "script", required=False)
     if len(title) > 60:
         problems.append("title is longer than 60 characters")

@@ -3,6 +3,8 @@ import json
 
 import pytest
 
+from studio.script import parse_script
+
 from studio import config, demo, script
 from studio.config import StudioError
 
@@ -84,3 +86,12 @@ def test_a_model_that_runs_out_of_room_is_told_to_think_less(monkeypatch):
 def test_a_key_pasted_with_line_breaks_still_works(monkeypatch):
     monkeypatch.setenv("PEXELS_API_KEY", " abc123\n\n")
     assert config.setting("PEXELS_API_KEY") == "abc123"
+
+
+def test_a_joke_starts_right_after_the_name():
+    data = {"title": "Worst Lawyers", "outro": "", "items": [
+        {"rank": 1, "name": "The Goat", "narration": "He ate the evidence. We won.", "queries": ["goat"]}]}
+    joke = parse_script({**data, "format": "joke_ranking"})
+    assert joke.intro(joke.items[0]) == "The Goat," and joke.hook == ""
+    with pytest.raises(ValueError, match="hook"):
+        parse_script({**data, "format": "ranking"})

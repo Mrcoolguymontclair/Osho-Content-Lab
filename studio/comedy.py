@@ -216,9 +216,9 @@ def write_joke_ranking(topic: str, footage: PexelsFootage, avoid: list[str]) -> 
         clips = {n: text for n, text in _find(footage, animal, 80).items() if _alone(text, animal)}
         if clips:  # any good clip will do: the joke comes from the animal, not the picture
             cast[animal] = dict(random.sample(list(clips.items()), 1))
-        if len(cast) == 8:
+        if len(cast) == 6:
             break
-    if len(cast) < 5:
+    if len(cast) < 3:
         raise StudioError("Not enough animal footage found")
     if not topic:
         ideas = _ask(
@@ -244,30 +244,31 @@ def write_joke_ranking(topic: str, footage: PexelsFootage, avoid: list[str]) -> 
     best: dict[str, dict] = {}
     for joke in jokes:  # sorted, so the first of each animal is its best
         best.setdefault(joke["animal"], joke)
-    if len(best) < 5:
+    if len(best) < 3:
         raise StudioError("The writer didn't produce enough jokes. Run it again.")
-    first, second, *rest = list(best.values())[:5]
-    order = [second, *reversed(rest), first]  # a strong opener, then build to the best
+    first, second, third = list(best.values())[:3]
+    order = [second, third, first]  # a strong opener, and the best last
     log.info("Best jokes score %s out of 10", ", ".join(str(j["score"]) for j in order))
 
     def build(problem: str) -> dict:
         words = _ask(f"""A deadpan video ranks animals by: {topic}. The countdown:
-{chr(10).join(f"#{5 - i} The {j['animal']}: {j['joke']}" for i, j in enumerate(order))}
+{chr(10).join(f"#{3 - i} The {j['animal']}: {j['joke']}" for i, j in enumerate(order))}
 
 Write:
-- title: "Animals Ranked As ..." or similar, plain, at most 45 characters
-- hook: at most 9 words, says the premise plainly, like "Animals, ranked as roommates."
-- outro: at most 9 words, one last dry fact about the {order[0]['animal']} from #5, as if it is
+- title: at most 42 characters. It stays on screen and is the only thing that explains the
+  premise, so it must be instantly clear. Don't start with "Animals Ranked". Good ones:
+  "Worst Getaway Drivers, Ranked", "I Hired A Goat As My Lawyer".
+- outro: at most 9 words, one last dry fact about the {order[0]['animal']} from #3, as if it is
   still going on. Mention no animal that isn't in the countdown.{problem}
-Return JSON {{"title": "", "hook": "", "outro": ""}}""", 0.5)
+Return JSON {{"title": "", "outro": ""}}""", 0.5)
         shown = {joke["animal"] for joke in order}
         absent = [a for a in cast if a not in shown and a.split()[0] in words.get("outro", "").lower()]
         if absent:
             raise ValueError(f"the outro mentions the {absent[0]}, which isn't in the countdown")
         return {
-            "format": "joke_ranking", "title": words["title"], "hook": words["hook"],
+            "format": "joke_ranking", "title": words["title"], "hook": "",
             "outro": words.get("outro", ""),
-            "items": [{"rank": 5 - i, "name": f"The {j['animal'].removesuffix(' dog').title()}",
+            "items": [{"rank": 3 - i, "name": f"The {j['animal'].removesuffix(' dog').title()}",
                        "narration": j["joke"], "clip_ids": [next(iter(cast[j["animal"]]))],
                        "queries": [j["animal"]]} for i, j in enumerate(order)],
         }

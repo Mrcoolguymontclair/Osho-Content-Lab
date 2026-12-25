@@ -230,8 +230,20 @@ teaches reaches the videos about three cycles later.
   not being clearly worse on percentage watched. Otherwise it's a tie.
 - Videos with under 50 views don't count. Fewer than 4 left on a side means "not enough reach".
 
-**First questions:** joke rankings or monologues; hook line or straight in; 20 or 35 seconds;
-which premises; then posting more or less often.
+**First questions:** joke rankings or monologues; which premises; loops that make the first line
+funnier the second time; bringing back animals that did well; rankings worth arguing about; other
+dry voices and real animal sounds; then posting more or less often.
+
+**Built in before the first post** (from measuring our own videos)
+- Joke rankings said the title and "Number five" aloud, so the first joke started 4.8 seconds in.
+  Now only the animal's name is spoken, it starts at 0.8 seconds, and the title on screen carries the premise.
+- They have 3 animals, not 5, so they run about 17 seconds instead of 36, close to monologues (19), and the first experiment is fairer.
+- Each video opens on its first clip's liveliest moment.
+- No more than 3 queued or recent titles may start with the same two words.
+
+**Chasing hits:** a video with 3 times the usual first-day views (and at least 100) is a hit once
+there are 5 others to compare it to. The report names it, a session makes 3 more like it within 2
+days (`add --follows <id>`), and they may take one post in four. The rest stay on experiments.
 
 **If Claude is unavailable**
 - A reserve of 28 reviewed videos is kept. When the queue is empty, posting continues from it.

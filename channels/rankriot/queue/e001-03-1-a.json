@@ -1,16 +1,17 @@
 {
-  "title": "Animals Ranked As Wedding Guests",
-  "description": "Animals Ranked As Wedding Guests\n\nClips: Taryn Elliott, Joolsmagools  ®️, [A] [B] [S], Lille Margrave, Fatıma Acunman",
+  "title": "Never Invite These Animals To A Wedding",
+  "description": "Never Invite These Animals To A Wedding\n\nClips: Lille Margrave, Joolsmagools  ®️, Taryn Elliott",
   "made_for_kids": false,
   "synthetic": false,
   "experiment": "e001",
   "arm": "a",
+  "follows": "",
   "script": {
-    "title": "Animals Ranked As Wedding Guests",
-    "hook": "Animals, ranked as wedding guests.",
+    "title": "Never Invite These Animals To A Wedding",
+    "hook": "",
     "items": [
       {
-        "rank": 5,
+        "rank": 3,
         "name": "The Seagull",
         "narration": "Caught the bouquet. Ate it before anyone could clap.",
         "queries": [
@@ -21,18 +22,7 @@
         ]
       },
       {
-        "rank": 4,
-        "name": "The Cat",
-        "narration": "Slept on the wedding dress. The dress is gray now.",
-        "queries": [
-          "cat"
-        ],
-        "clip_ids": [
-          30337438
-        ]
-      },
-      {
-        "rank": 3,
+        "rank": 2,
         "name": "The Llama",
         "narration": "Spat during the vows. He said what we were all thinking.",
         "queries": [
@@ -43,7 +33,7 @@
         ]
       },
       {
-        "rank": 2,
+        "rank": 1,
         "name": "The Penguin",
         "narration": "Wore a better suit than the groom. Stood next to him all day.",
         "queries": [
@@ -51,17 +41,6 @@
         ],
         "clip_ids": [
           9116157
-        ]
-      },
-      {
-        "rank": 1,
-        "name": "The Cow",
-        "narration": "Cried through the ceremony. She has never met either of them.",
-        "queries": [
-          "cow"
-        ],
-        "clip_ids": [
-          28159631
         ]
       }
     ],

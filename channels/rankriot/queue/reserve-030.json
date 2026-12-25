@@ -1,16 +1,17 @@
 {
-  "title": "Animals Ranked As Gym Partners",
-  "description": "Animals Ranked As Gym Partners\n\nClips: Joolsmagools  ®️, Murat Ak, Perro Cacahuate, Dmitry Marchenkov",
+  "title": "Gym Partners I Regret",
+  "description": "Gym Partners I Regret\n\nClips: Perro Cacahuate, Murat Ak, Dmitry Marchenkov",
   "made_for_kids": false,
   "synthetic": false,
   "experiment": "",
   "arm": "",
+  "follows": "",
   "script": {
-    "title": "Animals Ranked As Gym Partners",
-    "hook": "Animals, ranked as gym partners.",
+    "title": "Gym Partners I Regret",
+    "hook": "",
     "items": [
       {
-        "rank": 5,
+        "rank": 3,
         "name": "The Pug",
         "narration": "Warmed up for an hour. Then he went home.",
         "queries": [
@@ -21,7 +22,7 @@
         ]
       },
       {
-        "rank": 4,
+        "rank": 2,
         "name": "The Rabbit",
         "narration": "Every day is leg day. He has no other ideas.",
         "queries": [
@@ -29,28 +30,6 @@
         ],
         "clip_ids": [
           34583487
-        ]
-      },
-      {
-        "rank": 3,
-        "name": "The Tortoise",
-        "narration": "Still on his first lap. He started before I joined.",
-        "queries": [
-          "tortoise"
-        ],
-        "clip_ids": [
-          36135273
-        ]
-      },
-      {
-        "rank": 2,
-        "name": "The Llama",
-        "narration": "Stared at himself in the mirror for an hour. Fair enough.",
-        "queries": [
-          "llama"
-        ],
-        "clip_ids": [
-          28656359
         ]
       },
       {

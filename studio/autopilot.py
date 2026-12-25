@@ -24,6 +24,11 @@ log = logging.getLogger(__name__)
 POSTS_A_DAY = 4
 QUIET_AFTER = timedelta(days=3)   # no session for this long: stretch the reserve
 MAX_REPEATS = 2                   # clips a new video may share with earlier ones
+MAX_ALIKE = 3                     # queued or recent titles that may start with the same two words
+HIT = 3                           # a hit has this many times the usual views
+HIT_VIEWS, HIT_POSTS = 100, 5     # and at least these views, with this many videos to compare to
+HIT_DAYS = 7                      # follow it up while people still care
+HIT_SHARE = 4                     # one post in this many may be a follow-up
 MIN_GAP = timedelta(hours=2)
 WATCH_DAYS = 2                    # stats cover the posting day and this many after it
 STATS_DELAY = 3                   # days YouTube needs to finish its numbers
@@ -71,7 +76,9 @@ class Channel:
         done = {p["id"] for p in self.log["posted"]}
         entries = [{**publish._read(path), "id": path.stem}
                    for path in sorted((self.folder / "queue").glob("*.json")) if path.stem not in done]
-        return sorted(entries, key=lambda e: not e.get("experiment"))
+        recent = self.log["posted"][-(HIT_SHARE - 1):]
+        chase = not any(p.get("follows") for p in recent)
+        return sorted(entries, key=lambda e: (0 if chase else 3) if e.get("follows") else 1 if e.get("experiment") else 2)
 
     # ---- signing in ----
 
@@ -108,7 +115,11 @@ class Channel:
 
 # ---- filling the queue ----
 
-def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "") -> str:
+def _start_of(title: str) -> str:
+    return " ".join(title.lower().split()[:2])
+
+
+def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "", follows: str = "") -> str:
     """Queue a finished video, as its script. It is rendered again just before posting."""
     from . import listen
 
@@ -125,6 +136,13 @@ def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "") -> 
     titles = [publish._plain(e["title"]) for e in channel.queue() + channel.log["posted"]]
     if publish._plain(item.review.title) in titles:
         raise StudioError(f"There's already a video called '{item.review.title}'")
+    start = _start_of(item.review.title)
+    alike = sum(_start_of(t) == start for t in [e["title"] for e in channel.queue()]
+                + [p["title"] for p in channel.log["posted"][-20:]])
+    if alike >= MAX_ALIKE and not follows:
+        raise StudioError(f"{alike} titles already start with '{start}'. Give this one a different title.")
+    if follows and follows not in {p["id"] for p in channel.log["posted"]}:
+        raise StudioError(f"Nothing called {follows} has been posted")
     seen = {number for path in (channel.folder / "queue").glob("*.json")
             for i in publish._read(path)["script"]["items"] for number in i.get("clip_ids", [])}
     repeats = {number for i in script.items for number in i.clip_ids} & seen
@@ -135,7 +153,7 @@ def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "") -> 
         raise StudioError("; ".join(found))
     queue = channel.folder / "queue"
     queue.mkdir(parents=True, exist_ok=True)
-    prefix = f"{experiment}-" if experiment else "reserve-"
+    prefix = f"{experiment}-" if experiment else "hit-" if follows else "reserve-"
     taken = [int(p.stem[len(prefix):].split("-")[0]) for p in queue.glob(f"{prefix}*.json")
              if not experiment or p.stem.endswith(f"-{arm}")]
     number = max(taken, default=0) + 1
@@ -149,7 +167,7 @@ def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "") -> 
     publish._write(queue / f"{name}.json", {
         "title": item.review.title.strip(), "description": item.review.description,
         "made_for_kids": item.review.made_for_kids, "synthetic": item.review.synthetic,
-        "experiment": experiment, "arm": arm, "script": data})
+        "experiment": experiment, "arm": arm, "follows": follows, "script": data})
     return name
 
 
@@ -254,7 +272,7 @@ def post_next(channel: Channel, google, voice=None, footage=None) -> str:
         video_id = publish.load(item.folder).review.video_id
     channel.log["posted"].append({
         "id": entry["id"], "video_id": video_id, "title": entry["title"],
-        "experiment": entry.get("experiment", ""), "arm": entry.get("arm", ""),
+        "experiment": entry.get("experiment", ""), "arm": entry.get("arm", ""), "follows": entry.get("follows", ""),
         "at": now().isoformat(timespec="seconds")})
     channel.save_log()
     return f"Posted {entry['title']}: https://youtube.com/shorts/{video_id}"
@@ -276,6 +294,8 @@ def health(channel: Channel, google) -> None:
         status = video["status"] if video else {}
         if video:
             post["views_now"] = int(video.get("statistics", {}).get("viewCount", 0))
+            if now() - datetime.fromisoformat(post["at"]) >= timedelta(days=1):
+                post.setdefault("views_day_one", post["views_now"])
         if not video or status.get("uploadStatus") in ("rejected", "failed", "deleted"):
             why = status.get("rejectionReason") or status.get("failureReason") or "it's gone"
             post["problem"] = f"YouTube removed or refused '{post['title']}' ({why})"
@@ -289,6 +309,19 @@ def health(channel: Channel, google) -> None:
 
 
 # ---- measuring ----
+
+def hits(channel: Channel) -> list[dict]:
+    """Recent videos far above the usual, judged on their first day so age doesn't matter."""
+    posted = channel.log["posted"]
+    found = []
+    for post in posted:
+        usual = [p["views_day_one"] for p in posted if p is not post and "views_day_one" in p]
+        views = post.get("views_day_one", post.get("views_now", 0))
+        fresh = now() - datetime.fromisoformat(post["at"]) <= timedelta(days=HIT_DAYS)
+        if fresh and len(usual) >= HIT_POSTS and views >= max(HIT_VIEWS, HIT * statistics.median(usual)):
+            found.append(post)
+    return found
+
 
 def _report(google, video_id: str, start: date, end: date, metrics: str) -> dict:
     response = publish._call(google, "GET", REPORTS_URL, params={
@@ -426,6 +459,9 @@ def summary(channel: Channel) -> str:
     if reviews:
         good = sum(r["verdict"] == publish.APPROVED and not r["edited"] for r in reviews)
         lines.append(f"- Videos good enough without edits: {good} of {len(reviews)}")
+    for hit in hits(channel):
+        made = sum(e.get("follows") == hit["id"] for e in channel.queue() + channel.log["posted"])
+        lines.append(f"- **Hit:** {hit['title']} ({hit['id']}, {hit['views_now']} views), {made} of 3 follow-ups made")
     lines += ["", "## Experiments"]
     for name, details in channel.plan["experiments"].items():
         lines.append(f"- **{details['question']}** {json.dumps(compare(channel, name))}")

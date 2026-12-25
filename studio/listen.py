@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import difflib
 import re
+import time
 from pathlib import Path
 
 import requests
@@ -17,7 +18,7 @@ ENOUGH = 0.9  # good videos score 0.97 and up; names and numbers get spelled dif
 
 
 def spoken(script: Script) -> str:
-    return " ".join([script.hook, *(f"{i.intro} {i.narration}" for i in script.items), script.outro])
+    return " ".join([script.hook, *(f"{script.intro(i)} {i.narration}" for i in script.items), script.outro])
 
 
 NUMBERS = set("""zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen
@@ -43,11 +44,15 @@ def transcribe(video: Path) -> str:
     sound = video.with_suffix(".listen.mp3")
     media.ffmpeg("-i", video, "-vn", "-ac", 1, "-ar", 16000, "-b:a", "48k", sound)
     try:
-        with open(sound, "rb") as audio:
-            response = requests.post(
-                URL, timeout=120, files={"file": ("sound.mp3", audio, "audio/mpeg")},
-                data={"model": MODEL, "language": "en", "response_format": "json"},
-                headers={"Authorization": f"Bearer {config.require_key('GROQ_API_KEY', 'https://console.groq.com/keys')}"})
+        for _ in range(4):
+            with open(sound, "rb") as audio:
+                response = requests.post(
+                    URL, timeout=120, files={"file": ("sound.mp3", audio, "audio/mpeg")},
+                    data={"model": MODEL, "language": "en", "response_format": "json"},
+                    headers={"Authorization": f"Bearer {config.require_key('GROQ_API_KEY', 'https://console.groq.com/keys')}"})
+            if response.status_code != 429:
+                break
+            time.sleep(15)  # the free tier allows 10 a minute
     finally:
         sound.unlink(missing_ok=True)
     if response.status_code != 200:

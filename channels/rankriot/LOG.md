@@ -6,11 +6,11 @@ Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.
 
 | Measure | Number |
 |---|---|
-| Videos reviewed | 55 |
-| Approved | 40 |
+| Videos reviewed | 72 |
+| Approved | 56 |
 | Approved without edits | 0 |
-| Rejected | 15 |
-| Median render time | 88s |
+| Rejected | 16 |
+| Median render time | 71s |
 | Waiting to post | 12 |
 | In reserve | 28 |
 | Posted | 0 |
@@ -28,6 +28,11 @@ None yet.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-25 |  | No more than 3 titles may start with the same two words | 16 of 40 queued titles began 'Animals Ranked' |
+| 2026-12-25 |  | Hits get follow-ups, up to one post in four | A hit is 3x the usual first-day views, at least 100, with 5 others to compare to. Not yet used: nothing is posted |
+| 2026-12-25 |  | Videos open on the first clip's liveliest moment | In the stillest 8 of 40 openings the picture hardly changed (0.5-1.3, median 2.8) |
+| 2026-12-25 |  | Rankings have 3 animals, not 5 | A median of 36s became 17s. Monologues are 19s, so experiment e001 is much less about length |
+| 2026-12-25 |  | Rankings start on the joke | The first joke started 4.8s in, after the spoken title and 'Number five'. Now only the name is said and it starts at 0.8s (medians of 6) |
 | 2026-12-25 |  | The new joke writer ran end to end for the first time | 1 script, 32 jokes from 8 animals: best scored 6 of 10, and 3 of the 5 chosen were usable as written. Still needs edits by hand |
 | 2026-12-25 |  | New joke writer: trait plus duty, four jokes per animal, scored by a second model | Only 1 in 3 scripts was usable before. Not yet run end to end: daily model limit reached. The small model can't judge: its order agreed -0.19 with the main one's on 16 jokes |
 | 2026-12-25 |  | Videos render in 58s instead of 87s | Same script timed twice. Voice lines recorded 3 at a time (13s to 2s); encoder on veryfast at crf 17, SSIM 0.9692 against 0.9690 before |
@@ -50,6 +55,23 @@ None yet.
 
 | Date | Video | Format | Length | Verdict | Edited | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-25 | life-advice-from-a-hamster | joke_ranking | 20s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | new-neighbors-moved-in-they-re-animals | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | never-let-a-seagull-take-your-order | joke_ranking | 20s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | the-worst-tour-guides-on-earth | joke_ranking | 18s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | do-not-see-this-doctor | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | my-coworkers-are-all-animals | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | blind-dates-but-they-re-animals | joke_ranking | 18s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | the-worst-detectives-in-nature | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | gym-partners-i-regret | joke_ranking | 17s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | who-let-the-hippo-babysit | joke_ranking | 18s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | if-your-boss-was-an-animal | joke_ranking | 17s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | living-with-animals-ranked | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | living-with-animals-ranked | joke_ranking | 19s | rejected | yes | the sloth is hidden by leaves |
+| 2026-12-25 | i-hired-a-goat-as-my-lawyer | joke_ranking | 18s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | never-invite-these-animals-to-a-wedding | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | worst-getaway-drivers-ranked | joke_ranking | 18s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | animals-you-don-t-want-on-your-flight | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
 | 2026-12-25 | everyone-says-i-look-peaceful | monologue | 19s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
 | 2026-12-25 | my-neighbors-can-see-everything | monologue | 25s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
 | 2026-12-25 | i-m-five-minutes-away | monologue | 22s | approved | yes | lines written by hand; frames looked at by hand, no vision model |

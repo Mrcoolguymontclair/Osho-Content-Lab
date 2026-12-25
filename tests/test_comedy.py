@@ -42,15 +42,15 @@ def grades(prompt):
     return {"scores": [{"id": i, "score": i % 10} for i in ids]}
 
 
-WORDS = {"title": "Roommates", "hook": "Animals ranked as roommates.", "outro": "Rent is due."}
-ROUND = [drafts] * 4 + [grades]  # eight animals, two at a time
+WORDS = {"title": "Roommates", "outro": "Rent is due."}
+ROUND = [drafts] * 3 + [grades]  # six animals, two at a time
 
 
 def test_only_the_best_joke_of_each_animal_is_used(monkeypatch):
     writer(monkeypatch, *ROUND, WORDS)
     made, spare = comedy.write_joke_ranking("roommates", Search(), [])
-    assert [i.rank for i in made.items] == [5, 4, 3, 2, 1] and made.outro
-    assert len({i.queries[0] for i in made.items}) == 5
+    assert [i.rank for i in made.items] == [3, 2, 1] and made.outro and not made.hook
+    assert len({i.queries[0] for i in made.items}) == 3
     score = {j["joke"]: j["score"] for j in spare}
     marks = [score[i.narration] for i in made.items]
     assert marks[-1] == max(marks) and marks[0] == sorted(marks)[-2]  # best last, second best first
@@ -67,9 +67,9 @@ def test_the_outro_cannot_mention_an_animal_that_was_cut(monkeypatch):
     def remember(prompt):
         cast.extend(prompt.split("Animals: ")[1].split(".\n")[0].split(", "))
         return drafts(prompt)
-    prompts = writer(monkeypatch, *[remember] * 4, grades, with_absent, WORDS)
+    prompts = writer(monkeypatch, *[remember] * 3, grades, with_absent, WORDS)
     comedy.write_joke_ranking("roommates", Search(), [])
-    assert "isn't in the countdown" in prompts[6]
+    assert "isn't in the countdown" in prompts[5]
 
 
 @pytest.mark.parametrize("text,alone", [
@@ -95,9 +95,9 @@ def test_the_writer_learns_from_approved_videos(monkeypatch, tmp_path):
 
 
 def test_a_bad_title_is_sent_back_with_the_reason(monkeypatch):
-    prompts = writer(monkeypatch, *ROUND, {"title": "x", "outro": "y"}, WORDS)
+    prompts = writer(monkeypatch, *ROUND, {"outro": "y"}, WORDS)
     comedy.write_joke_ranking("roommates", Search(), [])
-    assert "rejected" in prompts[6] and "hook" in prompts[6]
+    assert "rejected" in prompts[5] and "title" in prompts[5].split("rejected")[1]
 
 
 def test_a_monologue_only_uses_clips_of_its_animal(monkeypatch):
@@ -109,7 +109,7 @@ def test_a_monologue_only_uses_clips_of_its_animal(monkeypatch):
     writer(monkeypatch, {"versions": [{"lines": lines}]}, {"title": "My Pond", "lines": lines})
     made, _ = comedy.write_monologue("goose", Search(), [])
     assert made.format == "monologue" and [i.clip_ids[0] for i in made.items] == ids[:6]
-    assert not any(i.intro for i in made.items)
+    assert not any(made.intro(i) for i in made.items)
 
 
 def test_an_animal_without_footage_is_refused():

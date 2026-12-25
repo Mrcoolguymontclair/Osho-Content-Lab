@@ -6,6 +6,7 @@
     python autopilot.py rankriot reject output/<folder> --why "crowds, not one animal"
     python autopilot.py rankriot add output/<folder> --experiment e001 --arm a
     python autopilot.py rankriot add output/<folder>              # into the reserve
+    python autopilot.py rankriot add output/<folder> --follows e001-01-1-a   # more like a hit
     python autopilot.py rankriot note "what changed in the app" --why "the numbers behind it"
     python autopilot.py rankriot report
     python autopilot.py rankriot session                          # "someone was here", rebuilds LOG.md
@@ -37,6 +38,7 @@ def main() -> int:
     parser.add_argument("folder", nargs="?", type=Path, help="a video's folder, or the text of a note")
     parser.add_argument("--experiment", default="")
     parser.add_argument("--arm", default="", choices=("a", "b"))
+    parser.add_argument("--follows", default="", help="the id of the hit this is a follow-up to")
     parser.add_argument("--why", default="", help="what was wrong, or had to be edited")
     parser.add_argument("--edited", action="store_true", help="the script needed changes by hand")
     parser.add_argument("--vouched", action="store_true", help="approve: I looked, and the doubts are wrong")
@@ -53,7 +55,7 @@ def main() -> int:
             autopilot.judge(channel, args.folder, status, args.why, args.edited, args.vouched)
             print(status.capitalize())
         elif args.command == "add":
-            print(f"Queued as {autopilot.add(channel, args.folder, args.experiment, args.arm)}")
+            print(f"Queued as {autopilot.add(channel, args.folder, args.experiment, args.arm, args.follows)}")
         elif args.command == "note":
             autopilot.note(channel, str(args.folder or ""), args.why, args.experiment)
             print("Noted")

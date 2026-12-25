@@ -69,7 +69,7 @@ class Shot:
 def record(script: Script, voice, work: Path) -> list[Segment]:
     """Narrate each part, trim its silence, and lay the parts end to end."""
     parts: list[tuple[Item | None, str]] = [(None, script.hook)] if script.hook else []
-    parts += [(item, f"{item.intro} {item.narration}".strip()) for item in script.items]
+    parts += [(item, f"{script.intro(item)} {item.narration}".strip()) for item in script.items]
     if script.outro:
         parts.append((None, script.outro))
     gap = config.SEGMENT_GAP if script.format == "ranking" else config.JOKE_GAP
@@ -91,7 +91,7 @@ def record(script: Script, voice, work: Path) -> list[Segment]:
             audio=samples[int(cut * SAMPLE_RATE): int(stop * SAMPLE_RATE)],
             words=[Word(w.text, w.start + shift, w.end + shift) for w in speech.words],
             frames=frames,
-            intro_words=count_intro_words(speech.words, item.intro) if item and item.intro else 0,
+            intro_words=count_intro_words(speech.words, script.intro(item)) if item and script.intro(item) else 0,
             first_frame=frame,
         ))
         frame += frames
@@ -136,6 +136,20 @@ def spread(shots: list[Shot]) -> None:
             same[0].offset = 0.0
 
 
+def open_lively(shots: list[Shot]) -> None:
+    """Start the video on its first clip's liveliest moment: people decide in a second or two.
+
+    A clip that carries on through later shots only skips within its first third, so its story
+    still runs in order.
+    """
+    first = shots[0]
+    same = [s for s in shots if s.clip.source == first.clip.source]
+    spare = max(0.0, first.clip.seconds - max(s.frames for s in same) / FPS - 0.1)
+    first.offset = media.liveliest(first.clip.path, spare / 3 if len(same) > 1 else spare)
+    for shot in same[1:]:
+        shot.offset = first.offset + shot.offset * (1 - first.offset / spare) if spare else shot.offset
+
+
 def look_closely(script: Script, segments: list[Segment], shots: list[Shot]) -> list[str]:
     """Ask a model that can see whether the clips show the right animal."""
     from . import look
@@ -175,6 +189,7 @@ def choose_footage(segments: list[Segment], footage, shot_seconds: float = confi
             shots += plan_shots(
                 segment.clips, split_frames(segment.frames, config.HOOK_SHOT_SECONDS)
             )
+    open_lively(shots)
     return shots
 
 

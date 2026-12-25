@@ -101,6 +101,36 @@
       "experiment": "",
       "change": "The new joke writer ran end to end for the first time",
       "why": "1 script, 32 jokes from 8 animals: best scored 6 of 10, and 3 of the 5 chosen were usable as written. Still needs edits by hand"
+    },
+    {
+      "on": "2026-12-25",
+      "experiment": "",
+      "change": "Rankings start on the joke",
+      "why": "The first joke started 4.8s in, after the spoken title and 'Number five'. Now only the name is said and it starts at 0.8s (medians of 6)"
+    },
+    {
+      "on": "2026-12-25",
+      "experiment": "",
+      "change": "Rankings have 3 animals, not 5",
+      "why": "A median of 36s became 17s. Monologues are 19s, so experiment e001 is much less about length"
+    },
+    {
+      "on": "2026-12-25",
+      "experiment": "",
+      "change": "Videos open on the first clip's liveliest moment",
+      "why": "In the stillest 8 of 40 openings the picture hardly changed (0.5-1.3, median 2.8)"
+    },
+    {
+      "on": "2026-12-25",
+      "experiment": "",
+      "change": "Hits get follow-ups, up to one post in four",
+      "why": "A hit is 3x the usual first-day views, at least 100, with 5 others to compare to. Not yet used: nothing is posted"
+    },
+    {
+      "on": "2026-12-25",
+      "experiment": "",
+      "change": "No more than 3 titles may start with the same two words",
+      "why": "16 of 40 queued titles began 'Animals Ranked'"
     }
   ]
 }

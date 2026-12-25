@@ -1,16 +1,17 @@
 {
-  "title": "Animals Ranked As Detectives",
-  "description": "Animals Ranked As Detectives\n\nClips: ROMAN ODINTSOV, Tường Chopper, cottonbro studio, Perro Cacahuate, [A] [B] [S]",
+  "title": "The Worst Detectives In Nature",
+  "description": "The Worst Detectives In Nature\n\nClips: Perro Cacahuate, Tường Chopper, [A] [B] [S]",
   "made_for_kids": false,
   "synthetic": false,
   "experiment": "",
   "arm": "",
+  "follows": "",
   "script": {
-    "title": "Animals Ranked As Detectives",
-    "hook": "Animals, ranked as detectives.",
+    "title": "The Worst Detectives In Nature",
+    "hook": "",
     "items": [
       {
-        "rank": 5,
+        "rank": 3,
         "name": "The Pug",
         "narration": "Solved the case of the missing sandwich. He did it.",
         "queries": [
@@ -21,18 +22,7 @@
         ]
       },
       {
-        "rank": 4,
-        "name": "The Squirrel",
-        "narration": "Found the evidence and buried it. Can't remember where.",
-        "queries": [
-          "squirrel"
-        ],
-        "clip_ids": [
-          6133212
-        ]
-      },
-      {
-        "rank": 3,
+        "rank": 2,
         "name": "The Iguana",
         "narration": "Went undercover as a branch in May. Still hasn't come back.",
         "queries": [
@@ -40,17 +30,6 @@
         ],
         "clip_ids": [
           36543008
-        ]
-      },
-      {
-        "rank": 2,
-        "name": "The Parrot",
-        "narration": "Told the suspect everything we know. Word for word.",
-        "queries": [
-          "parrot"
-        ],
-        "clip_ids": [
-          12715001
         ]
       },
       {
