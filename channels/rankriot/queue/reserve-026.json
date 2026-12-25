@@ -1,0 +1,82 @@
+{
+  "title": "I'm Five Minutes Away",
+  "description": "I'm Five Minutes Away\n\nClips: Crisbel Solano",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "I'm Five Minutes Away",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "My friend is having a party upstairs.",
+        "queries": [
+          "sloth"
+        ],
+        "clip_ids": [
+          36618206
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I told him I was five minutes away. I was in bed.",
+        "queries": [
+          "sloth"
+        ],
+        "clip_ids": [
+          36618206
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "That was on Monday. I have now left.",
+        "queries": [
+          "sloth"
+        ],
+        "clip_ids": [
+          36618206
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He called to ask where I was. I said I was parking.",
+        "queries": [
+          "sloth"
+        ],
+        "clip_ids": [
+          36618206
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I got him a leaf. I got hungry at the second branch.",
+        "queries": [
+          "sloth"
+        ],
+        "clip_ids": [
+          36618206
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I can hear music. I think it's his next birthday.",
+        "queries": [
+          "sloth"
+        ],
+        "clip_ids": [
+          36618206
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

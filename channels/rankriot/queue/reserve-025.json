@@ -1,0 +1,82 @@
+{
+  "title": "The Other Panda",
+  "description": "The Other Panda\n\nClips: Hobi Photography",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "The Other Panda",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "There are two kinds of panda. I'm the other one.",
+        "queries": [
+          "red panda"
+        ],
+        "clip_ids": [
+          29900748
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I had the name first. You can look that up.",
+        "queries": [
+          "red panda"
+        ],
+        "clip_ids": [
+          29900748
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Then a big one arrived. He sits down for a living.",
+        "queries": [
+          "red panda"
+        ],
+        "clip_ids": [
+          29900748
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He gets flown around the world. I get asked if I'm a fox.",
+        "queries": [
+          "red panda"
+        ],
+        "clip_ids": [
+          29900748
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "So I wrote him a letter. He ate it.",
+        "queries": [
+          "red panda"
+        ],
+        "clip_ids": [
+          29900748
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "In fairness, it was written on bamboo.",
+        "queries": [
+          "red panda"
+        ],
+        "clip_ids": [
+          29900748
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

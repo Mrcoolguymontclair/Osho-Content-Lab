@@ -1,0 +1,82 @@
+{
+  "title": "Everyone Says I Look Peaceful",
+  "description": "Everyone Says I Look Peaceful\n\nClips: 정규송 Nui MALAMA",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "Everyone Says I Look Peaceful",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "People come here to take pictures of me.",
+        "queries": [
+          "swan"
+        ],
+        "clip_ids": [
+          36229007
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "They say I look peaceful. I have hit four men and a canoe.",
+        "queries": [
+          "swan"
+        ],
+        "clip_ids": [
+          36228999
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "The council put up a warning sign. It's a lovely picture of me.",
+        "queries": [
+          "swan"
+        ],
+        "clip_ids": [
+          36229007
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "On Saturday a man got down on one knee.",
+        "queries": [
+          "swan"
+        ],
+        "clip_ids": [
+          36228999
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "That put him at my height.",
+        "queries": [
+          "swan"
+        ],
+        "clip_ids": [
+          36229007
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "She said yes. He said run.",
+        "queries": [
+          "swan"
+        ],
+        "clip_ids": [
+          36228999
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

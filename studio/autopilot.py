@@ -6,6 +6,7 @@ Two files per channel, so the two workers never edit the same one:
 """
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
 import logging
@@ -31,6 +32,7 @@ MIN_VIEWS, MIN_VIDEOS = 50, 4
 MIN_GAIN, MAX_LUCK = 1.10, 0.10
 VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos"
 PLAYLIST_URL = "https://www.googleapis.com/youtube/v3/playlistItems"
+BANNER_URL = "https://www.googleapis.com/upload/youtube/v3/channelBanners/insert"
 REPORTS_URL = "https://youtubeanalytics.googleapis.com/v2/reports"
 
 
@@ -360,6 +362,31 @@ def compare(channel: Channel, experiment: str) -> dict:
 
 # ---- everything the timer does ----
 
+def dress(channel: Channel, google) -> str:
+    """Put brand.json and banner.jpg on the channel, once each time they change."""
+    words, picture = channel.folder / "brand.json", channel.folder / "banner.jpg"
+    if channel.plan["status"] != "running" or not words.exists():
+        return ""
+    banner = picture.read_bytes() if picture.exists() else b""
+    version = hashlib.sha256(words.read_bytes() + banner).hexdigest()[:12]
+    if channel.log.get("brand") == version:
+        return ""
+    found = channel.details(google)  # also refuses the wrong channel
+    # YouTube replaces the whole block, so send back what is already there too
+    settings = {"channel": {**found.get("brandingSettings", {}).get("channel", {}), **publish._read(words)}}
+    if banner:
+        sent = publish._call(google, "POST", BANNER_URL, data=banner, headers={"Content-Type": "image/jpeg"})
+        if sent.status_code != 200:
+            return f"The banner was refused. {publish._explain(sent)}"
+        settings["image"] = {"bannerExternalUrl": sent.json()["url"]}
+    saved = publish._call(google, "PUT", publish.CHANNEL_URL, params={"part": "brandingSettings"},
+                          json={"id": found["id"], "brandingSettings": settings})
+    if saved.status_code != 200:
+        return f"The channel's description and banner weren't changed. {publish._explain(saved)}"
+    channel.log["brand"] = version
+    return "Updated the channel's description and banner"
+
+
 def tick(channel: Channel, post: bool = True) -> list[str]:
     """One run of the timer. Every outcome is saved in the log, errors included."""
     said: list[str] = []
@@ -368,6 +395,7 @@ def tick(channel: Channel, post: bool = True) -> list[str]:
         said.append(f"Connected to {channel.plan['name']}")
         if post:
             health(channel, google)
+            said += filter(None, [dress(channel, google)])  # a refusal is noted, and doesn't stop posting
             said.append(f"Measured {measure(channel, google)} videos")
             said.append(post_next(channel, google))
         channel.log.pop("last_error", None)

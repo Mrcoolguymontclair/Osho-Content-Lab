@@ -83,6 +83,18 @@
       "experiment": "",
       "change": "The vision check looks at the moment shown, not the start of the clip",
       "why": "It called an owl a 'flicker' 6 times out of 6: every look was at the same empty hole"
+    },
+    {
+      "on": "2026-12-25",
+      "experiment": "",
+      "change": "Videos render in 58s instead of 87s",
+      "why": "Same script timed twice. Voice lines recorded 3 at a time (13s to 2s); encoder on veryfast at crf 17, SSIM 0.9692 against 0.9690 before"
+    },
+    {
+      "on": "2026-12-25",
+      "experiment": "",
+      "change": "New joke writer: trait plus duty, four jokes per animal, scored by a second model",
+      "why": "Only 1 in 3 scripts was usable before. Not yet run end to end: daily model limit reached. The small model can't judge: its order agreed -0.19 with the main one's on 16 jokes"
     }
   ]
 }

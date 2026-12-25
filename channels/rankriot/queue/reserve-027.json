@@ -1,0 +1,82 @@
+{
+  "title": "My Neighbors Can See Everything",
+  "description": "My Neighbors Can See Everything\n\nClips: Joolsmagools  ®️",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "My Neighbors Can See Everything",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "My neighbors can see into my yard.",
+        "queries": [
+          "ostrich"
+        ],
+        "clip_ids": [
+          35900770
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "They can see into everybody's yard. They're giraffes.",
+        "queries": [
+          "ostrich"
+        ],
+        "clip_ids": [
+          35900770
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I planted a tree for privacy. They ate it.",
+        "queries": [
+          "ostrich"
+        ],
+        "clip_ids": [
+          35900865
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I planted a taller one. They sent a thank you card.",
+        "queries": [
+          "ostrich"
+        ],
+        "clip_ids": [
+          35900770
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "People say I hide my head in the sand. I'm just tired of waving.",
+        "queries": [
+          "ostrich"
+        ],
+        "clip_ids": [
+          35900865
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Last night I secretly decided to move. They've already said goodbye.",
+        "queries": [
+          "ostrich"
+        ],
+        "clip_ids": [
+          35900770
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

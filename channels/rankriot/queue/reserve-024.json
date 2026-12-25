@@ -1,0 +1,82 @@
+{
+  "title": "I Left For Work On Tuesday",
+  "description": "I Left For Work On Tuesday\n\nClips: Uğur Gallenkuş",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "I Left For Work On Tuesday",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I left for work on Tuesday.",
+        "queries": [
+          "snail"
+        ],
+        "clip_ids": [
+          35871362
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "It's just across the path. I can see it from here.",
+        "queries": [
+          "snail"
+        ],
+        "clip_ids": [
+          35871362
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "On Wednesday I was overtaken by a leaf.",
+        "queries": [
+          "snail"
+        ],
+        "clip_ids": [
+          35871362
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "My boss says I'm late. He's also a snail. He's behind me.",
+        "queries": [
+          "snail"
+        ],
+        "clip_ids": [
+          35871362
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "People say I should live closer. I brought the house.",
+        "queries": [
+          "snail"
+        ],
+        "clip_ids": [
+          35871362
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "It's Friday now. I've just remembered I work from home.",
+        "queries": [
+          "snail"
+        ],
+        "clip_ids": [
+          35871362
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

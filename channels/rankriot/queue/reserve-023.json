@@ -1,0 +1,82 @@
+{
+  "title": "I Only Asked For A Trim",
+  "description": "I Only Asked For A Trim\n\nClips: Zeynep Coşkun",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "",
+  "arm": "",
+  "script": {
+    "title": "I Only Asked For A Trim",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I asked the barber for a trim.",
+        "queries": [
+          "alpaca"
+        ],
+        "clip_ids": [
+          40715313
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He did everything except my ankles.",
+        "queries": [
+          "alpaca"
+        ],
+        "clip_ids": [
+          40715313
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I asked when he was coming back. He had already packed up.",
+        "queries": [
+          "alpaca"
+        ],
+        "clip_ids": [
+          40715313
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "I walk differently now. People make room.",
+        "queries": [
+          "alpaca"
+        ],
+        "clip_ids": [
+          40715313
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "My sister said it looks ridiculous. She has a full coat and no friends.",
+        "queries": [
+          "alpaca"
+        ],
+        "clip_ids": [
+          40715313
+        ]
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "This morning a man brought in his alpaca and asked for the ankles.",
+        "queries": [
+          "alpaca"
+        ],
+        "clip_ids": [
+          40715313
+        ]
+      }
+    ],
+    "format": "monologue",
+    "outro": ""
+  }
+}

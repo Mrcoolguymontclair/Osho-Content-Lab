@@ -245,7 +245,8 @@ opens an issue with the numbers if Claude hasn't sent one.
 Google account, new channels included, **except "oshostudios", which nothing may touch**. The
 code refuses any channel whose name or handle starts with that. YouTube lets apps change a
 channel's description, keywords, banner and playlists. Names, profile pictures and new channels
-can only be done on YouTube's own site, signed in.
+can only be done on YouTube's own site, signed in. `brand.json` and `banner.jpg` in the channel's
+folder hold its look; the timer puts them up when they change (tested only against a stand-in).
 
 **Limits:** 4 posts a day until an experiment shows more is better. No clips without permission,
 no unproven facts, no faked engagement, nothing deleted from the channel, no channel but

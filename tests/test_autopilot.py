@@ -21,10 +21,17 @@ class Reply:
 class Google:
     def __init__(self, name="RankRiot"):
         self.name, self.videos, self.stats, self.titles = name, {}, {}, {}
+        self.branding, self.banner_status = [], 200
 
-    def request(self, method, url, timeout, params=None, **_):
+    def request(self, method, url, timeout, params=None, **sent):
+        if url == autopilot.BANNER_URL:
+            return Reply(self.banner_status, {"url": "https://banner", "error": {"message": "too small"}})
+        if method == "PUT":
+            self.branding.append(sent["json"])
+            return Reply(200, {})
         if url == publish.CHANNEL_URL:
             return Reply(200, {"items": [{"id": "UC1", "snippet": {"title": self.name},
+                                          "brandingSettings": {"channel": {"country": "US"}},
                                           "contentDetails": {"relatedPlaylists": {"uploads": "UU1"}}}]})
         if url == autopilot.PLAYLIST_URL:
             return Reply(200, {"items": [{"snippet": {"title": t, "resourceId": {"videoId": v}}}
@@ -271,3 +278,29 @@ def test_an_error_is_saved_in_the_log(channel):
         autopilot.tick(channel)
     assert "isn't connected" in autopilot.Channel("rankriot").log["last_error"]
     assert "Last error" in autopilot.summary(channel)
+
+
+def test_the_channel_is_dressed_once_and_keeps_its_other_settings(channel):
+    google = Google()
+    assert autopilot.dress(channel, google) == ""  # nothing to put up
+    (channel.folder / "brand.json").write_text(json.dumps({"description": "Animals."}))
+    (channel.folder / "banner.jpg").write_bytes(b"picture")
+    google.banner_status = 400
+    assert "refused" in autopilot.dress(channel, google) and not google.branding
+    google.banner_status = 200
+    channel.plan["status"] = "paused"
+    assert autopilot.dress(channel, google) == "" and not google.branding
+    channel.plan["status"] = "running"
+    assert "Updated" in autopilot.dress(channel, google) and autopilot.dress(channel, google) == ""
+    (sent,) = google.branding
+    assert sent["id"] == "UC1" and sent["brandingSettings"] == {
+        "channel": {"country": "US", "description": "Animals."}, "image": {"bannerExternalUrl": "https://banner"}}
+
+
+def test_another_channel_is_never_dressed(channel):
+    (channel.folder / "brand.json").write_text("{}")
+    for name in ("oshostudios", "Somebody Else"):
+        google = Google(name)
+        with pytest.raises(StudioError):
+            autopilot.dress(channel, google)
+        assert not google.branding

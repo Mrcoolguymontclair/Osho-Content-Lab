@@ -6,13 +6,13 @@ Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.
 
 | Measure | Number |
 |---|---|
-| Videos reviewed | 49 |
-| Approved | 34 |
+| Videos reviewed | 55 |
+| Approved | 40 |
 | Approved without edits | 0 |
 | Rejected | 15 |
-| Median render time | 90s |
+| Median render time | 88s |
 | Waiting to post | 12 |
-| In reserve | 22 |
+| In reserve | 28 |
 | Posted | 0 |
 | Views so far | 0 |
 
@@ -28,6 +28,8 @@ None yet.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-25 |  | New joke writer: trait plus duty, four jokes per animal, scored by a second model | Only 1 in 3 scripts was usable before. Not yet run end to end: daily model limit reached. The small model can't judge: its order agreed -0.19 with the main one's on 16 jokes |
+| 2026-12-25 |  | Videos render in 58s instead of 87s | Same script timed twice. Voice lines recorded 3 at a time (13s to 2s); encoder on veryfast at crf 17, SSIM 0.9692 against 0.9690 before |
 | 2026-12-24 |  | The vision check looks at the moment shown, not the start of the clip | It called an owl a 'flicker' 6 times out of 6: every look was at the same empty hole |
 | 2026-12-24 |  | The sound check ignores numbers | A clean video scored 89% because 'forty dollars' was heard as $40 |
 | 2026-12-24 |  | Qwen stays the joke writer | Tried gpt-oss-120b with the new examples: its 1 finished script was worse |
@@ -47,6 +49,12 @@ None yet.
 
 | Date | Video | Format | Length | Verdict | Edited | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-25 | everyone-says-i-look-peaceful | monologue | 19s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
+| 2026-12-25 | my-neighbors-can-see-everything | monologue | 25s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
+| 2026-12-25 | i-m-five-minutes-away | monologue | 22s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
+| 2026-12-25 | the-other-panda | monologue | 22s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
+| 2026-12-25 | i-left-for-work-on-tuesday | monologue | 23s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
+| 2026-12-25 | i-only-asked-for-a-trim | monologue | 21s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
 | 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | approved | yes | looked: the owl rises into view on 'I get home at five' |
 | 2026-12-24 | animals-ranked-as-your-boss | joke_ranking | 36s | approved | yes | looked: a Canada goose and a nutria, both named correctly |
 | 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | rejected | yes | opens on an empty tree hole |

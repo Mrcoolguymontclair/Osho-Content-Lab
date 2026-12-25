@@ -526,6 +526,72 @@
       "seconds": 20.2,
       "render_seconds": 79,
       "on": "2026-12-24"
+    },
+    {
+      "video": "20261224-235556-i-only-asked-for-a-trim",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "lines written by hand; frames looked at by hand, no vision model",
+      "seconds": 21.47,
+      "render_seconds": 42,
+      "on": "2026-12-25"
+    },
+    {
+      "video": "20261224-235638-i-left-for-work-on-tuesday",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "lines written by hand; frames looked at by hand, no vision model",
+      "seconds": 22.6,
+      "render_seconds": 38,
+      "on": "2026-12-25"
+    },
+    {
+      "video": "20261224-235717-the-other-panda",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "lines written by hand; frames looked at by hand, no vision model",
+      "seconds": 21.73,
+      "render_seconds": 26,
+      "on": "2026-12-25"
+    },
+    {
+      "video": "20261224-235743-i-m-five-minutes-away",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "lines written by hand; frames looked at by hand, no vision model",
+      "seconds": 22.17,
+      "render_seconds": 34,
+      "on": "2026-12-25"
+    },
+    {
+      "video": "20261224-235817-my-neighbors-can-see-everything",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "lines written by hand; frames looked at by hand, no vision model",
+      "seconds": 24.67,
+      "render_seconds": 45,
+      "on": "2026-12-25"
+    },
+    {
+      "video": "20261224-235902-everyone-says-i-look-peaceful",
+      "format": "monologue",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": true,
+      "why": "lines written by hand; frames looked at by hand, no vision model",
+      "seconds": 19.27,
+      "render_seconds": 30,
+      "on": "2026-12-25"
     }
   ]
 }
