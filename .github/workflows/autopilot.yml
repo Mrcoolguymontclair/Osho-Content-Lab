@@ -39,13 +39,14 @@ jobs:
         if: github.event_name == 'push'
         run: python autopilot.py rankriot rehearse
       - name: Check, measure and post
-        if: env.YOUTUBE_TOKEN_RANKRIOT != ''
+        if: always() && env.YOUTUBE_TOKEN_RANKRIOT != ''
         run: python autopilot.py rankriot ${{ github.event_name == 'schedule' && 'tick' || 'check' }}
       - name: Save what happened
         if: always() && env.YOUTUBE_TOKEN_RANKRIOT != ''
         run: |
           git config user.name "autopilot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f channels/rankriot/log.json ] || exit 0
           git add channels/rankriot/log.json
           git diff --cached --quiet || git commit -m "chore: Record autopilot run"
           for try in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done

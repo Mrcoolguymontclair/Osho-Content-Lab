@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -74,6 +75,8 @@ def main() -> int:
         return 0
     except StudioError as error:
         print(f"Error: {error}", file=sys.stderr)
+        if os.environ.get("GITHUB_ACTIONS"):  # shown on the run's page, without opening its log
+            print("::error::" + str(error).replace("%", "%25").replace("\n", "%0A"))
         return 1
 
 
