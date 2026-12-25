@@ -1,10 +1,24 @@
 {
-  "posted": [],
+  "posted": [
+    {
+      "id": "e001-01-1-a",
+      "video_id": "0XIdXNvcHlE",
+      "title": "Animals You Don't Want On Your Flight",
+      "experiment": "e001",
+      "arm": "a",
+      "follows": "",
+      "at": "2026-12-25T19:52:19+00:00",
+      "cover": "2026-12-25T19:52:55+00:00"
+    }
+  ],
   "channel_id": "UCyWA0sixFPP21cJ06uw3KLg",
-  "last_run": "2026-12-25T19:34:25+00:00",
+  "last_run": "2026-12-25T19:52:55+00:00",
   "said": [
     "Connected to RankRiot",
-    "Hid nothing: 247 old videos are visible, but only 34 were agreed"
+    "Hid nothing: 247 old videos are visible, but only 34 were agreed",
+    "Measured 0 videos",
+    "Posted Animals You Don't Want On Your Flight: https://youtube.com/shorts/0XIdXNvcHlE",
+    "Set the cover of Animals You Don't Want On Your Flight"
   ],
   "hidden": [],
   "brand": "cca9334f7096",
