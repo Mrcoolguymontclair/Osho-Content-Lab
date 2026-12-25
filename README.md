@@ -166,8 +166,8 @@ python autopilot.py rankriot pause                      # and `run` to start; pu
 `add` transcribes the video and refuses it if under 90% of the script can be heard.
 
 **Connecting a channel** (once, in any browser)
-1. In [Google Cloud](https://console.cloud.google.com), signed in as the channel's account, make
-   a project. Enable **YouTube Data API v3** and **YouTube Analytics API**.
+1. In [Google Cloud](https://console.cloud.google.com), signed in with any Google account, make
+   a project (it doesn't have to be the channel's account). Enable **YouTube Data API v3** and **YouTube Analytics API**.
 2. Set up the sign-in screen as **External**, then publish it to **In production**. Left in
    testing, the connection dies after 7 days.
 3. Create an OAuth client of type **Web application** with the redirect address
@@ -175,7 +175,7 @@ python autopilot.py rankriot pause                      # and `run` to start; pu
 4. Open the [OAuth Playground](https://developers.google.com/oauthplayground). Under the gear,
    tick **Use your own OAuth credentials** and paste the client's ID and secret. In step 1 enter
    `https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/yt-analytics.readonly`,
-   authorize, and pick the right channel. In step 2 press **Exchange** and copy the refresh token.
+   authorize **as the channel's account**, and pick the right channel. In step 2 press **Exchange** and copy the refresh token.
 5. In the repository's Settings → Secrets and variables → Actions, add `YOUTUBE_CLIENT` (the
    whole JSON file), `YOUTUBE_TOKEN_RANKRIOT` (the refresh token) and `PEXELS_API_KEY`.
 
