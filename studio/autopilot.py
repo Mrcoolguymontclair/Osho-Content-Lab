@@ -527,7 +527,8 @@ def hide_old(channel: Channel, google) -> str:
             "over_1000": sum(v >= 1000 for v in views), "first": days[0], "last": days[-1],
             "best": [f"{n} views, {v['snippet']['publishedAt'][:10]}: {v['snippet']['title']}" for n, v in best]}
         return f"Hid nothing: {len(old)} old videos are visible, but only {wish['most']} were agreed"
-    for video in old[:HIDE_AT_ONCE]:
+    batch = old[:wish.get("at_once", HIDE_AT_ONCE)]
+    for video in batch:
         if video["id"] not in done:
             hidden.append({"video_id": video["id"], "title": video["snippet"]["title"],
                            "published": video["snippet"]["publishedAt"], "was": video["status"]["privacyStatus"],
@@ -543,7 +544,7 @@ def hide_old(channel: Channel, google) -> str:
         channel.log["hid_old"] = wish
         return f"All {len(hidden)} old videos are private"
     channel.log.pop("old_found", None)
-    return f"Set {len(old[:HIDE_AT_ONCE])} of {len(old)} old videos to private"
+    return f"Set {len(batch)} of {len(old)} old videos to private"
 
 
 def tick(channel: Channel, post: bool = True) -> list[str]:
