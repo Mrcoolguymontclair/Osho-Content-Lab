@@ -30,6 +30,9 @@ class Google:
         if url == autopilot.THUMBNAIL_URL:
             self.covers.append((params["videoId"], sent["data"]))
             return Reply(self.cover_status, {"error": {"message": "not allowed"}})
+        if method == "PUT" and url == autopilot.VIDEOS_URL:
+            self.videos[sent["json"]["id"]]["status"] = sent["json"]["status"]
+            return Reply(200, sent["json"])
         if method == "PUT":
             self.branding.append(sent["json"])
             return Reply(200, {})
@@ -385,3 +388,26 @@ def test_a_cover_waits_for_youtube_and_never_stops_posting(channel, clock, monke
     assert autopilot.dress_posts(channel, google, footage=object()) == ["Set the cover of one"]
     assert google.covers[-1] == ("v", b"jpeg") and made[-1] == {"up": 200}
     assert autopilot.dress_posts(channel, google, footage=object()) == []  # once is enough
+
+
+def test_old_videos_are_listed_then_hidden_and_never_ours(channel):
+    google = Google()
+    for name, day, privacy in (("old1", "2026-01-05", "public"), ("old2", "2026-01-06", "unlisted"),
+                               ("ours", "2026-01-07", "public"), ("new", "2026-12-26", "public")):
+        google.titles[name] = name
+        google.videos[name] = {"snippet": {"title": name, "publishedAt": f"{day}T00:00:00Z"},
+                               "status": {"privacyStatus": privacy, "embeddable": True, "uploadStatus": "processed"},
+                               "statistics": {"viewCount": "7"}}
+    channel.log["posted"] = [{"id": "x", "video_id": "ours", "title": "ours", "at": START.isoformat()}]
+    assert autopilot.hide_old(channel, google) == ""  # not asked to
+    channel.plan["hide_old"] = {"before": "2026-12-25T00:00:00Z", "most": 1}
+    assert "Hid nothing" in autopilot.hide_old(channel, google)
+    assert google.videos["old1"]["status"]["privacyStatus"] == "public"
+    channel.plan["hide_old"]["most"] = 2
+    assert autopilot.hide_old(channel, google) == "Set 2 old videos to private"
+    assert google.videos["old1"]["status"] == {"privacyStatus": "private", "embeddable": True}
+    assert [google.videos[v]["status"]["privacyStatus"] for v in ("ours", "new")] == ["public", "public"]
+    assert [(h["video_id"], h["was"], h["views"]) for h in channel.log["hidden"]] == [
+        ("old1", "public", 7), ("old2", "unlisted", 7)]
+    assert "All 2 old videos are private" == autopilot.hide_old(channel, google)
+    assert autopilot.hide_old(channel, google) == ""

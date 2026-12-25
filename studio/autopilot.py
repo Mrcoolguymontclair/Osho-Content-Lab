@@ -483,15 +483,70 @@ def dress(channel: Channel, google) -> str:
     return "Updated the channel's description and banner"
 
 
+KEPT_STATUS = ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia")
+
+
+def hide_old(channel: Channel, google) -> str:
+    """Set videos from before the plan's "hide_old" date to private. Nothing is deleted.
+
+    Each one is saved in the log, with its views, before it changes. If there are more than the
+    owner agreed to, none are hidden.
+    """
+    wish = channel.plan.get("hide_old")
+    if not wish or channel.log.get("hid_old") == wish:
+        return ""
+    playlist = channel.details(google)["contentDetails"]["relatedPlaylists"]["uploads"]
+    ours = {p["video_id"] for p in channel.log["posted"]}
+    found, page = [], ""
+    while True:
+        listed = publish._call(google, "GET", PLAYLIST_URL, params={
+            "part": "snippet", "playlistId": playlist, "maxResults": 50, **({"pageToken": page} if page else {})})
+        if listed.status_code != 200:
+            return f"Couldn't list the old videos. {publish._explain(listed)}"
+        ids = [v["snippet"]["resourceId"]["videoId"] for v in listed.json().get("items", [])]
+        if ids:
+            answer = publish._call(google, "GET", VIDEOS_URL, params={
+                "part": "snippet,status,statistics", "id": ",".join(ids), "maxResults": 50})
+            if answer.status_code != 200:
+                return f"Couldn't read the old videos. {publish._explain(answer)}"
+            found += answer.json().get("items", [])
+        page = listed.json().get("nextPageToken", "")
+        if not page:
+            break
+    old = [v for v in found if v["id"] not in ours and v["snippet"]["publishedAt"] < wish["before"]
+           and v["status"]["privacyStatus"] != "private"]
+    hidden = channel.log.setdefault("hidden", [])
+    done = {h["video_id"] for h in hidden}
+    if len(done | {v["id"] for v in old}) > wish["most"]:
+        return f"Hid nothing: {len(old)} old videos are visible, but only {wish['most']} were agreed"
+    for video in old:
+        if video["id"] not in done:
+            hidden.append({"video_id": video["id"], "title": video["snippet"]["title"],
+                           "published": video["snippet"]["publishedAt"], "was": video["status"]["privacyStatus"],
+                           "views": int(video.get("statistics", {}).get("viewCount", 0))})
+            channel.save_log()
+        # YouTube resets whatever isn't sent back
+        kept = {k: video["status"][k] for k in KEPT_STATUS if k in video["status"]}
+        saved = publish._call(google, "PUT", VIDEOS_URL, params={"part": "status"},
+                              json={"id": video["id"], "status": {**kept, "privacyStatus": "private"}})
+        if saved.status_code != 200 or saved.json().get("status", {}).get("privacyStatus") != "private":
+            return f"Couldn't hide '{video['snippet']['title']}', will try again. {publish._explain(saved)}"
+    if not old:  # looked again and none are left
+        channel.log["hid_old"] = wish
+        return f"All {len(hidden)} old videos are private"
+    return f"Set {len(old)} old videos to private"
+
+
 def tick(channel: Channel, post: bool = True) -> list[str]:
     """One run of the timer. Every outcome is saved in the log, errors included."""
     said: list[str] = []
     try:
         google = channel.google()
         said.append(f"Connected to {channel.plan['name']}")
+        # A refusal of either is noted, and doesn't stop posting
+        said += filter(None, [hide_old(channel, google), dress(channel, google)])
         if post:
             health(channel, google)
-            said += filter(None, [dress(channel, google)])  # a refusal is noted, and doesn't stop posting
             said.append(f"Measured {measure(channel, google)} videos")
             before = len(channel.log["posted"])
             said.append(post_next(channel, google))

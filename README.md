@@ -215,6 +215,9 @@ teach the app something it can use on any channel.
 The posting, stats and queue parts are built and tested against a stand-in for YouTube. The
 sign-in works on the real one since 25 December 2026; posting starts that day.
 
+**Old videos:** `hide_old` in `plan.json` sets videos from before a date to private, never deletes
+them, and lists each one with its views in `log.json`. It hides nothing if it finds more than `most`.
+
 **Starting point:** the first version posted 34 videos in January 2026, minutes apart, many of
 them repeats. As last recorded: 539 views in total, a median of 0, a best of 186.
 
