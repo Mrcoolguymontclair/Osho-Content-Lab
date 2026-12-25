@@ -218,8 +218,9 @@ sign-in works on the real one since 25 December 2026; posting starts that day.
 **Old videos:** `hide_old` in `plan.json` sets videos from before a date to private, never deletes
 them, and lists each one with its views in `log.json`. It hides nothing if it finds more than `most`.
 
-**Starting point:** the first version posted 34 videos in January 2026, minutes apart, many of
-them repeats. As last recorded: 539 views in total, a median of 0, a best of 186.
+**Starting point,** read from YouTube on 25 December 2026: the first version left 247 public videos,
+posted from 29 December 2025 to 21 January 2026, many of them repeats. 6,034 views in total, a median
+of 1, a best of 969.
 
 **Who does what**
 - `autopilot.yml` on GitHub Actions posts, reads stats, runs the checks and sends the backup report, on a timer.
