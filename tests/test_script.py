@@ -79,3 +79,8 @@ def test_a_model_that_runs_out_of_room_is_told_to_think_less(monkeypatch):
                         lambda *a, json, **k: sent.append(dict(json)) or replies.pop(0))
     assert script.ask_llm([]) == "{}"
     assert "reasoning_effort" not in sent[0] and sent[1]["reasoning_effort"] == "low"
+
+
+def test_a_key_pasted_with_line_breaks_still_works(monkeypatch):
+    monkeypatch.setenv("PEXELS_API_KEY", " abc123\n\n")
+    assert config.setting("PEXELS_API_KEY") == "abc123"

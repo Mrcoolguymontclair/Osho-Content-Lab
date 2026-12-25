@@ -66,7 +66,8 @@ def _file_values() -> dict:
 def setting(name: str, default: str = "") -> str:
     """Environment variable first, then .streamlit/secrets.toml, then .env."""
     value = os.environ.get(name) or _file_values().get(name) or default
-    return "" if str(value).startswith("your_") else str(value)
+    value = str(value).strip()  # keys are often pasted with a stray line break
+    return "" if value.startswith("your_") else value
 
 
 def require_key(name: str, where: str) -> str:
