@@ -186,8 +186,8 @@ status is `running`.
 
 Claude runs the RankRiot channel through this app, for two equal goals: **make the app much
 better by using it every day**, and find what makes people stay.
-The posting, stats and queue parts are built and tested against a stand-in for YouTube. They
-have never run on the real one, because the channel isn't connected yet.
+The posting, stats and queue parts are built and tested against a stand-in for YouTube. The
+sign-in works on the real one since 25 December 2026; posting starts that day.
 
 **Starting point:** the first version posted 34 videos in January 2026, minutes apart, many of
 them repeats. As last recorded: 539 views in total, a median of 0, a best of 186.
