@@ -12,39 +12,257 @@
     }
   ],
   "channel_id": "UCyWA0sixFPP21cJ06uw3KLg",
-  "last_run": "2026-12-25T19:52:55+00:00",
+  "last_run": "2026-12-25T20:12:22+00:00",
   "said": [
     "Connected to RankRiot",
-    "Hid nothing: 247 old videos are visible, but only 34 were agreed",
-    "Measured 0 videos",
-    "Posted Animals You Don't Want On Your Flight: https://youtube.com/shorts/0XIdXNvcHlE",
-    "Set the cover of Animals You Don't Want On Your Flight"
+    "Set 35 of 247 old videos to private"
   ],
-  "hidden": [],
-  "brand": "cca9334f7096",
-  "old_found": {
-    "videos": 247,
-    "views": 6034,
-    "median": 1,
-    "over_1000": 0,
-    "first": "2025-12-29",
-    "last": "2026-01-21",
-    "best": [
-      "969 views, 2026-01-04: TOP 10 DEADLIEST ROLLER COASTERS RANKED!",
-      "645 views, 2026-01-04: TOP 10 WORST TO BEST SUPERHERO MOVIE VILLAINS!",
-      "326 views, 2025-12-29: Top 10 Yankees",
-      "280 views, 2025-12-29: Top 10 Cat Moments",
-      "262 views, 2026-01-06: TOP 10 MOST EXTREME NATURAL WONDERS ON EARTH RANKED!",
-      "245 views, 2025-12-30: Top 10 Furry Feline Friends",
-      "232 views, 2026-01-13: Teaser: TOP 10 MOST EXTREME GEYSER LANDSCAPES ON EARTH RANKED!",
-      "212 views, 2025-12-30: Top 10 Weird Events",
-      "190 views, 2026-01-06: TOP 10 MOST EXTREME GEOTHERMAL WONDERS ON EARTH RANKED!",
-      "188 views, 2026-01-10: Top 5 Best things ranked: TOP 10 MOST EXTREME GEYSER LANDSCAPES ON EARTH RANKED!",
-      "187 views, 2026-01-05: TOP 10 MOST ISOLATED RESEARCH STATIONS ON EARTH RANKED!",
-      "169 views, 2025-12-30: Top 10 Random Acts",
-      "152 views, 2026-01-14: Top 5 Best things ranked: Ranking Most Amazing Natural Wonders",
-      "147 views, 2026-01-04: WORST TO BEST: FAST FOOD FRIES RANKED!",
-      "144 views, 2025-12-29: Top 10 Games"
-    ]
-  }
+  "hidden": [
+    {
+      "video_id": "x4h14ozdLXU",
+      "title": "Teaser: Ranking Most Amazing Natural Wonders",
+      "published": "2026-01-21T17:23:17Z",
+      "was": "public",
+      "views": 0
+    },
+    {
+      "video_id": "2j9QMdPU8zQ",
+      "title": "Ranking Most Amazing Natural Wonders",
+      "published": "2026-01-21T17:22:56Z",
+      "was": "public",
+      "views": 125
+    },
+    {
+      "video_id": "jDh76nkiDLY",
+      "title": "Teaser: Ranking Most Amazing Natural Wonders",
+      "published": "2026-01-14T22:00:56Z",
+      "was": "public",
+      "views": 4
+    },
+    {
+      "video_id": "mcWro7xBjPo",
+      "title": "Top 5 Best things ranked: Ranking Most Amazing Natural Wonders",
+      "published": "2026-01-14T22:00:43Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "F44xPHJMK0M",
+      "title": "Teaser: Ranking Most Amazing Natural Wonders",
+      "published": "2026-01-14T21:50:44Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "fXxODe8kt5c",
+      "title": "You won't believe #1 — Ranking Most Amazing Natural Wonders",
+      "published": "2026-01-14T21:50:04Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "BMfR3gbwInQ",
+      "title": "Top 5 Best things ranked: Ranking Most Amazing Natural Wonders",
+      "published": "2026-01-14T21:40:04Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "GP-gFut6zL8",
+      "title": "Teaser: Ranking Most Amazing Natural Wonders",
+      "published": "2026-01-14T21:40:00Z",
+      "was": "public",
+      "views": 0
+    },
+    {
+      "video_id": "mrOU8Q6nl2k",
+      "title": "Top 5 Best things ranked: Ranking Most Amazing Natural Wonders",
+      "published": "2026-01-14T21:15:39Z",
+      "was": "public",
+      "views": 152
+    },
+    {
+      "video_id": "Dwk_G_YoO68",
+      "title": "Teaser: Ranking Most Amazing Natural Wonders",
+      "published": "2026-01-14T21:15:37Z",
+      "was": "public",
+      "views": 0
+    },
+    {
+      "video_id": "9mYUjIL8MgM",
+      "title": "Top 5 Best things ranked: TOP 10 MOST EXTREME MOUNTAIN FORMATIONS ON EARTH RANKED!",
+      "published": "2026-01-14T21:10:25Z",
+      "was": "public",
+      "views": 2
+    },
+    {
+      "video_id": "NfU_umBgiMY",
+      "title": "Teaser: TOP 10 MOST EXTREME MOUNTAIN FORMATIONS ON EARTH RANKED!",
+      "published": "2026-01-14T21:10:19Z",
+      "was": "public",
+      "views": 73
+    },
+    {
+      "video_id": "GKVqHizI8zY",
+      "title": "Teaser: TOP 10 MOST EXTREME MUD VOLCANO LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T23:05:18Z",
+      "was": "public",
+      "views": 6
+    },
+    {
+      "video_id": "ra2z2Jad4xI",
+      "title": "TOP 10 MOST EXTREME MUD VOLCANO LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T23:03:31Z",
+      "was": "public",
+      "views": 8
+    },
+    {
+      "video_id": "TdUyzpk-rnM",
+      "title": "Top 5 Best things ranked: TOP 10 MOST EXTREME ICE FORMATIONS ON EARTH RANKED!",
+      "published": "2026-01-13T23:01:21Z",
+      "was": "public",
+      "views": 0
+    },
+    {
+      "video_id": "zc7cLbb2dfU",
+      "title": "Teaser: TOP 10 MOST EXTREME ICE FORMATIONS ON EARTH RANKED!",
+      "published": "2026-01-13T22:58:21Z",
+      "was": "public",
+      "views": 2
+    },
+    {
+      "video_id": "BbL3bIkQ-s0",
+      "title": "TOP 10 MOST EXTREME ICE FORMATIONS ON EARTH RANKED!",
+      "published": "2026-01-13T22:53:35Z",
+      "was": "public",
+      "views": 0
+    },
+    {
+      "video_id": "dx5MJ8mrXDg",
+      "title": "Teaser: TOP 10 MOST EXTREME ICE FORMATIONS ON EARTH RANKED!",
+      "published": "2026-01-13T22:53:12Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "ikShZAvS1vU",
+      "title": "Top 5 Best things ranked: TOP 10 MOST EXTREME ICE FORMATIONS ON EARTH RANKED!",
+      "published": "2026-01-13T22:53:08Z",
+      "was": "public",
+      "views": 3
+    },
+    {
+      "video_id": "aCZYaftrVgQ",
+      "title": "Teaser: TOP 10 MOST EXTREME ICE FORMATIONS ON EARTH RANKED!",
+      "published": "2026-01-13T22:47:59Z",
+      "was": "public",
+      "views": 3
+    },
+    {
+      "video_id": "-tmsGPYGIWY",
+      "title": "Top 5 Best things ranked: TOP 10 MOST EXTREME DESERT LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T22:42:44Z",
+      "was": "public",
+      "views": 2
+    },
+    {
+      "video_id": "A60zCHAwHlo",
+      "title": "Teaser: TOP 10 MOST EXTREME DESERT LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T22:42:44Z",
+      "was": "public",
+      "views": 0
+    },
+    {
+      "video_id": "Ks3ZfMgpX5M",
+      "title": "Top 5 Best things ranked: TOP 10 MOST EXTREME DESERT LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T22:37:38Z",
+      "was": "public",
+      "views": 4
+    },
+    {
+      "video_id": "WnrMFCeDm4M",
+      "title": "Teaser: TOP 10 MOST EXTREME DESERT LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T22:37:32Z",
+      "was": "public",
+      "views": 4
+    },
+    {
+      "video_id": "-MsaYswZoHM",
+      "title": "Teaser: TOP 10 MOST EXTREME DESERT LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T22:32:22Z",
+      "was": "public",
+      "views": 6
+    },
+    {
+      "video_id": "DuKxhZhK6Z0",
+      "title": "TOP 10 MOST EXTREME DESERT LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T22:32:13Z",
+      "was": "public",
+      "views": 0
+    },
+    {
+      "video_id": "cwSwQy1pSiY",
+      "title": "Top 5 Best things ranked: TOP 10 MOST EXTREME GEYSER LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T22:18:35Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "d73e2FqnwXI",
+      "title": "Teaser: TOP 10 MOST EXTREME GEYSER LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T22:18:30Z",
+      "was": "public",
+      "views": 0
+    },
+    {
+      "video_id": "l2aAQr-vCcI",
+      "title": "TOP 10 MOST EXTREME GEYSER LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T22:13:17Z",
+      "was": "public",
+      "views": 6
+    },
+    {
+      "video_id": "OuHXo2OXLNg",
+      "title": "Teaser: TOP 10 MOST EXTREME GEYSER LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T22:13:09Z",
+      "was": "public",
+      "views": 3
+    },
+    {
+      "video_id": "A7LFqCnkfs0",
+      "title": "You won't believe #1 — TOP 10 MOST EXTREME GEYSER LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T22:08:01Z",
+      "was": "public",
+      "views": 8
+    },
+    {
+      "video_id": "j8GOXXai9xA",
+      "title": "Teaser: TOP 10 MOST EXTREME GEYSER LANDSCAPES ON EARTH RANKED!",
+      "published": "2026-01-13T22:07:57Z",
+      "was": "public",
+      "views": 2
+    },
+    {
+      "video_id": "8iJpgo2bpJ8",
+      "title": "Teaser: TOP 10 MOST EXTREME MOUNTAIN PEAKS ON EARTH RANKED!",
+      "published": "2026-01-13T22:02:45Z",
+      "was": "public",
+      "views": 0
+    },
+    {
+      "video_id": "0zyuzb7qmyw",
+      "title": "You won't believe #1 — TOP 10 MOST EXTREME MOUNTAIN PEAKS ON EARTH RANKED!",
+      "published": "2026-01-13T22:02:35Z",
+      "was": "public",
+      "views": 2
+    },
+    {
+      "video_id": "uh_esSwR4j4",
+      "title": "Teaser: TOP 10 MOST EXTREME MOUNTAIN PEAKS ON EARTH RANKED!",
+      "published": "2026-01-13T21:23:48Z",
+      "was": "public",
+      "views": 0
+    }
+  ],
+  "brand": "cca9334f7096"
 }
