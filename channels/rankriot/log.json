@@ -13,12 +13,8 @@
     }
   ],
   "channel_id": "UCyWA0sixFPP21cJ06uw3KLg",
-  "last_run": "2026-12-25T22:00:19+00:00",
-  "said": [
-    "Connected to RankRiot",
-    "Couldn't list the old videos. HTTP 403: The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.",
-    "Measured 0 videos"
-  ],
+  "last_run": "2026-12-25T23:59:19+00:00",
+  "said": [],
   "hidden": [
     {
       "video_id": "x4h14ozdLXU",
