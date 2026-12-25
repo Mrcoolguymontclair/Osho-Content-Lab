@@ -483,6 +483,7 @@ def dress(channel: Channel, google) -> str:
     return "Updated the channel's description and banner"
 
 
+HIDE_AT_ONCE = 15  # each costs 50 of YouTube's 10,000 units a day, which posting needs too
 KEPT_STATUS = ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia")
 
 
@@ -518,8 +519,15 @@ def hide_old(channel: Channel, google) -> str:
     hidden = channel.log.setdefault("hidden", [])
     done = {h["video_id"] for h in hidden}
     if len(done | {v["id"] for v in old}) > wish["most"]:
+        views = [int(v.get("statistics", {}).get("viewCount", 0)) for v in old]
+        best = sorted(zip(views, old), key=lambda pair: -pair[0])[:15]
+        days = sorted(v["snippet"]["publishedAt"][:10] for v in old)
+        channel.log["old_found"] = {
+            "videos": len(old), "views": sum(views), "median": statistics.median(views),
+            "over_1000": sum(v >= 1000 for v in views), "first": days[0], "last": days[-1],
+            "best": [f"{n} views, {v['snippet']['publishedAt'][:10]}: {v['snippet']['title']}" for n, v in best]}
         return f"Hid nothing: {len(old)} old videos are visible, but only {wish['most']} were agreed"
-    for video in old:
+    for video in old[:HIDE_AT_ONCE]:
         if video["id"] not in done:
             hidden.append({"video_id": video["id"], "title": video["snippet"]["title"],
                            "published": video["snippet"]["publishedAt"], "was": video["status"]["privacyStatus"],
@@ -534,7 +542,8 @@ def hide_old(channel: Channel, google) -> str:
     if not old:  # looked again and none are left
         channel.log["hid_old"] = wish
         return f"All {len(hidden)} old videos are private"
-    return f"Set {len(old)} old videos to private"
+    channel.log.pop("old_found", None)
+    return f"Set {len(old[:HIDE_AT_ONCE])} of {len(old)} old videos to private"
 
 
 def tick(channel: Channel, post: bool = True) -> list[str]:

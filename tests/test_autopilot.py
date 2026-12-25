@@ -402,9 +402,10 @@ def test_old_videos_are_listed_then_hidden_and_never_ours(channel):
     assert autopilot.hide_old(channel, google) == ""  # not asked to
     channel.plan["hide_old"] = {"before": "2026-12-25T00:00:00Z", "most": 1}
     assert "Hid nothing" in autopilot.hide_old(channel, google)
+    assert channel.log["old_found"]["videos"] == 2 and channel.log["old_found"]["views"] == 14
     assert google.videos["old1"]["status"]["privacyStatus"] == "public"
     channel.plan["hide_old"]["most"] = 2
-    assert autopilot.hide_old(channel, google) == "Set 2 old videos to private"
+    assert autopilot.hide_old(channel, google) == "Set 2 of 2 old videos to private"
     assert google.videos["old1"]["status"] == {"privacyStatus": "private", "embeddable": True}
     assert [google.videos[v]["status"]["privacyStatus"] for v in ("ours", "new")] == ["public", "public"]
     assert [(h["video_id"], h["was"], h["views"]) for h in channel.log["hidden"]] == [
