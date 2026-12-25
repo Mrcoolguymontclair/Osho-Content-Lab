@@ -69,7 +69,7 @@ class Shot:
 def record(script: Script, voice, work: Path) -> list[Segment]:
     """Narrate each part, trim its silence, and lay the parts end to end."""
     parts: list[tuple[Item | None, str]] = [(None, script.hook)] if script.hook else []
-    parts += [(item, f"{script.intro(item)} {item.narration}".strip()) for item in script.items]
+    parts += [(item, script.spoken(item)) for item in script.items]
     if script.outro:
         parts.append((None, script.outro))
     gap = config.SEGMENT_GAP if script.format == "ranking" else config.JOKE_GAP

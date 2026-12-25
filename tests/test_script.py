@@ -95,3 +95,13 @@ def test_a_joke_starts_right_after_the_name():
     assert joke.intro(joke.items[0]) == "The Goat," and joke.hook == ""
     with pytest.raises(ValueError, match="hook"):
         parse_script({**data, "format": "ranking"})
+
+
+def test_a_joke_and_its_animal_are_said_as_one_sentence():
+    made = parse_script({"title": "Lawyers", "outro": "", "format": "joke_ranking", "items": [
+        {"rank": 2, "name": "The Goat", "narration": "Ate the evidence. We won.", "queries": ["goat"]},
+        {"rank": 1, "name": "The Penguin", "narration": "It's his first case. He cried.", "queries": ["penguin"]}]})
+    assert [made.spoken(i) for i in made.items] == [
+        "The Goat ate the evidence. We won.", "The Penguin, It's his first case. He cried."]
+    assert not any(map(script._starts_with_verb, ["Nobody saw.", "His car.", "Beautiful.", "Every day.", "Asleep."]))
+    assert all(map(script._starts_with_verb, ["Copies me.", "Hasn't moved.", "Warmed up.", "Got them up."]))

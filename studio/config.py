@@ -21,7 +21,7 @@ SHOT_SECONDS = 2.6        # target length of one shot inside an item
 HOOK_SHOT_SECONDS = 1.1   # the hook cuts faster
 SEGMENT_GAP = 0.28        # breath between narration segments
 JOKE_SHOT_SECONDS = 4.0   # a joke needs time to look at the animal
-JOKE_GAP = 0.45           # and a beat of silence to land
+JOKE_GAP = 0.65  # a bit longer than the voice's own pause inside a joke, so jokes don't run together
 CLIPS_TARGET_SECONDS = 28.0
 
 MAX_UPLOADS_PER_DAY = 1

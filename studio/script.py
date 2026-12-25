@@ -21,6 +21,19 @@ MAX_NAME_CHARS = 26
 FORMATS = {"ranking": (10, 32), "joke_ranking": (4, 15), "monologue": (3, 18)}
 
 
+VERBS = set("""ate bit bought brought built came caught did does drove fell flew forgot found gave got had has held
+hid is kept knew left lost made paid put quit ran said sat saw slept sold spat spent stole stood swam taught
+thought threw told took was went woke won wore wrote can't didn't doesn't hasn't isn't wasn't won't""".split())
+NOT_VERBS = set("his its this yes always sometimes besides perhaps unless red".split())
+
+
+def _starts_with_verb(line: str) -> bool:
+    """Whether a line continues "The goose ...". Unsure means no."""
+    word = line.split()[0].lower().replace("’", "'").strip(".,") if line.split() else ""
+    regular = len(word) > 3 and "'" not in word and word.endswith(("ed", "s")) and not word.endswith("ss")
+    return word in VERBS or (regular and word not in NOT_VERBS)
+
+
 @dataclass
 class Item:
     rank: int | None  # None when the format has no countdown
@@ -46,6 +59,18 @@ class Script:
         # A joke starts at once: the number is on the card, so only the name is said.
         # The comma matters: after a full stop the voice waits 0.75s, after a comma 0.2s.
         return f"{item.name}," if self.format == "joke_ranking" else f"Number {item.rank}, {item.name}."
+
+    def spoken(self, item: Item) -> str:
+        """The intro and the line as one natural sentence where they make one.
+
+        "The goose, boarded first" has a pause in the middle of a sentence; "The goose boarded
+        first" doesn't. Lines that don't start with a verb keep the comma: "The penguin, it's
+        his first flight".
+        """
+        intro, line = self.intro(item), item.narration
+        if self.format == "joke_ranking" and intro and _starts_with_verb(line):
+            return f"{intro.rstrip(',')} {line[0].lower()}{line[1:]}"
+        return f"{intro} {line}".strip()
 
     def to_dict(self) -> dict:
         return asdict(self)

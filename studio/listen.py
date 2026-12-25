@@ -18,7 +18,7 @@ ENOUGH = 0.9  # good videos score 0.97 and up; names and numbers get spelled dif
 
 
 def spoken(script: Script) -> str:
-    return " ".join([script.hook, *(f"{script.intro(i)} {i.narration}" for i in script.items), script.outro])
+    return " ".join([script.hook, *(script.spoken(i) for i in script.items), script.outro])
 
 
 NUMBERS = set("""zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen
