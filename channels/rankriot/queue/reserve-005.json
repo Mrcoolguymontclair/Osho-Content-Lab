@@ -78,5 +78,8 @@
     ],
     "format": "monologue",
     "outro": ""
+  },
+  "cover": {
+    "up": 200
   }
 }

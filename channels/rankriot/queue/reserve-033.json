@@ -46,5 +46,8 @@
     ],
     "format": "joke_ranking",
     "outro": "The duck has replied to all."
+  },
+  "cover": {
+    "up": 330
   }
 }

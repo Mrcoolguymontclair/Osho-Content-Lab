@@ -131,6 +131,12 @@
       "experiment": "",
       "change": "No more than 3 titles may start with the same two words",
       "why": "16 of 40 queued titles began 'Animals Ranked'"
+    },
+    {
+      "on": "2026-12-25",
+      "experiment": "",
+      "change": "Every video gets a cover",
+      "why": "All 40 looked at: 30 needed the picture moved up so the words don't hide the animal. Not yet tried on YouTube"
     }
   ]
 }

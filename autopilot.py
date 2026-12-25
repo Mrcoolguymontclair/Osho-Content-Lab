@@ -7,6 +7,7 @@
     python autopilot.py rankriot add output/<folder> --experiment e001 --arm a
     python autopilot.py rankriot add output/<folder>              # into the reserve
     python autopilot.py rankriot add output/<folder> --follows e001-01-1-a   # more like a hit
+    python autopilot.py rankriot covers                           # every queued video's cover, as one picture
     python autopilot.py rankriot note "what changed in the app" --why "the numbers behind it"
     python autopilot.py rankriot report
     python autopilot.py rankriot session                          # "someone was here", rebuilds LOG.md
@@ -34,7 +35,7 @@ def main() -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("channel")
     parser.add_argument("command", choices=(
-        "look", "approve", "reject", "add", "note", "report", "session", "run", "pause", "check", "rehearse", "tick"))
+        "look", "approve", "reject", "add", "note", "report", "session", "run", "pause", "covers", "check", "rehearse", "tick"))
     parser.add_argument("folder", nargs="?", type=Path, help="a video's folder, or the text of a note")
     parser.add_argument("--experiment", default="")
     parser.add_argument("--arm", default="", choices=("a", "b"))
@@ -70,6 +71,8 @@ def main() -> int:
             channel.save_plan()
             (channel.folder / "LOG.md").write_text(autopilot.logbook(channel), encoding="utf-8")
             print(f"{channel.plan['name']} is {channel.plan['status']}")
+        elif args.command == "covers":
+            print(autopilot.covers(channel))
         elif args.command == "rehearse":
             print(autopilot.rehearse(channel))
         else:

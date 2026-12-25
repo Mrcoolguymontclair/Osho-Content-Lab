@@ -159,6 +159,7 @@ python autopilot.py rankriot look output/<folder>       # one picture of its fra
 python autopilot.py rankriot approve output/<folder>    # or: reject ... --why "..."
 python autopilot.py rankriot add output/<folder> --experiment e001 --arm b
 python autopilot.py rankriot add output/<folder>        # no experiment: goes to the reserve
+python autopilot.py rankriot covers                     # every queued cover, in output/covers.jpg
 python autopilot.py rankriot report
 python autopilot.py rankriot pause                      # and `run` to start; push to take effect
 ```
@@ -240,6 +241,12 @@ dry voices and real animal sounds; then posting more or less often.
 - They have 3 animals, not 5, so they run about 17 seconds instead of 36, close to monologues (19), and the first experiment is fairer.
 - Each video opens on its first clip's liveliest moment.
 - No more than 3 queued or recent titles may start with the same two words.
+
+**Covers:** each video gets a cover: a sharp frame of its liveliest moment with the title in big
+letters. YouTube shows it in search, on the channel page and on the home page, not to people swiping
+through Shorts. It is set after YouTube finishes processing the video, and retried for 2 days. When
+the words hide the animal, add `"cover": {"up": 250}` to its queue file to slide the picture up
+(`"item": 1` picks the second animal instead).
 
 **Chasing hits:** a video with 3 times the usual first-day views (and at least 100) is a hit once
 there are 5 others to compare it to. The report names it, a session makes 3 more like it within 2

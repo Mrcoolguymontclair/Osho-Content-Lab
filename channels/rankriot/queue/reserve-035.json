@@ -46,5 +46,8 @@
     ],
     "format": "joke_ranking",
     "outro": "Two of us are still on the cliff."
+  },
+  "cover": {
+    "up": 150
   }
 }

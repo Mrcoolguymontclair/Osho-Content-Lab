@@ -46,5 +46,8 @@
     ],
     "format": "joke_ranking",
     "outro": "The pug has asked for a lawyer, and lunch."
+  },
+  "cover": {
+    "item": 1
   }
 }

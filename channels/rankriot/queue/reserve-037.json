@@ -46,5 +46,8 @@
     ],
     "format": "joke_ranking",
     "outro": "The rooster is outside again."
+  },
+  "cover": {
+    "up": 200
   }
 }

@@ -11,6 +11,8 @@ import itertools
 import json
 import logging
 import statistics
+import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -29,6 +31,7 @@ HIT = 3                           # a hit has this many times the usual views
 HIT_VIEWS, HIT_POSTS = 100, 5     # and at least these views, with this many videos to compare to
 HIT_DAYS = 7                      # follow it up while people still care
 HIT_SHARE = 4                     # one post in this many may be a follow-up
+COVER_DAYS = 2                    # keep trying to set a cover for this long
 MIN_GAP = timedelta(hours=2)
 WATCH_DAYS = 2                    # stats cover the posting day and this many after it
 STATS_DELAY = 3                   # days YouTube needs to finish its numbers
@@ -37,6 +40,7 @@ MIN_VIEWS, MIN_VIDEOS = 50, 4
 MIN_GAIN, MAX_LUCK = 1.10, 0.10
 VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos"
 PLAYLIST_URL = "https://www.googleapis.com/youtube/v3/playlistItems"
+THUMBNAIL_URL = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
 BANNER_URL = "https://www.googleapis.com/upload/youtube/v3/channelBanners/insert"
 REPORTS_URL = "https://youtubeanalytics.googleapis.com/v2/reports"
 
@@ -242,6 +246,7 @@ def rehearse(channel: Channel) -> str:
     """Everything short of posting: proves this machine can make the next video."""
     import tempfile
 
+    from .footage import PexelsFootage
     from .voice import EdgeVoice
 
     with tempfile.TemporaryDirectory(prefix="studio_") as temp:
@@ -251,7 +256,10 @@ def rehearse(channel: Channel) -> str:
     if not config.setting("PEXELS_API_KEY"):
         return "The voice works. No Pexels key here yet, so no video was made."
     queue = channel.queue()
-    return f"Made {render(queue[0]).video}, not posted" if queue else "The voice works; the queue is empty"
+    if not queue:
+        return "The voice works; the queue is empty"
+    size = len(make_cover(queue[0], PexelsFootage()))
+    return f"Made {render(queue[0]).video} and its cover ({size // 1000} KB), not posted"
 
 
 def post_next(channel: Channel, google, voice=None, footage=None) -> str:
@@ -306,6 +314,61 @@ def health(channel: Channel, google) -> None:
     if new:
         channel.log["problem"] = {"what": "; ".join(new), "at": now().isoformat(timespec="seconds")}
         raise StudioError(f"Posting stopped. {channel.log['problem']['what']}")
+
+
+def make_cover(entry: dict, footage) -> bytes:
+    from . import cover
+
+    return cover.make(parse_script(entry["script"]), footage, **entry.get("cover", {}))
+
+
+def dress_posts(channel: Channel, google, footage=None, patience: int = 0) -> list[str]:
+    """Give new videos their cover. YouTube ignores one sent before it has processed the video,
+    so wait up to `patience` minutes; the next run tries again. Never stops posting."""
+    from .footage import PexelsFootage
+
+    waiting = [p for p in channel.log["posted"] if not p.get("cover") and "problem" not in p
+               and now() - datetime.fromisoformat(p["at"]) < timedelta(days=COVER_DAYS)]
+    said: list[str] = []
+    for attempt in range(2 * patience + 1):
+        if not waiting:
+            break
+        if attempt:
+            time.sleep(30)
+        response = publish._call(google, "GET", VIDEOS_URL, params={
+            "part": "status", "id": ",".join(p["video_id"] for p in waiting), "maxResults": 50})
+        if response.status_code != 200:
+            return said + [f"Couldn't check for covers. {publish._explain(response)}"]
+        ready = {v["id"] for v in response.json().get("items", []) if v["status"].get("uploadStatus") == "processed"}
+        for post in [p for p in waiting if p["video_id"] in ready]:
+            waiting.remove(post)
+            try:
+                entry = publish._read(channel.folder / "queue" / f"{post['id']}.json")
+                if not entry:
+                    raise StudioError("its script is gone")
+                picture = make_cover(entry, footage or PexelsFootage())
+                sent = publish._call(google, "POST", THUMBNAIL_URL, params={"videoId": post["video_id"]},
+                                     data=picture, headers={"Content-Type": "image/jpeg"})
+                if sent.status_code != 200:
+                    raise StudioError(publish._explain(sent))
+                post["cover"] = now().isoformat(timespec="seconds")
+                said.append(f"Set the cover of {post['title']}")
+            except StudioError as error:
+                said.append(f"No cover yet for {post['title']}. {error}")
+    return said + [f"{p['title']} is still processing, so its cover waits for the next run" for p in waiting]
+
+
+def covers(channel: Channel, footage=None) -> Path:
+    """One picture of every queued video's cover, to look at before they post."""
+    from . import cover
+    from .footage import PexelsFootage
+
+    footage = footage or PexelsFootage()
+    with ThreadPoolExecutor(4) as pool:
+        made = list(pool.map(lambda e: make_cover(e, footage), channel.queue()))
+    if not made:
+        raise StudioError("The queue is empty")
+    return cover.sheet(made, config.OUTPUT_DIR / "covers.jpg")
 
 
 # ---- measuring ----
@@ -430,7 +493,9 @@ def tick(channel: Channel, post: bool = True) -> list[str]:
             health(channel, google)
             said += filter(None, [dress(channel, google)])  # a refusal is noted, and doesn't stop posting
             said.append(f"Measured {measure(channel, google)} videos")
+            before = len(channel.log["posted"])
             said.append(post_next(channel, google))
+            said += dress_posts(channel, google, patience=6 if len(channel.log["posted"]) > before else 0)
         channel.log.pop("last_error", None)
     except StudioError as error:
         channel.log["last_error"] = str(error)

@@ -28,6 +28,7 @@ None yet.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-25 |  | Every video gets a cover | All 40 looked at: 30 needed the picture moved up so the words don't hide the animal. Not yet tried on YouTube |
 | 2026-12-25 |  | No more than 3 titles may start with the same two words | 16 of 40 queued titles began 'Animals Ranked' |
 | 2026-12-25 |  | Hits get follow-ups, up to one post in four | A hit is 3x the usual first-day views, at least 100, with 5 others to compare to. Not yet used: nothing is posted |
 | 2026-12-25 |  | Videos open on the first clip's liveliest moment | In the stillest 8 of 40 openings the picture hardly changed (0.5-1.3, median 2.8) |

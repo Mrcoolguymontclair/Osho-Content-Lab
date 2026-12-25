@@ -54,6 +54,17 @@ def liveliest(path: Path, latest: float, seconds: float = 1.5) -> float:
     return float(np.argmax(totals)) / rate
 
 
+def pictures(path: Path, start: float, seconds: float, rate: int, look: str) -> bytes:
+    """Frames of a stretch of video as JPEGs, one after another."""
+    result = subprocess.run(
+        ["ffmpeg", "-v", "error", "-nostdin", "-ss", f"{start:.2f}", "-t", f"{seconds:.2f}", "-i", str(path), "-an",
+         "-vf", f"fps={rate},{look}", "-c:v", "mjpeg", "-q:v", "2", "-f", "image2pipe", "-"],
+        capture_output=True, timeout=300)
+    if result.returncode:
+        raise StudioError(f"Can't read {path}: {result.stderr[-300:]!r}")
+    return result.stdout
+
+
 def probe(path: Path) -> dict:
     result = subprocess.run(
         ["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],

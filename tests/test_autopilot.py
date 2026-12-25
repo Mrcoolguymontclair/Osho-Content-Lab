@@ -22,10 +22,14 @@ class Google:
     def __init__(self, name="RankRiot"):
         self.name, self.videos, self.stats, self.titles = name, {}, {}, {}
         self.branding, self.banner_status = [], 200
+        self.covers, self.cover_status = [], 200
 
     def request(self, method, url, timeout, params=None, **sent):
         if url == autopilot.BANNER_URL:
             return Reply(self.banner_status, {"url": "https://banner", "error": {"message": "too small"}})
+        if url == autopilot.THUMBNAIL_URL:
+            self.covers.append((params["videoId"], sent["data"]))
+            return Reply(self.cover_status, {"error": {"message": "not allowed"}})
         if method == "PUT":
             self.branding.append(sent["json"])
             return Reply(200, {})
@@ -118,6 +122,7 @@ def test_a_rehearsal_makes_the_next_video_but_never_posts(channel, posting, monk
     monkeypatch.setattr(voice, "EdgeVoice", lambda *a: SimpleNamespace(
         speak=lambda *a: SimpleNamespace(words=["one"])))
     monkeypatch.setattr(footage, "PexelsFootage", lambda: None)
+    monkeypatch.setattr("studio.cover.make", lambda *a, **k: b"jpeg")
     queued(channel, "reserve-001")
     assert "not posted" in autopilot.rehearse(channel)
     assert posting == [] and len(channel.queue()) == 1
@@ -361,3 +366,22 @@ def test_the_sound_check_waits_out_a_busy_minute(monkeypatch, tmp_path):
     monkeypatch.setattr(listen.requests, "post", lambda *a, **k: replies.pop(0))
     monkeypatch.setattr(listen.time, "sleep", naps.append)
     assert listen.transcribe(tmp_path / "v.mp4") == "hello" and len(naps) == 1
+
+
+def test_a_cover_waits_for_youtube_and_never_stops_posting(channel, clock, monkeypatch):
+    made = []
+    monkeypatch.setattr("studio.cover.make", lambda script, footage, **how: made.append(how) or b"jpeg")
+    queued(channel, "one")
+    path = channel.folder / "queue" / "one.json"
+    path.write_text(json.dumps({**json.loads(path.read_text()), "cover": {"up": 200}}))
+    channel.log["posted"] = [{"id": "one", "video_id": "v", "title": "one", "at": START.isoformat()}]
+    google = Google()
+    google.videos["v"] = {"status": {"uploadStatus": "uploaded"}}
+    assert "still processing" in autopilot.dress_posts(channel, google, footage=object())[0] and not google.covers
+    google.videos["v"]["status"]["uploadStatus"] = "processed"
+    google.cover_status = 403
+    assert "No cover yet" in autopilot.dress_posts(channel, google, footage=object())[0]
+    google.cover_status = 200
+    assert autopilot.dress_posts(channel, google, footage=object()) == ["Set the cover of one"]
+    assert google.covers[-1] == ("v", b"jpeg") and made[-1] == {"up": 200}
+    assert autopilot.dress_posts(channel, google, footage=object()) == []  # once is enough

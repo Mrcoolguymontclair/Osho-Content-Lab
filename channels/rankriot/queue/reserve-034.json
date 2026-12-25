@@ -46,5 +46,8 @@
     ],
     "format": "joke_ranking",
     "outro": "The pigeon is performing surgery."
+  },
+  "cover": {
+    "up": 270
   }
 }
