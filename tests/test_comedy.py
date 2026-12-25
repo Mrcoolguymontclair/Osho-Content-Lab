@@ -32,9 +32,9 @@ def writer(monkeypatch, *answers):
 
 
 def drafts(prompt):
-    names = prompt.split("Animals: ")[1].split(".\n")[0].split(", ")
+    names = prompt.split("lines for each of: ")[1].split(". Use only")[0].split(", ")
     return {"jokes": [{"animal": n, "joke": f"The {n} did thing {i} today. I paid."}
-                      for n in names for i in range(4)] + [{"animal": "unicorn", "joke": "It is not here. I paid."}]}
+                      for n in names for i in range(5)] + [{"animal": "unicorn", "joke": "It is not here. I paid."}]}
 
 
 def grades(prompt):
@@ -65,7 +65,7 @@ def test_the_outro_cannot_mention_an_animal_that_was_cut(monkeypatch):
         return {**WORDS, "outro": f"The {cut} is still here."}
     cast = []
     def remember(prompt):
-        cast.extend(prompt.split("Animals: ")[1].split(".\n")[0].split(", "))
+        cast.extend(prompt.split("lines for each of: ")[1].split(". Use only")[0].split(", "))
         return drafts(prompt)
     prompts = writer(monkeypatch, *[remember] * 3, grades, with_absent, WORDS)
     comedy.write_joke_ranking("roommates", Search(), [])
@@ -88,10 +88,13 @@ def test_the_writer_learns_from_approved_videos(monkeypatch, tmp_path):
     queue.mkdir(parents=True)
     line = "Head out the window. The police got a lovely photo."
     (queue / "a.json").write_text(json.dumps(
-        {"script": {"format": "joke_ranking", "items": [{"narration": line}]}}))
+        {"script": {"format": "joke_ranking", "title": "Getaway Drivers", "items": [
+            {"name": "The Husky", "narration": line}]}}))
     prompts = writer(monkeypatch, *ROUND, WORDS)
     comedy.write_joke_ranking("roommates", Search(), [])
-    assert line in prompts[0] and comedy.approved("monologue") == []
+    assert f"Getaway Drivers | Husky | {line}" in prompts[0] and line in prompts[3]  # the judge sees it too
+    assert comedy._copied("Head out the window again.", comedy._examples("joke_ranking")[1])
+    assert comedy.approved("monologue") == []
 
 
 def test_a_bad_title_is_sent_back_with_the_reason(monkeypatch):

@@ -28,6 +28,9 @@ None yet.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-25 |  | Tried and dropped: four endings for every setup | Twice the drafts (96, not 48) but a blind marking of the picks tied, 6 points each |
+| 2026-12-25 |  | The joke judge also sees approved jokes | It still barely works: it put a good line above a bad one 56% of the time, 43% before, 50% is a coin flip. Next to fix |
+| 2026-12-25 |  | The joke writer sees all 48 approved jokes, not 8 | 18 of 55 lines usable, against about 7 of 48 before (marked by Claude, not blind). A bigger model with the same examples wrote 0 of 60 |
 | 2026-12-25 |  | Every video gets a cover | All 40 looked at: 30 needed the picture moved up so the words don't hide the animal. Not yet tried on YouTube |
 | 2026-12-25 |  | No more than 3 titles may start with the same two words | 16 of 40 queued titles began 'Animals Ranked' |
 | 2026-12-25 |  | Hits get follow-ups, up to one post in four | A hit is 3x the usual first-day views, at least 100, with 5 others to compare to. Not yet used: nothing is posted |

@@ -40,32 +40,30 @@ VOICE_NOTES = """How to be funny here:
   "judging you", "living its best life", "chief ... officer"."""
 
 
-JOKES = """Write deadpan jokes for a short video that ranks animals by: {topic}. Animals: {animals}.
-
-How each joke is built:
-1. trait: one thing everybody already knows about the animal (camels cross deserts slowly, cats
-   sleep all day, squirrels hide nuts and forget them, geese attack people).
-2. duty: one thing everybody knows this situation involves. Use a different duty for every joke.
-3. joke: what happened when that trait met that duty, told as plain fact by a tired customer.
-   The listener works out the reason alone, so never name the trait or explain it.
-
+JOKES = """You write a deadpan video series that ranks animals at human jobs. These lines were good enough
+to post (video | animal | line):
 {samples}
-The second sentence is the joke. It must add news, never repeat or extend the first. Use one of:
-  - the customer calmly accepts it, or is better off for it
-  - a reason that is worse than the act
-  - how far it went
-Bad, because the second half only repeats the trait: "Pulled the chair. Stopped halfway."
-Rules: 8 to 14 words in all, in two natural sentences a person would really say. Start with the
-verb or "He"/"She"; the animal's name is already on screen. Something must happen.
-No invented years or prices, complaints, leases, similes, puns or exclamation marks.
-Write 4 jokes per animal, with different duties and different kinds of second sentence. Return JSON
-{{"jokes": [{{"animal": "", "trait": "", "duty": "", "joke": ""}}]}}"""
-JUDGE = """You book acts for a dry, clever comedy show. This one ranks animals by: {topic}.
-For each joke ask: does it make sense at once, does it use something true about the animal, does
-the second sentence surprise? Score 1-10. Most jokes deserve 3-5, and 8 means people would repeat
-it to a friend.
+
+How they work: the first sentence is a plain event where something everyone knows about the animal
+meets this exact situation. The second is new information, true to the animal, that makes the event
+funnier: the narrator accepts it, the animal's own logic is revealed, or it turns out worse. It makes
+literal sense. Nothing is random or surreal, and the trait is never explained.
+
+Now the video is: {topic}. Write 5 new lines for each of: {animals}. Use only what everyone knows
+about that animal and about this situation. Two sentences, 7 to 15 words in all, natural speech. No
+reused wording, invented prices, similes, puns or exclamation marks. Return JSON
+{{"jokes": [{{"animal": "", "joke": ""}}]}}"""
+JUDGE = """You choose jokes for a deadpan video series that ranks animals at human jobs. These were
+good enough (video | animal | line):
+{samples}
+
+New video: {topic}. For each candidate ask: is it clear on first hearing; does it rest on something
+true everyone knows about that animal and about this situation; does the second sentence add news
+that makes the first funnier? Random, surreal or vague lines score 1-3. A line that only continues the
+event scores 4-5. Lines as good as the ones above score 7-9. Use the whole range.
 {jokes}
 Return JSON {{"scores": [{{"id": 0, "score": 0}}]}}"""
+MOST_EXAMPLES = 60  # 48 examples doubled the share of usable lines over 8; the free tier limits the rest
 
 
 def _ask(prompt: str, temperature: float) -> dict:
@@ -111,29 +109,30 @@ CROWDS = {"group", "flock", "herd", "pack", "two", "three", "pair", "family", "c
           "many", "gathering", "colony", "feeding"}
 
 
-STARTERS = ["The llama brings a dog to work. The dog has a better title.",
-            "The pigeon paid rent once, in 2019, and still brings it up."]
+STARTERS = ["Worst Tenants | Pigeon | Paid rent once. He still brings it up.",
+            "Bad Coworkers | Llama | Brought a dog to work. The dog has a better title."]
 
 
 def approved(kind: str) -> list[list[str]]:
-    """The lines of every video good enough to be queued on any channel."""
+    """The lines of every video good enough to be queued on any channel. Jokes say what they're about."""
     found = []
     for path in sorted(config.CHANNELS_DIR.glob("*/queue/*.json")):
         script = json.loads(path.read_text(encoding="utf-8"))["script"]
         if script["format"] == kind:
-            found.append([item["narration"] for item in script["items"]])
+            found.append([item["narration"] for item in script["items"]] if kind == "monologue" else [
+                f"{script['title']} | {item['name'].removeprefix('The ')} | {item['narration']}"
+                for item in script["items"]])
     return found
 
 
 def _examples(kind: str) -> tuple[str, list[str]]:
-    """A different handful of approved work each time, for the prompt, and its lines."""
+    """Approved work for the prompt, in a different order each time, and its lines."""
     videos = approved(kind)
-    if kind == "monologue":
-        chosen = random.sample(videos, min(2, len(videos)))
-        blocks = [" / ".join(lines) for lines in chosen]
-    else:
+    if kind == "joke_ranking":
         jokes = [line for lines in videos for line in lines] or STARTERS
-        blocks = random.sample(jokes, min(8, len(jokes)))
+        blocks = random.sample(jokes, min(MOST_EXAMPLES, len(jokes)))
+        return "\n".join(blocks), [block.split(" | ")[-1] for block in blocks]
+    blocks = [" / ".join(lines) for lines in random.sample(videos, min(2, len(videos)))]
     if not blocks:
         return "", []
     text = ("Work that was good enough before. Match how it thinks: a calm fact, then a turn that "
@@ -193,13 +192,15 @@ def _finish(build, notes: str) -> Script:
     raise StudioError(f"No usable {notes} after 3 tries.{problem}")
 
 
-def _score(jokes: list[dict], topic: str) -> None:
+def _score(jokes: list[dict], topic: str, samples: str) -> None:
     """Have the main model grade every joke, and sort them best first.
 
-    There is no stand-in: on 16 jokes the small model's order didn't match (-0.19)."""
+    It is barely better than chance: against a person's marks on 55 jokes it put a good one above a
+    bad one 56% of the time. So every draft is saved for someone to choose from. The small model
+    is no stand-in: on 16 jokes its order didn't match (-0.19)."""
     listing = "\n".join(f"{j['id']}. ({j['animal']}) {j['joke']}" for j in jokes)
     try:
-        answer = json.loads(ask_llm([{"role": "user", "content": JUDGE.format(topic=topic, jokes=listing)}],
+        answer = json.loads(ask_llm([{"role": "user", "content": JUDGE.format(topic=topic, jokes=listing, samples=samples)}],
                                     0.2, 4000))
         scores = {_number(grade["id"]): float(grade["score"]) for grade in answer["scores"]}
     except (ValueError, KeyError, TypeError) as error:
@@ -238,9 +239,9 @@ def write_joke_ranking(topic: str, footage: PexelsFootage, avoid: list[str]) -> 
         for draft in answer.get("jokes", []):
             animal = next((n for n in names if n.split()[0] in str(draft.get("animal", "")).lower()), "")
             joke = str(draft.get("joke", ""))
-            if animal and 5 <= len(joke.split()) <= 15 and not _copied(joke, lines):
+            if animal and 5 <= len(joke.split()) <= 17 and not _copied(joke, lines):
                 jokes.append({"id": len(jokes), "animal": animal, "joke": joke})
-    _score(jokes, topic)
+    _score(jokes, topic, samples)
     best: dict[str, dict] = {}
     for joke in jokes:  # sorted, so the first of each animal is its best
         best.setdefault(joke["animal"], joke)
