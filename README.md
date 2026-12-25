@@ -3,6 +3,30 @@
 Makes YouTube Shorts: animal comedy, funny-clip videos and factual countdowns. It writes
 the script, records the voice, finds footage, and renders a captioned 1080x1920 video.
 
+## Goal
+
+Give the app a channel and a rough idea of what it's about. It works out what that audience likes,
+makes videos people choose to watch, posts them, learns from the results and keeps getting better.
+It runs for months without help, and it can do the same for the next channel.
+
+The app is the product; RankRiot is where it is proven. It is for the owner's channels only for
+now, so work goes into the videos rather than accounts or a polished interface.
+
+| # | It can... | True when... | On 25 December 2026 |
+|---|---|---|---|
+| 1 | Make good videos alone | 9 in 10 are good enough to post with no edits | Far off: most of the queue was edited by hand |
+| 2 | Come up with its own ideas | It fills a week of posts, and they do as well as ideas picked by hand | Partly: it writes scripts, but most ideas are chosen for it |
+| 3 | Catch its own mistakes | No broken, wrong or repeated video goes out in 100 posts | Good checks, but every video is still looked at |
+| 4 | Run itself | It goes 30 days with no help from a person or Claude | Built, nothing posted yet |
+| 5 | Learn from results | Each month's videos beat the last month's, and it can show why | Tests are scored automatically; what to change is decided for it |
+| 6 | Grow a channel | Views and subscribers rise 3 months in a row | Not proven |
+| 7 | Do it again | A second channel on a different topic grows too, with no new code | Not tried |
+| 8 | Stay safe and cheap | No YouTube strikes, only licensed footage and music, close to $0 a month | On free services so far |
+
+Work on 1 first, then 5, then 7, which is the real proof: one channel growing could be luck. The
+targets are first guesses. It never copies other people's videos, buys views, posts spam or makes
+up facts.
+
 ## Setup
 
 You need Python 3.9+ and ffmpeg (`brew install ffmpeg` or `apt install ffmpeg`).
@@ -185,8 +209,9 @@ status is `running`.
 
 ### RankRiot plan
 
-Claude runs the RankRiot channel through this app, for two equal goals: **make the app much
-better by using it every day**, and find what makes people stay.
+Claude runs the RankRiot channel through this app to reach the [goal](#goal). Claude picks ideas,
+fixes jokes and approves videos today; each week should need less of that. Each experiment should
+teach the app something it can use on any channel.
 The posting, stats and queue parts are built and tested against a stand-in for YouTube. The
 sign-in works on the real one since 25 December 2026; posting starts that day.
 
@@ -220,9 +245,7 @@ teaches reaches the videos about three cycles later.
 - Tracked: share of scripts usable without edits, minutes of work per posted video, and defects
   found after the checks passed. All three should improve.
 - A change that could affect viewers starts with a new experiment, never in the middle of one.
-- First up: a sound check that transcribes the finished video and compares it with the script;
-  a footage check that looks at frames, not descriptions; shorter joke rankings; a better share
-  of usable jokes.
+- First up: a better share of usable jokes (number 1 in the goal).
 
 **Deciding a winner** (fixed before posting)
 - Main measure: share of views that go past the first seconds (`engagedViews / views`), each
