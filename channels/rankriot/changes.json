@@ -179,6 +179,12 @@
       "experiment": "",
       "change": "The timer tries every hour, not 4 times a day",
       "why": "GitHub started runs 2 to 5 hours late, so a day after launch only 1 video was up. Still 4 posts a day at most, 2h45m apart"
+    },
+    {
+      "on": "2026-12-26",
+      "experiment": "",
+      "change": "A clock that restarts itself starts the posts",
+      "why": "GitHub's schedule started nothing between 03:03 and 18:25 UTC, with 14:17 and two hourly tries due"
     }
   ]
 }

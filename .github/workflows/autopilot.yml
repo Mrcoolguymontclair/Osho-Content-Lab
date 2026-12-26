@@ -2,10 +2,10 @@ name: Autopilot
 
 # Posts and measures on a timer, with no person or Claude session needed.
 on:
-  schedule:  # GitHub starts these hours late or not at all, so try hourly; the app spaces 4 posts a day
+  schedule:  # the backup for clock.yml: GitHub starts these hours late or not at all
     - cron: "17 14 * * *"  # also sends the backup report on Sundays
     - cron: "17 13,15-23 * * *"
-  workflow_dispatch:  # the same as a timer run, started by hand
+  workflow_dispatch:  # started by clock.yml or by hand
   push:      # a change to a plan rehearses and checks the sign-in; it never posts
     branches: [main]
     paths: ["channels/*/plan.json", ".github/workflows/autopilot.yml"]
@@ -13,6 +13,7 @@ on:
 concurrency: autopilot   # two runs at once could post the same video twice
 
 permissions:
+  actions: write
   contents: write
   issues: write
 
@@ -50,6 +51,14 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: Record autopilot run"
           for try in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
           exit 1
+      - name: Keep the clock going
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          clock="repos/$GITHUB_REPOSITORY/actions/workflows/clock.yml"
+          going=$(gh api "$clock/runs?per_page=10" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          [ "$going" != 0 ] || gh api -X POST "$clock/dispatches" -f ref=main
       - name: Weekly report, if Claude hasn't been here
         if: github.event.schedule == '17 14 * * *' && env.YOUTUBE_TOKEN_RANKRIOT != ''
         env:

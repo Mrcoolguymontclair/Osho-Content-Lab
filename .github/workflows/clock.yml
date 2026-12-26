@@ -1,0 +1,34 @@
+name: Clock
+
+# Starts the autopilot every hour. GitHub's own schedule runs hours late or not at all, so this
+# waits instead: the "clock" environment has a 60 minute wait timer (Settings > Environments),
+# which holds the job without using a machine. Then it starts the autopilot and its own next hour.
+# The autopilot starts it again if it ever stops.
+on: workflow_dispatch
+
+concurrency: clock
+
+permissions:
+  actions: write
+
+jobs:
+  hour:
+    runs-on: ubuntu-latest
+    environment: clock
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WORKFLOWS: repos/${{ github.repository }}/actions/workflows
+    steps:
+      - name: Start the autopilot and the next hour
+        run: |
+          started=$(date -d "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)" +%s)
+          if [ $(( $(date +%s) - started )) -lt 1500 ]; then  # or it would restart itself nonstop
+            echo "::notice::The clock is off: the clock environment has no wait timer"
+            exit 0
+          fi
+          # Nothing posts overnight in the US
+          if [ "$(date -u +%-H)" -ge 13 ]; then
+            gh api -X POST "$WORKFLOWS/autopilot.yml/dispatches" -f ref=main || echo "::warning::Couldn't start the autopilot"
+          fi
+          gh api -X POST "$WORKFLOWS/clock.yml/dispatches" -f ref=main

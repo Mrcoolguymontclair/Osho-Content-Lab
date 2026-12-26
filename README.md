@@ -176,7 +176,10 @@ to post) and `log.json` (what was posted, and its stats). `reviews.json` records
 videos were rejected or edited, and `changes.json` every app change with the evidence for it.
 `LOG.md` puts all of it in one readable page with the numbers. `autopilot.py` works on them, and
 `.github/workflows/autopilot.yml` tries every hour from 13:17 to 23:17 UTC and posts at most four a day,
-at least 2h45m apart. GitHub often starts it hours late. **Run workflow** on its Actions page does the same by hand.
+at least 2h45m apart. `clock.yml` starts it: a job that waits an hour, starts the
+autopilot, then starts its own next hour. The wait is a 60 minute timer on the repository's `clock`
+environment (Settings → Environments). GitHub's own schedule, often hours late, is only the backup.
+**Run workflow** on the Autopilot page of Actions does the same by hand.
 
 ```bash
 python make_video.py --format monologue "pigeon"        # make it, then watch it
