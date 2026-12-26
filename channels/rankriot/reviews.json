@@ -779,6 +779,138 @@
       "seconds": 19.6,
       "render_seconds": 34,
       "on": "2026-12-25"
+    },
+    {
+      "video": "20261226-192505-i-hired-a-hippo-to-babysit",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "retitled from the reserve; frames looked at",
+      "seconds": 16.33,
+      "render_seconds": 50,
+      "on": "2026-12-26"
+    },
+    {
+      "video": "20261226-192555-worst-gym-partners-ranked",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "retitled from the reserve; frames looked at",
+      "seconds": 15.27,
+      "render_seconds": 33,
+      "on": "2026-12-26"
+    },
+    {
+      "video": "20261226-192835-my-pilot-was-a-meerkat",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "app-written lines, edited; frames looked at",
+      "seconds": 19.43,
+      "render_seconds": 43,
+      "on": "2026-12-26"
+    },
+    {
+      "video": "20261226-192830-worst-tour-guides-ranked",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "retitled from the reserve; frames looked at",
+      "seconds": 15.93,
+      "render_seconds": 42,
+      "on": "2026-12-26"
+    },
+    {
+      "video": "20261226-192751-i-let-a-goat-be-my-doctor",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "retitled from the reserve; frames looked at",
+      "seconds": 17.03,
+      "render_seconds": 40,
+      "on": "2026-12-26"
+    },
+    {
+      "video": "20261226-192505-worst-coworkers-ranked",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "retitled from the reserve; frames looked at",
+      "seconds": 16.7,
+      "render_seconds": 54,
+      "on": "2026-12-26"
+    },
+    {
+      "video": "20261226-192559-i-let-a-seagull-take-my-order",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "retitled from the reserve; frames looked at",
+      "seconds": 18.0,
+      "render_seconds": 33,
+      "on": "2026-12-26"
+    },
+    {
+      "video": "20261226-192713-worst-neighbors-ranked",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "retitled from the reserve; frames looked at",
+      "seconds": 16.9,
+      "render_seconds": 39,
+      "on": "2026-12-26"
+    },
+    {
+      "video": "20261226-192632-i-took-life-advice-from-a-camel",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "retitled from the reserve; frames looked at",
+      "seconds": 17.77,
+      "render_seconds": 41,
+      "on": "2026-12-26"
+    },
+    {
+      "video": "20261226-192753-worst-barbers-ranked",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "app-written lines, edited; frames looked at",
+      "seconds": 16.43,
+      "render_seconds": 42,
+      "on": "2026-12-26"
+    },
+    {
+      "video": "20261226-192706-i-went-on-a-date-with-a-penguin",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "retitled from the reserve; frames looked at",
+      "seconds": 16.5,
+      "render_seconds": 44,
+      "on": "2026-12-26"
+    },
+    {
+      "video": "20261226-192629-worst-detectives-ranked",
+      "format": "joke_ranking",
+      "verdict": "approved",
+      "edited": true,
+      "vouched": false,
+      "why": "retitled from the reserve; frames looked at",
+      "seconds": 17.03,
+      "render_seconds": 37,
+      "on": "2026-12-26"
     }
   ]
 }

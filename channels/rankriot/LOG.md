@@ -6,30 +6,42 @@ Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.
 
 | Measure | Number |
 |---|---|
-| Videos reviewed | 72 |
-| Approved | 56 |
+| Videos reviewed | 84 |
+| Approved | 68 |
 | Approved without edits | 0 |
 | Rejected | 16 |
-| Median render time | 71s |
-| Waiting to post | 11 |
-| In reserve | 28 |
-| Posted | 1 |
-| Views so far | 278 |
+| Median render time | 62s |
+| Waiting to post | 21 |
+| In reserve | 18 |
+| Posted | 3 |
+| Views so far | 900 |
 
 ## Experiment e001: Do joke rankings or animal monologues keep people watching?
 
 A: joke ranking. B: animal monologue.
 
-Running: 1 posted, 11 still to post.
+Running: 3 posted, 9 still to post.
 
 | Posted (UTC) | Arm | Video | Views | Stayed | Watched | Likes | Subs |
 |---|---|---|---|---|---|---|---|
 | 2026-12-25 19:52 | A | [Animals You Don't Want On Your Flight](https://youtube.com/shorts/0XIdXNvcHlE) | waiting |  |  |  |  |
+| 2026-12-26 16:25 | B | [The Goose Who Bought A Lake](https://youtube.com/shorts/uKPEENjyCIU) | waiting |  |  |  |  |
+| 2026-12-26 19:25 | B | [My Tenant Has Never Paid Rent](https://youtube.com/shorts/TSI8t5i8qsI) | waiting |  |  |  |  |
+
+## Experiment e002: Do story titles or list titles keep people watching?
+
+A: a story title, like I Hired A Hippo To Babysit. B: a list title, like Worst Gym Partners, Ranked.
+
+Running: 0 posted, 12 still to post.
+
+None yet.
 
 ## App changes and why
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-26 | e002 | Test 2 queued: story titles or list titles | 10 rankings came from the reserve with new titles, 2 are new from lines the app wrote. The reserve is down to 18 of 28 and needs refilling |
+| 2026-12-26 |  | A clock that restarts itself starts the posts | GitHub's schedule started nothing between 03:03 and 18:25 UTC, with 14:17 and two hourly tries due |
 | 2026-12-26 |  | The timer tries every hour, not 4 times a day | GitHub started runs 2 to 5 hours late, so a day after launch only 1 video was up. Still 4 posts a day at most, 2h45m apart |
 | 2026-12-26 |  | Posts can be 1 hour apart, not 2 | GitHub ran the timer late, and two runs landed 1h59m apart, which would have wasted a slot |
 | 2026-12-25 |  | 0.2s more silence between jokes | The gap between jokes (0.64s) was shorter than the voice's pause inside one (0.75-0.82s), so jokes ran together. Now 0.83s |
@@ -65,6 +77,18 @@ Running: 1 posted, 11 still to post.
 
 | Date | Video | Format | Length | Verdict | Edited | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-26 | worst-detectives-ranked | joke_ranking | 17s | approved | yes | retitled from the reserve; frames looked at |
+| 2026-12-26 | i-went-on-a-date-with-a-penguin | joke_ranking | 16s | approved | yes | retitled from the reserve; frames looked at |
+| 2026-12-26 | worst-barbers-ranked | joke_ranking | 16s | approved | yes | app-written lines, edited; frames looked at |
+| 2026-12-26 | i-took-life-advice-from-a-camel | joke_ranking | 18s | approved | yes | retitled from the reserve; frames looked at |
+| 2026-12-26 | worst-neighbors-ranked | joke_ranking | 17s | approved | yes | retitled from the reserve; frames looked at |
+| 2026-12-26 | i-let-a-seagull-take-my-order | joke_ranking | 18s | approved | yes | retitled from the reserve; frames looked at |
+| 2026-12-26 | worst-coworkers-ranked | joke_ranking | 17s | approved | yes | retitled from the reserve; frames looked at |
+| 2026-12-26 | i-let-a-goat-be-my-doctor | joke_ranking | 17s | approved | yes | retitled from the reserve; frames looked at |
+| 2026-12-26 | worst-tour-guides-ranked | joke_ranking | 16s | approved | yes | retitled from the reserve; frames looked at |
+| 2026-12-26 | my-pilot-was-a-meerkat | joke_ranking | 19s | approved | yes | app-written lines, edited; frames looked at |
+| 2026-12-26 | worst-gym-partners-ranked | joke_ranking | 15s | approved | yes | retitled from the reserve; frames looked at |
+| 2026-12-26 | i-hired-a-hippo-to-babysit | joke_ranking | 16s | approved | yes | retitled from the reserve; frames looked at |
 | 2026-12-25 | life-advice-from-a-hamster | joke_ranking | 20s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
 | 2026-12-25 | new-neighbors-moved-in-they-re-animals | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
 | 2026-12-25 | never-let-a-seagull-take-your-order | joke_ranking | 20s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |

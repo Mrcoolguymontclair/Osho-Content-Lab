@@ -1,13 +1,13 @@
 {
-  "title": "The Worst Tour Guides On Earth",
-  "description": "The Worst Tour Guides On Earth\n\nClips: Anil Prasad  Shrestha, Pablo Buendia, Joolsmagools  ®️",
+  "title": "Worst Tour Guides, Ranked",
+  "description": "Worst Tour Guides, Ranked\n\nClips: Anil Prasad  Shrestha, Pablo Buendia, Joolsmagools  ®️",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e002",
+  "arm": "b",
   "follows": "",
   "script": {
-    "title": "The Worst Tour Guides On Earth",
+    "title": "Worst Tour Guides, Ranked",
     "hook": "",
     "items": [
       {

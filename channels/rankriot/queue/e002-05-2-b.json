@@ -1,0 +1,53 @@
+{
+  "title": "Worst Barbers, Ranked",
+  "description": "Worst Barbers, Ranked\n\nClips: الف, Joolsmagools  ®️, Crisbel Solano",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "b",
+  "follows": "",
+  "script": {
+    "title": "Worst Barbers, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Seagull",
+        "narration": "He charged me for the scissors. He had just eaten them.",
+        "queries": [
+          "seagull"
+        ],
+        "clip_ids": [
+          32262527
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Llama",
+        "narration": "Spat in my eye. The haircut is excellent.",
+        "queries": [
+          "llama"
+        ],
+        "clip_ids": [
+          40123501
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Sloth",
+        "narration": "Lifted the scissors. He is still lifting the scissors.",
+        "queries": [
+          "sloth"
+        ],
+        "clip_ids": [
+          36618215
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The seagull has reopened as a fish shop."
+  },
+  "cover": {
+    "up": 300
+  }
+}

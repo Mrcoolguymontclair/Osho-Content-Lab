@@ -1,13 +1,13 @@
 {
-  "title": "Life Advice From A Hamster",
-  "description": "Life Advice From A Hamster\n\nClips: Alay Lv, Joolsmagools  ®️, Anna Lupa",
+  "title": "I Took Life Advice From A Camel",
+  "description": "I Took Life Advice From A Camel\n\nClips: Alay Lv, Joolsmagools  ®️, Anna Lupa",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e002",
+  "arm": "a",
   "follows": "",
   "script": {
-    "title": "Life Advice From A Hamster",
+    "title": "I Took Life Advice From A Camel",
     "hook": "",
     "items": [
       {
@@ -48,6 +48,6 @@
     "outro": "The hamster says we're almost there."
   },
   "cover": {
-    "up": 250
+    "up": 150
   }
 }

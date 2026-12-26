@@ -1,13 +1,13 @@
 {
-  "title": "Gym Partners I Regret",
-  "description": "Gym Partners I Regret\n\nClips: Perro Cacahuate, Murat Ak, Dmitry Marchenkov",
+  "title": "Worst Gym Partners, Ranked",
+  "description": "Worst Gym Partners, Ranked\n\nClips: Perro Cacahuate, Murat Ak, Dmitry Marchenkov",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e002",
+  "arm": "b",
   "follows": "",
   "script": {
-    "title": "Gym Partners I Regret",
+    "title": "Worst Gym Partners, Ranked",
     "hook": "",
     "items": [
       {

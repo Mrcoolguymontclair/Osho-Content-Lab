@@ -1,13 +1,13 @@
 {
-  "title": "My Coworkers Are All Animals",
-  "description": "My Coworkers Are All Animals\n\nClips: Hiva Sobhani, Boys in Bristol Photography, Joolsmagools  ®️",
+  "title": "Worst Coworkers, Ranked",
+  "description": "Worst Coworkers, Ranked\n\nClips: Hiva Sobhani, Boys in Bristol Photography, Joolsmagools  ®️",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e002",
+  "arm": "b",
   "follows": "",
   "script": {
-    "title": "My Coworkers Are All Animals",
+    "title": "Worst Coworkers, Ranked",
     "hook": "",
     "items": [
       {

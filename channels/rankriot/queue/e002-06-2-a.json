@@ -1,13 +1,13 @@
 {
-  "title": "Blind Dates, But They're Animals",
-  "description": "Blind Dates, But They're Animals\n\nClips: Joolsmagools  ®️, apertur 2.8, Taryn Elliott",
+  "title": "I Went On A Date With A Penguin",
+  "description": "I Went On A Date With A Penguin\n\nClips: Joolsmagools  ®️, apertur 2.8, Taryn Elliott",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e002",
+  "arm": "a",
   "follows": "",
   "script": {
-    "title": "Blind Dates, But They're Animals",
+    "title": "I Went On A Date With A Penguin",
     "hook": "",
     "items": [
       {
@@ -46,5 +46,8 @@
     ],
     "format": "joke_ranking",
     "outro": "The meerkat just left through the window."
+  },
+  "cover": {
+    "up": 250
   }
 }

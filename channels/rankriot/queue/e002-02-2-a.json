@@ -1,0 +1,50 @@
+{
+  "title": "My Pilot Was A Meerkat",
+  "description": "My Pilot Was A Meerkat\n\nClips: Papy Nounn, Joolsmagools  ®️, Santiago Bernhard",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "My Pilot Was A Meerkat",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Rooster",
+        "narration": "Announced our departure at four in the morning. We left at noon.",
+        "queries": [
+          "rooster"
+        ],
+        "clip_ids": [
+          36062008
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Camel",
+        "narration": "Stopped to rest every mile. I finally finished my book.",
+        "queries": [
+          "camel"
+        ],
+        "clip_ids": [
+          35664968
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Meerkat",
+        "narration": "Woke up every passenger individually. He was checking for threats.",
+        "queries": [
+          "meerkat"
+        ],
+        "clip_ids": [
+          33847065
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The rooster has announced the landing. We are still climbing."
+  }
+}

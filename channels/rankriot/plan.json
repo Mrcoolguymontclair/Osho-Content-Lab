@@ -1,12 +1,17 @@
 {
   "name": "RankRiot",
   "status": "running",
-  "last_session": "2026-12-26T16:22:02+00:00",
+  "last_session": "2026-12-26T19:30:58+00:00",
   "experiments": {
     "e001": {
       "question": "Do joke rankings or animal monologues keep people watching?",
       "a": "joke ranking",
       "b": "animal monologue"
+    },
+    "e002": {
+      "question": "Do story titles or list titles keep people watching?",
+      "a": "a story title, like I Hired A Hippo To Babysit",
+      "b": "a list title, like Worst Gym Partners, Ranked"
     }
   },
   "resumed_at": "2026-12-25T17:43:19+00:00",

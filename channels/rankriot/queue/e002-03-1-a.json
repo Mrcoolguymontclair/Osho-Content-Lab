@@ -1,13 +1,13 @@
 {
-  "title": "Do Not See This Doctor",
-  "description": "Do Not See This Doctor\n\nClips: Şahin Doğdu, Shuttercraftsman, Darkshade Photos",
+  "title": "I Let A Goat Be My Doctor",
+  "description": "I Let A Goat Be My Doctor\n\nClips: Şahin Doğdu, Shuttercraftsman, Darkshade Photos",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e002",
+  "arm": "a",
   "follows": "",
   "script": {
-    "title": "Do Not See This Doctor",
+    "title": "I Let A Goat Be My Doctor",
     "hook": "",
     "items": [
       {
@@ -48,6 +48,6 @@
     "outro": "The pigeon is performing surgery."
   },
   "cover": {
-    "up": 270
+    "up": 150
   }
 }

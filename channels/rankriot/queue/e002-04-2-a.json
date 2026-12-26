@@ -1,13 +1,13 @@
 {
-  "title": "Never Let A Seagull Take Your Order",
-  "description": "Never Let A Seagull Take Your Order\n\nClips: Bayram  Yalçın, Moh Kashani, Peter Jochim",
+  "title": "I Let A Seagull Take My Order",
+  "description": "I Let A Seagull Take My Order\n\nClips: Bayram  Yalçın, Moh Kashani, Peter Jochim",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e002",
+  "arm": "a",
   "follows": "",
   "script": {
-    "title": "Never Let A Seagull Take Your Order",
+    "title": "I Let A Seagull Take My Order",
     "hook": "",
     "items": [
       {

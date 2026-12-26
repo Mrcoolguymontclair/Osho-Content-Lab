@@ -1,13 +1,13 @@
 {
-  "title": "The Worst Detectives In Nature",
-  "description": "The Worst Detectives In Nature\n\nClips: Perro Cacahuate, Tường Chopper, [A] [B] [S]",
+  "title": "Worst Detectives, Ranked",
+  "description": "Worst Detectives, Ranked\n\nClips: Perro Cacahuate, Tường Chopper, [A] [B] [S]",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e002",
+  "arm": "b",
   "follows": "",
   "script": {
-    "title": "The Worst Detectives In Nature",
+    "title": "Worst Detectives, Ranked",
     "hook": "",
     "items": [
       {

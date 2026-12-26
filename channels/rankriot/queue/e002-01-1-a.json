@@ -1,13 +1,13 @@
 {
-  "title": "Who Let The Hippo Babysit",
-  "description": "Who Let The Hippo Babysit\n\nClips: miniperde, Papy Nounn, Joolsmagools  ®️",
+  "title": "I Hired A Hippo To Babysit",
+  "description": "I Hired A Hippo To Babysit\n\nClips: miniperde, Papy Nounn, Joolsmagools  ®️",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e002",
+  "arm": "a",
   "follows": "",
   "script": {
-    "title": "Who Let The Hippo Babysit",
+    "title": "I Hired A Hippo To Babysit",
     "hook": "",
     "items": [
       {
