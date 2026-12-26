@@ -11,23 +11,27 @@ Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.
 | Approved without edits | 0 |
 | Rejected | 16 |
 | Median render time | 71s |
-| Waiting to post | 12 |
+| Waiting to post | 11 |
 | In reserve | 28 |
-| Posted | 0 |
-| Views so far | 0 |
+| Posted | 1 |
+| Views so far | 278 |
 
 ## Experiment e001: Do joke rankings or animal monologues keep people watching?
 
 A: joke ranking. B: animal monologue.
 
-Running: 0 posted, 12 still to post.
+Running: 1 posted, 11 still to post.
 
-None yet.
+| Posted (UTC) | Arm | Video | Views | Stayed | Watched | Likes | Subs |
+|---|---|---|---|---|---|---|---|
+| 2026-12-25 19:52 | A | [Animals You Don't Want On Your Flight](https://youtube.com/shorts/0XIdXNvcHlE) | waiting |  |  |  |  |
 
 ## App changes and why
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-25 |  | 0.2s more silence between jokes | The gap between jokes (0.64s) was shorter than the voice's pause inside one (0.75-0.82s), so jokes ran together. Now 0.83s |
+| 2026-12-25 |  | Animal and verb are said as one sentence | The owner heard odd spacing. 'The goose, boarded' paused 0.21s mid-sentence in most rankings; now 0.01s. The first video had already posted with the old spacing |
 | 2026-12-25 |  | Tried and dropped: four endings for every setup | Twice the drafts (96, not 48) but a blind marking of the picks tied, 6 points each |
 | 2026-12-25 |  | The joke judge also sees approved jokes | It still barely works: it put a good line above a bad one 56% of the time, 43% before, 50% is a coin flip. Next to fix |
 | 2026-12-25 |  | The joke writer sees all 48 approved jokes, not 8 | 18 of 55 lines usable, against about 7 of 48 before (marked by Claude, not blind). A bigger model with the same examples wrote 0 of 60 |
