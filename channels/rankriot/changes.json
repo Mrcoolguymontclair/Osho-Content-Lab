@@ -167,6 +167,12 @@
       "experiment": "",
       "change": "0.2s more silence between jokes",
       "why": "The gap between jokes (0.64s) was shorter than the voice's pause inside one (0.75-0.82s), so jokes ran together. Now 0.83s"
+    },
+    {
+      "on": "2026-12-26",
+      "experiment": "",
+      "change": "Posts can be 1 hour apart, not 2",
+      "why": "GitHub ran the timer late, and two runs landed 1h59m apart, which would have wasted a slot"
     }
   ]
 }

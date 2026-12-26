@@ -1,7 +1,7 @@
 {
   "name": "RankRiot",
   "status": "running",
-  "last_session": "2026-12-26T08:20:52+00:00",
+  "last_session": "2026-12-26T08:23:47+00:00",
   "experiments": {
     "e001": {
       "question": "Do joke rankings or animal monologues keep people watching?",
@@ -12,7 +12,6 @@
   "resumed_at": "2026-12-25T17:43:19+00:00",
   "hide_old": {
     "before": "2026-12-25T00:00:00Z",
-    "most": 247,
-    "at_once": 247
+    "most": 247
   }
 }
