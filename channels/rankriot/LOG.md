@@ -30,6 +30,7 @@ Running: 1 posted, 11 still to post.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-26 |  | The timer tries every hour, not 4 times a day | GitHub started runs 2 to 5 hours late, so a day after launch only 1 video was up. Still 4 posts a day at most, 2h45m apart |
 | 2026-12-26 |  | Posts can be 1 hour apart, not 2 | GitHub ran the timer late, and two runs landed 1h59m apart, which would have wasted a slot |
 | 2026-12-25 |  | 0.2s more silence between jokes | The gap between jokes (0.64s) was shorter than the voice's pause inside one (0.75-0.82s), so jokes ran together. Now 0.83s |
 | 2026-12-25 |  | Animal and verb are said as one sentence | The owner heard odd spacing. 'The goose, boarded' paused 0.21s mid-sentence in most rankings; now 0.01s. The first video had already posted with the old spacing |

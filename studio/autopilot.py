@@ -32,7 +32,7 @@ HIT_VIEWS, HIT_POSTS = 100, 5     # and at least these views, with this many vid
 HIT_DAYS = 7                      # follow it up while people still care
 HIT_SHARE = 4                     # one post in this many may be a follow-up
 COVER_DAYS = 2                    # keep trying to set a cover for this long
-MIN_GAP = timedelta(hours=1)       # GitHub runs the timer up to hours late, so runs can land close together
+MIN_GAP = timedelta(hours=2, minutes=45)  # hourly tries, so this spreads four posts over the day
 WATCH_DAYS = 2                    # stats cover the posting day and this many after it
 STATS_DELAY = 3                   # days YouTube needs to finish its numbers
 GIVE_UP_DAYS = 7                  # no numbers by then means nobody watched
@@ -215,7 +215,7 @@ def posts_allowed(channel: Channel, at: datetime) -> str:
     if sum(t.date() == at.date() for t in times) >= limit:
         return f"today's {limit} already posted"
     if times and at - max(times) < MIN_GAP:
-        return "the last post was under an hour ago"
+        return "the last post was too recent"
     return ""
 
 

@@ -173,6 +173,12 @@
       "experiment": "",
       "change": "Posts can be 1 hour apart, not 2",
       "why": "GitHub ran the timer late, and two runs landed 1h59m apart, which would have wasted a slot"
+    },
+    {
+      "on": "2026-12-26",
+      "experiment": "",
+      "change": "The timer tries every hour, not 4 times a day",
+      "why": "GitHub started runs 2 to 5 hours late, so a day after launch only 1 video was up. Still 4 posts a day at most, 2h45m apart"
     }
   ]
 }
