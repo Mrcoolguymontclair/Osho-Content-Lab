@@ -13,10 +13,10 @@
     }
   ],
   "channel_id": "UCyWA0sixFPP21cJ06uw3KLg",
-  "last_run": "2026-12-26T08:23:27+00:00",
+  "last_run": "2026-12-26T08:25:54+00:00",
   "said": [
     "Connected to RankRiot",
-    "Set 51 of 51 old videos to private"
+    "All 247 old videos are private"
   ],
   "hidden": [
     {
@@ -1749,5 +1749,9 @@
       "views": 144
     }
   ],
-  "brand": "cca9334f7096"
+  "brand": "cca9334f7096",
+  "hid_old": {
+    "before": "2026-12-25T00:00:00Z",
+    "most": 247
+  }
 }
