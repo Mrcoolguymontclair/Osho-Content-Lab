@@ -3,15 +3,13 @@
  "status": "running",
  "problem": "",
  "last_error": "",
- "last_run": "2026-12-26T20:38:11+00:00",
+ "last_run": "2026-12-26T20:50:48+00:00",
  "said": [
-  "Connected to RankRiot",
-  "Measured 0 videos",
-  "Not posting: the last post was too recent"
+  "Connected to RankRiot"
  ],
  "first_hour": 13,
  "posts_a_day": 4,
- "next_post": "2026-12-26T22:18+00:00",
+ "next_post": "2026-12-26T22:20+00:00",
  "posts": [
   {
    "title": "Animals You Don't Want On Your Flight",
