@@ -26,6 +26,7 @@ from .script import parse_script
 
 log = logging.getLogger(__name__)
 POSTS_A_DAY = 4
+FIRST_HOUR = 13                   # UTC; clock.yml starts nothing before it
 QUIET_AFTER = timedelta(days=3)   # no session for this long: stretch the reserve
 MAX_REPEATS = 2                   # clips a new video may share with earlier ones
 MAX_ALIKE = 3                     # queued or recent titles that may start with the same two words
@@ -281,6 +282,17 @@ def posts_allowed(channel: Channel, at: datetime) -> str:
     if times and at - max(times) < MIN_GAP:
         return "the last post was too recent"
     return ""
+
+
+def next_post(channel: Channel) -> datetime | None:
+    """The soonest the rules allow another post, or None if posting has stopped. The timer runs
+    about once an hour from FIRST_HOUR (UTC) to midnight, so the post follows within an hour."""
+    at = now()
+    for _ in range(4 * 48):
+        if at.hour >= FIRST_HOUR and not posts_allowed(channel, at):
+            return at
+        at += timedelta(minutes=15)
+    return None
 
 
 def on_channel(google, details: dict, title: str) -> str:

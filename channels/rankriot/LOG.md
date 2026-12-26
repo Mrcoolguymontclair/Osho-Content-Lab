@@ -15,7 +15,7 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Approved without edits | 0 |
 | Rejected | 16 |
 | Rejected after passing every check | 0 of 0 (counted from 2026-12-26) |
-| Work per posted video | 6 minutes (13 minutes, 2 videos) |
+| Work per posted video | 12 minutes (25 minutes, 2 videos) |
 | Median render time | 62s |
 
 ## Experiments
@@ -37,12 +37,14 @@ Every edited or rejected video, by its main fault.
 
 | When (UTC) | Minutes | Done |
 |---|---|---|
+| 2026-12-26 20:48 | 12 | Built the live dashboard |
 | 2026-12-26 20:35 | 13 | Queued test 2 (12 videos, 8 minutes), then built the experiment pages, predictions and view history |
 
 ## App changes and why
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-26 |  | A live dashboard shows what's going on | Seeing the channel's state meant opening several files. The page reads one small file the timer writes on every run |
 | 2026-12-26 |  | Every experiment gets a page with a prediction and a decision; views are kept over time | Before this, 0 of 2 experiments had a prediction, each run overwrote the last view count, and 22 of 84 reviews only said 'lines written by hand' |
 | 2026-12-26 | e001 | The first video has the old voice spacing | It posted before the 25 December fix, so it has a 0.21s pause mid-sentence that the other 11 don't. Posts now record the app version |
 | 2026-12-26 | e001 | Early views, from before the app kept every reading | Animals You Don't Want On Your Flight: 278 at 2.1h, 749 at 20.5h. The Goose Who Bought A Lake: 126 at 2.5h, 151 at 3.0h. Read from the saved versions of log.json |

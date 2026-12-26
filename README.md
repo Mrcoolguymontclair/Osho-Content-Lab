@@ -182,7 +182,8 @@ how long it took.
 **To read it, start at [`LOG.md`](channels/rankriot/LOG.md).** It has the totals and one line per
 experiment, linking to a page for each: question, prediction, videos, result, decision, app change
 and next question. The timer rebuilds these pages from the files above on every run, so don't edit
-them. `autopilot.py` works on the files, and
+them. `docs/index.html` is a live dashboard of the same data: it reads `status.json`, which the timer
+also writes on every run. `autopilot.py` works on the files, and
 `.github/workflows/autopilot.yml` tries every hour from 13:17 to 23:17 UTC and posts at most four a day,
 at least 2h45m apart. `clock.yml` starts it: a job that waits an hour, starts the
 autopilot, then starts its own next hour. The wait is a 60 minute timer on the repository's `clock`

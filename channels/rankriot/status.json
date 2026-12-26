@@ -1,0 +1,312 @@
+{
+ "name": "RankRiot",
+ "status": "running",
+ "problem": "",
+ "last_error": "",
+ "last_run": "2026-12-26T20:38:11+00:00",
+ "said": [
+  "Connected to RankRiot",
+  "Measured 0 videos",
+  "Not posting: the last post was too recent"
+ ],
+ "first_hour": 13,
+ "posts_a_day": 4,
+ "next_post": "2026-12-26T22:18+00:00",
+ "posts": [
+  {
+   "title": "Animals You Don't Want On Your Flight",
+   "video_id": "0XIdXNvcHlE",
+   "experiment": "e001",
+   "arm": "a",
+   "at": "2026-12-25T19:52:19+00:00",
+   "views_now": 807,
+   "views": {
+    "2026-12-26T20:38+00:00": 807
+   },
+   "stats": null
+  },
+  {
+   "title": "The Goose Who Bought A Lake",
+   "video_id": "uKPEENjyCIU",
+   "experiment": "e001",
+   "arm": "b",
+   "at": "2026-12-26T16:25:21+00:00",
+   "views_now": 188,
+   "views": {
+    "2026-12-26T20:38+00:00": 188
+   },
+   "stats": null
+  },
+  {
+   "title": "My Tenant Has Never Paid Rent",
+   "video_id": "TSI8t5i8qsI",
+   "experiment": "e001",
+   "arm": "b",
+   "at": "2026-12-26T19:25:00+00:00",
+   "views_now": 224,
+   "views": {
+    "2026-12-26T20:38+00:00": 224
+   },
+   "stats": null
+  }
+ ],
+ "queue": [
+  {
+   "title": "Worst Getaway Drivers, Ranked",
+   "experiment": "e001",
+   "arm": "a"
+  },
+  {
+   "title": "Never Invite These Animals To A Wedding",
+   "experiment": "e001",
+   "arm": "a"
+  },
+  {
+   "title": "They Call Me Stubborn",
+   "experiment": "e001",
+   "arm": "b"
+  },
+  {
+   "title": "Somebody Wore The Same Suit",
+   "experiment": "e001",
+   "arm": "b"
+  },
+  {
+   "title": "I Hired A Goat As My Lawyer",
+   "experiment": "e001",
+   "arm": "a"
+  },
+  {
+   "title": "Living With Animals, Ranked",
+   "experiment": "e001",
+   "arm": "a"
+  },
+  {
+   "title": "He Asked Me For A Ride",
+   "experiment": "e001",
+   "arm": "b"
+  },
+  {
+   "title": "My Neighbor Is A Woodpecker",
+   "experiment": "e001",
+   "arm": "b"
+  },
+  {
+   "title": "If Your Boss Was An Animal",
+   "experiment": "e001",
+   "arm": "a"
+  },
+  {
+   "title": "I Hired A Hippo To Babysit",
+   "experiment": "e002",
+   "arm": "a"
+  },
+  {
+   "title": "Worst Gym Partners, Ranked",
+   "experiment": "e002",
+   "arm": "b"
+  },
+  {
+   "title": "Worst Tour Guides, Ranked",
+   "experiment": "e002",
+   "arm": "b"
+  },
+  {
+   "title": "My Pilot Was A Meerkat",
+   "experiment": "e002",
+   "arm": "a"
+  },
+  {
+   "title": "I Let A Goat Be My Doctor",
+   "experiment": "e002",
+   "arm": "a"
+  },
+  {
+   "title": "Worst Coworkers, Ranked",
+   "experiment": "e002",
+   "arm": "b"
+  },
+  {
+   "title": "Worst Neighbors, Ranked",
+   "experiment": "e002",
+   "arm": "b"
+  },
+  {
+   "title": "I Let A Seagull Take My Order",
+   "experiment": "e002",
+   "arm": "a"
+  },
+  {
+   "title": "I Took Life Advice From A Camel",
+   "experiment": "e002",
+   "arm": "a"
+  },
+  {
+   "title": "Worst Barbers, Ranked",
+   "experiment": "e002",
+   "arm": "b"
+  },
+  {
+   "title": "Worst Detectives, Ranked",
+   "experiment": "e002",
+   "arm": "b"
+  },
+  {
+   "title": "I Went On A Date With A Penguin",
+   "experiment": "e002",
+   "arm": "a"
+  },
+  {
+   "title": "I Am On Lookout Duty",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Work In Home Security",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Sleep Twenty Hours A Day",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "My Doctor Said Get Some Sun",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Make The Sun Come Up",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Was Challenged To A Race",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "We Went For A Short Run",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Only Repeat What I Hear",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "They Put Me In Charge",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Buried Nine Hundred Nuts",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Quit My Diet On Day One",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Teach Yoga For Beginners",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Only Asked For A Trim",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Left For Work On Tuesday",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "The Other Panda",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I'm Five Minutes Away",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "My Neighbors Can See Everything",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "Everyone Says I Look Peaceful",
+   "experiment": "",
+   "arm": ""
+  }
+ ],
+ "experiments": [
+  {
+   "id": "e001",
+   "question": "Do joke rankings or animal monologues keep people watching?",
+   "a": "joke ranking",
+   "b": "animal monologue",
+   "status": "3 of 12 posted",
+   "posted": 3,
+   "to_post": 9,
+   "prediction": "Rankings (A) win. Their first joke starts 0.8 seconds in, while a monologue has to set up its character first, so more people should stay past the first seconds. Moderately sure.",
+   "learned": ""
+  },
+  {
+   "id": "e002",
+   "question": "Do story titles or list titles keep people watching?",
+   "a": "a story title, like I Hired A Hippo To Babysit",
+   "b": "a list title, like Worst Gym Partners, Ranked",
+   "status": "0 of 12 posted",
+   "posted": 0,
+   "to_post": 12,
+   "prediction": "Story titles (A) win. The title is on screen from the first frame, and one person in trouble raises a question that a list doesn't. Not very sure: the jokes underneath are the same kind.",
+   "learned": ""
+  }
+ ],
+ "changes": [
+  {
+   "on": "2026-12-26",
+   "experiment": "",
+   "change": "A live dashboard shows what's going on",
+   "why": "Seeing the channel's state meant opening several files. The page reads one small file the timer writes on every run"
+  },
+  {
+   "on": "2026-12-26",
+   "experiment": "",
+   "change": "Every experiment gets a page with a prediction and a decision; views are kept over time",
+   "why": "Before this, 0 of 2 experiments had a prediction, each run overwrote the last view count, and 22 of 84 reviews only said 'lines written by hand'"
+  },
+  {
+   "on": "2026-12-26",
+   "experiment": "e001",
+   "change": "The first video has the old voice spacing",
+   "why": "It posted before the 25 December fix, so it has a 0.21s pause mid-sentence that the other 11 don't. Posts now record the app version"
+  },
+  {
+   "on": "2026-12-26",
+   "experiment": "e001",
+   "change": "Early views, from before the app kept every reading",
+   "why": "Animals You Don't Want On Your Flight: 278 at 2.1h, 749 at 20.5h. The Goose Who Bought A Lake: 126 at 2.5h, 151 at 3.0h. Read from the saved versions of log.json"
+  },
+  {
+   "on": "2026-12-26",
+   "experiment": "e002",
+   "change": "Test 2 queued: story titles or list titles",
+   "why": "10 rankings came from the reserve with new titles, 2 are new from lines the app wrote. The reserve is down to 18 of 28 and needs refilling"
+  },
+  {
+   "on": "2026-12-26",
+   "experiment": "",
+   "change": "A clock that restarts itself starts the posts",
+   "why": "GitHub's schedule started nothing between 03:03 and 18:25 UTC, with 14:17 and two hourly tries due"
+  }
+ ]
+}

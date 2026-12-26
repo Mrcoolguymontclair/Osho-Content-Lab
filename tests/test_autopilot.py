@@ -485,5 +485,19 @@ def test_sessions_and_pages_are_written(channel):
     with pytest.raises(StudioError, match="did"):
         autopilot.session(channel, "", 5)
     autopilot.session(channel, "Made videos", 25)
-    assert set(pages.build(channel)) == {"LOG.md", "experiments/e1.md"}
+    assert set(pages.build(channel)) == {"LOG.md", "status.json", "experiments/e1.md"}
     assert "| 25 | Made videos |" in (channel.folder / "LOG.md").read_text()
+
+
+def test_the_dashboard_says_when_the_next_post_can_go(channel, clock):
+    def soonest():
+        return json.loads(json.dumps(pages.status(channel)))["next_post"]
+    assert soonest() == ""  # nothing queued
+    queued(channel, "e1-01-1-a", "e1", "a")
+    assert soonest() == "2027-01-04T14:17+00:00"
+    channel.log["posted"] = [{"id": f"p{h}", "experiment": "", "arm": "", "title": "T", "video_id": "v",
+                              "at": START.replace(hour=h).isoformat()} for h in (13, 16, 19, 22)]
+    clock["now"] = START.replace(hour=22, minute=30)
+    assert soonest() == "2027-01-05T13:00+00:00"  # four are up, so tomorrow
+    channel.plan["status"] = "paused"
+    assert soonest() == ""

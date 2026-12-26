@@ -209,6 +209,12 @@
       "experiment": "",
       "change": "Every experiment gets a page with a prediction and a decision; views are kept over time",
       "why": "Before this, 0 of 2 experiments had a prediction, each run overwrote the last view count, and 22 of 84 reviews only said 'lines written by hand'"
+    },
+    {
+      "on": "2026-12-26",
+      "experiment": "",
+      "change": "A live dashboard shows what's going on",
+      "why": "Seeing the channel's state meant opening several files. The page reads one small file the timer writes on every run"
     }
   ]
 }

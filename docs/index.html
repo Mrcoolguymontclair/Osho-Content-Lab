@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>RankRiot live</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e0e10;--panel:#19191d;--line:#303037;--ink:#f6f5f1;--soft:#b2b0ab;--gold:#ffd60a;--bad:#ff6b57}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+main,header>div{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:24px;margin-bottom:14px}p{margin:0}
+a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{background:var(--gold);color:#0e0e10}header>div{padding-block:26px;display:flex;flex-wrap:wrap;gap:10px 40px;align-items:end;justify-content:space-between}
+#state{font-weight:700;max-width:44ch}#state.bad{background:#0e0e10;color:var(--gold);padding:10px 14px}
+main{padding-block:32px 56px;display:grid;gap:44px}
+.top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.big{font-size:clamp(32px,4.6vw,50px);color:var(--gold)}.soft{color:var(--soft);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
+.vid{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.vid img,.vid .no{grid-row:span 2;width:54px;height:76px;object-fit:cover;background:var(--panel)}
+.vid b{font-size:20px}.bar{grid-column:2/4;height:10px;background:var(--panel)}.bar i{display:block;height:100%;background:var(--gold)}
+.vid svg{grid-column:2/4;width:100%;height:54px}
+.test{background:var(--panel);padding:18px;margin-bottom:14px}.test h3{margin:0 0 6px;font-size:17px;line-height:1.35}
+.dots{display:flex;gap:4px;margin:12px 0}.dots i{flex:1;height:10px;background:var(--line)}.dots .on{background:var(--gold)}
+ol,ul{margin:0;padding:0;list-style:none}li{padding:10px 0;border-top:1px solid var(--line)}
+li.next{color:var(--gold);font-weight:700}footer{color:var(--soft);font-size:14px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><div><h1>RankRiot</h1><p id="state" role="status">Loading the latest numbers…</p></div></header>
+<main id="page" hidden>
+<section class="top" id="top"></section>
+<div class="two"><section><h2>Videos</h2><div id="videos"></div></section>
+<section><h2>Tests</h2><div id="tests"></div></section></div>
+<div class="two"><section><h2>Up next</h2><ol id="queue"></ol></section>
+<section><h2>What changed in the app</h2><ul id="changes"></ul></section></div>
+<section><h2>Last run</h2><ul id="said"></ul></section>
+<footer>Views are read by the timer about once an hour while it posts. This page checks for new numbers every 5 minutes.
+<a href="https://github.com/mrcoolguymontclair/osho-content-lab/blob/main/channels/rankriot/LOG.md">Full log</a></footer>
+</main>
+<script>{
+const URL_="https://raw.githubusercontent.com/mrcoolguymontclair/osho-content-lab/main/channels/rankriot/status.json";
+const $=id=>document.getElementById(id), num=n=>Number(n||0).toLocaleString();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const hours=(a,b=Date.now())=>(b-new Date(a))/36e5;
+const ago=t=>{const h=hours(t);return h<1?Math.max(0,Math.round(h*60))+" min ago":h<48?Math.round(h)+"h ago":Math.round(h/24)+" days ago"};
+const clock=t=>new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const day=t=>new Date(t).toDateString()===new Date().toDateString()?"":new Date(t).toLocaleDateString([],{weekday:"short"})+" ";
+const byUtcDay=t=>new Date(t).toISOString().slice(0,10);
+
+// The timer rests overnight in the US, so only its working hours count as late
+function late(d){const n=new Date();return hours(d.last_run)>2.5&&n.getUTCHours()>=d.first_hour+2}
+function state(d){
+  if(d.problem)return[1,"Posting stopped: "+d.problem];
+  if(d.status!=="running")return[1,"Posting is paused"];
+  if(d.last_error)return[1,"The last run failed: "+d.last_error];
+  if(late(d))return[1,"The timer is late. It last ran "+ago(d.last_run)];
+  if(!d.queue.length)return[1,"Nothing left to post"];
+  return[0,"Running normally. Checked YouTube "+ago(d.last_run)];
+}
+function curve(p){ // views by age, once there are enough readings to show a shape
+  const pts=Object.entries(p.views||{}).map(([t,v])=>[hours(p.at,new Date(t)),v]).sort((a,b)=>a[0]-b[0]);
+  if(pts.length<3)return"";
+  const all=[[0,0],...pts],w=all.at(-1)[0],h=Math.max(1,...all.map(q=>q[1]));
+  return`<svg viewBox="0 0 100 50" preserveAspectRatio="none" role="img" aria-label="Views over time"><polyline fill="none" stroke="#ffd60a" stroke-width="2" vector-effect="non-scaling-stroke" points="${all.map(q=>`${(q[0]/w*100).toFixed(2)},${(48-q[1]/h*46).toFixed(2)}`).join(" ")}"/></svg>`;
+}
+function draw(d){
+  const [bad,text]=state(d);$("state").textContent=text;$("state").className=bad?"bad":"";
+  const today=d.posts.filter(p=>byUtcDay(p.at)===byUtcDay(Date.now())).length;
+  const soon=d.next_post&&new Date(d.next_post)>Date.now();
+  const tests=d.queue.filter(q=>q.experiment).length;
+  $("top").innerHTML=[
+    [num(d.posts.reduce((s,p)=>s+(p.views_now||0),0)),"views on "+d.posts.length+" new videos"],
+    [`${today} of ${d.posts_a_day}`,"posted today (UTC day)"],
+    [!d.next_post?"None":soon?day(d.next_post)+clock(d.next_post):"Any time","next post, your time. Up to an hour later"],
+    [d.queue.length,`videos ready: ${tests} for tests, ${d.queue.length-tests} spare`]
+  ].map(([n,l])=>`<div><p class="big">${esc(n)}</p><p class="soft">${esc(l)}</p></div>`).join("");
+  const most=Math.max(1,...d.posts.map(p=>p.views_now||0));
+  $("videos").innerHTML=d.posts.slice().reverse().slice(0,12).map(p=>{
+    const s=p.stats,id=encodeURIComponent(p.video_id);
+    const more=s&&s.views?` · ${Math.round(s.engagedViews/s.views*100)}% stayed · ${Math.round(s.averageViewPercentage||0)}% watched`:"";
+    return`<div class="vid"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">
+    <div><a href="https://youtube.com/shorts/${id}">${esc(p.title)}</a><p class="soft">${ago(p.at)}${p.experiment?` · test ${+p.experiment.slice(1)}, side ${esc(p.arm.toUpperCase())}`:""}${more}</p></div>
+    <b>${p.views_now==null?"–":num(p.views_now)}</b>${curve(p)||`<div class="bar"><i style="width:${(p.views_now||0)/most*100}%"></i></div>`}</div>`}).join("")||"<p>Nothing posted yet.</p>";
+  document.querySelectorAll(".vid img").forEach(i=>i.onerror=()=>{const n=document.createElement("span");n.className="no";i.replaceWith(n)});
+  $("tests").innerHTML=d.experiments.slice().reverse().sort((a,b)=>(b.posted>0&&b.to_post>0)-(a.posted>0&&a.to_post>0)).map(e=>`<div class="test"><h3>${esc(e.question)}</h3>
+    <p class="soft">A: ${esc(e.a)}<br>B: ${esc(e.b)}</p>
+    <div class="dots" aria-hidden="true">${Array.from({length:e.posted+e.to_post},(_,i)=>`<i class="${i<e.posted?"on":""}"></i>`).join("")}</div>
+    <p><b>${esc(e.status)}</b></p>${e.learned?`<p>${esc(e.learned)}</p>`:e.prediction?`<p class="soft">My guess: ${esc(e.prediction)}</p>`:""}</div>`).join("");
+  $("queue").innerHTML=d.queue.slice(0,8).map((q,i)=>`<li class="${i?"":"next"}">${esc(q.title)}</li>`).join("")+(d.queue.length>8?`<li class="soft">and ${d.queue.length-8} more</li>`:"");
+  $("changes").innerHTML=d.changes.map(c=>`<li>${esc(c.change)}<p class="soft">${esc(c.why)}</p></li>`).join("");
+  $("said").innerHTML=d.said.map(s=>`<li>${esc(s)}</li>`).join("");
+  $("page").hidden=false;
+}
+let last=null;
+async function load(){
+  try{const r=await fetch(URL_+"?t="+Math.floor(Date.now()/3e5));if(!r.ok)throw Error(r.status);last=await r.json();draw(last)}
+  catch(e){if(last)draw(last);$("state").textContent="Couldn't get new numbers from GitHub. "+(last?"These are from "+ago(last.last_run)+".":"Try again in a few minutes.");$("state").className="bad"}
+}
+load();setInterval(load,3e5);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+}</script></body></html>

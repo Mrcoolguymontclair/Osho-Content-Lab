@@ -1,10 +1,11 @@
 """The channel's records as pages to read on GitHub, built from the data files.
 
-LOG.md is the front page and experiments/ has one page per experiment. Only the timer commits
-them, so they never clash with other work.
+LOG.md is the front page, experiments/ has one page per experiment, and status.json feeds the live
+dashboard in docs/. Only the timer commits them, so they never clash with other work.
 """
 from __future__ import annotations
 
+import json
 import statistics
 from collections import Counter
 from datetime import datetime, timedelta
@@ -194,10 +195,33 @@ def logbook(channel: Channel) -> str:
     return "\n".join(lines)
 
 
+def status(channel: Channel) -> dict:
+    """Everything docs/index.html shows. It is public, like the rest of the repository."""
+    posted, queue = channel.log["posted"], channel.queue()
+    changes = publish._read(channel.folder / "changes.json").get("changes", [])
+    soonest = autopilot.next_post(channel) if queue else None
+    return {
+        "name": channel.plan["name"], "status": channel.plan["status"], "problem": channel.problem,
+        "last_error": channel.log.get("last_error", ""), "last_run": channel.log.get("last_run", ""),
+        "said": channel.log.get("said", []), "first_hour": autopilot.FIRST_HOUR,
+        "posts_a_day": autopilot.POSTS_A_DAY, "next_post": soonest.isoformat(timespec="minutes") if soonest else "",
+        "posts": [{k: p.get(k) for k in ("title", "video_id", "experiment", "arm", "at", "views_now", "views", "stats")}
+                  for p in posted],
+        "queue": [{k: e.get(k, "") for k in ("title", "experiment", "arm")} for e in queue],
+        "experiments": [{
+            "id": name, "question": d["question"], "a": d["a"], "b": d["b"], "status": _status(channel, name),
+            "posted": sum(p["experiment"] == name for p in posted),
+            "to_post": sum(e.get("experiment") == name for e in queue),
+            "prediction": d.get("predicted", {}).get("what", ""),
+            "learned": d.get("decided", {}).get("learned", "")} for name, d in channel.plan["experiments"].items()],
+        "changes": changes[-6:][::-1]}
+
+
 def build(channel: Channel) -> list[str]:
     folder = channel.folder / "experiments"
     folder.mkdir(exist_ok=True)
     made = {channel.folder / "LOG.md": logbook(channel),
+            channel.folder / "status.json": json.dumps(status(channel), indent=1, ensure_ascii=False) + "\n",
             **{folder / f"{name}.md": experiment_page(channel, name) for name in channel.plan["experiments"]}}
     for path, text in made.items():
         path.write_text(text, encoding="utf-8")
