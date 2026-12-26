@@ -3,15 +3,16 @@
  "status": "running",
  "problem": "",
  "last_error": "",
- "last_run": "2026-12-26T21:25:57+00:00",
+ "last_run": "2026-12-26T22:22:21+00:00",
  "said": [
   "Connected to RankRiot",
   "Measured 0 videos",
-  "Not posting: the last post was too recent"
+  "Posted Worst Getaway Drivers, Ranked: https://youtube.com/shorts/Ue4oWBvipT4",
+  "Set the cover of Worst Getaway Drivers, Ranked"
  ],
  "first_hour": 13,
  "posts_a_day": 4,
- "next_post": "2026-12-26T22:10+00:00",
+ "next_post": "2026-12-27T13:07+00:00",
  "posts": [
   {
    "title": "Animals You Don't Want On Your Flight",
@@ -19,11 +20,12 @@
    "experiment": "e001",
    "arm": "a",
    "at": "2026-12-25T19:52:19+00:00",
-   "views_now": 807,
+   "views_now": 795,
    "views": {
     "2026-12-26T20:38+00:00": 807,
     "2026-12-26T20:51+00:00": 807,
-    "2026-12-26T21:25+00:00": 807
+    "2026-12-26T21:25+00:00": 807,
+    "2026-12-26T22:21+00:00": 795
    },
    "stats": null
   },
@@ -37,7 +39,8 @@
    "views": {
     "2026-12-26T20:38+00:00": 188,
     "2026-12-26T20:51+00:00": 188,
-    "2026-12-26T21:25+00:00": 188
+    "2026-12-26T21:25+00:00": 188,
+    "2026-12-26T22:21+00:00": 188
    },
    "stats": null
   },
@@ -47,21 +50,27 @@
    "experiment": "e001",
    "arm": "b",
    "at": "2026-12-26T19:25:00+00:00",
-   "views_now": 393,
+   "views_now": 583,
    "views": {
     "2026-12-26T20:38+00:00": 224,
     "2026-12-26T20:51+00:00": 257,
-    "2026-12-26T21:25+00:00": 393
+    "2026-12-26T21:25+00:00": 393,
+    "2026-12-26T22:21+00:00": 583
    },
+   "stats": null
+  },
+  {
+   "title": "Worst Getaway Drivers, Ranked",
+   "video_id": "Ue4oWBvipT4",
+   "experiment": "e001",
+   "arm": "a",
+   "at": "2026-12-26T22:21:45+00:00",
+   "views_now": null,
+   "views": null,
    "stats": null
   }
  ],
  "queue": [
-  {
-   "title": "Worst Getaway Drivers, Ranked",
-   "experiment": "e001",
-   "arm": "a"
-  },
   {
    "title": "Never Invite These Animals To A Wedding",
    "experiment": "e001",
@@ -259,9 +268,9 @@
    "question": "Do joke rankings or animal monologues keep people watching?",
    "a": "joke ranking",
    "b": "animal monologue",
-   "status": "3 of 12 posted",
-   "posted": 3,
-   "to_post": 9,
+   "status": "4 of 12 posted",
+   "posted": 4,
+   "to_post": 8,
    "prediction": "Rankings (A) win. Their first joke starts 0.8 seconds in, while a monologue has to set up its character first, so more people should stay past the first seconds. Moderately sure.",
    "learned": ""
   },

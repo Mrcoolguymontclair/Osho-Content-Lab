@@ -6,23 +6,23 @@ Built by the timer from the JSON files. Don't edit it by hand.
 
 | Measure | Number |
 |---|---|
-| Posted | 3 |
-| Views so far | 1388 |
-| Waiting to post | 21 |
+| Posted | 4 |
+| Views so far | 1566 |
+| Waiting to post | 20 |
 | In reserve | 18 |
 | Videos reviewed | 84 |
 | Approved | 68 |
 | Approved without edits | 0 |
 | Rejected | 16 |
 | Rejected after passing every check | 0 of 0 (counted from 2026-12-26) |
-| Work per posted video | 12 minutes (25 minutes, 2 videos) |
+| Work per posted video | 8 minutes (25 minutes, 3 videos) |
 | Median render time | 62s |
 
 ## Experiments
 
 | Test | Question | Status | Learned | App change |
 |---|---|---|---|---|
-| [e001](experiments/e001.md) | Do joke rankings or animal monologues keep people watching? | 3 of 12 posted |  |  |
+| [e001](experiments/e001.md) | Do joke rankings or animal monologues keep people watching? | 4 of 12 posted |  |  |
 | [e002](experiments/e002.md) | Do story titles or list titles keep people watching? | 0 of 12 posted |  |  |
 
 ## What the app got wrong
