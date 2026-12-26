@@ -175,7 +175,8 @@ countdowns a day (100 requests per model).
 to post) and `log.json` (what was posted, and its stats). `reviews.json` records why
 videos were rejected or edited, and `changes.json` every app change with the evidence for it.
 `LOG.md` puts all of it in one readable page with the numbers. `autopilot.py` works on them, and
-`.github/workflows/autopilot.yml` runs it four times a day.
+`.github/workflows/autopilot.yml` tries every hour from 13:17 to 23:17 UTC and posts at most four a day,
+at least 2h45m apart. GitHub often starts it hours late. **Run workflow** on its Actions page does the same by hand.
 
 ```bash
 python make_video.py --format monologue "pigeon"        # make it, then watch it
