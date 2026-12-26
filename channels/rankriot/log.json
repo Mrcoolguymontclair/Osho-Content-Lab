@@ -13,10 +13,10 @@
     }
   ],
   "channel_id": "UCyWA0sixFPP21cJ06uw3KLg",
-  "last_run": "2026-12-26T03:04:00+00:00",
+  "last_run": "2026-12-26T08:23:27+00:00",
   "said": [
     "Connected to RankRiot",
-    "Couldn't list the old videos. HTTP 403: The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>."
+    "Set 51 of 51 old videos to private"
   ],
   "hidden": [
     {
@@ -1397,8 +1397,357 @@
       "published": "2026-01-07T16:52:02Z",
       "was": "public",
       "views": 4
+    },
+    {
+      "video_id": "H6Ddol2R6ts",
+      "title": "Ranking Most Amazing Water Slides",
+      "published": "2026-01-07T16:42:02Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "YM8iu-0JLeY",
+      "title": "Ranking Most Amazing Water Slides",
+      "published": "2026-01-07T16:31:53Z",
+      "was": "public",
+      "views": 2
+    },
+    {
+      "video_id": "Fi_HtmyVOL4",
+      "title": "Ranking Video",
+      "published": "2026-01-07T16:22:13Z",
+      "was": "public",
+      "views": 2
+    },
+    {
+      "video_id": "uSZdxRnCxvQ",
+      "title": "Ranking Video",
+      "published": "2026-01-07T16:16:07Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "YaUQgNPpfd4",
+      "title": "Ranking Video",
+      "published": "2026-01-07T16:13:07Z",
+      "was": "public",
+      "views": 53
+    },
+    {
+      "video_id": "d1zrqVRW7Ds",
+      "title": "Ranking Video",
+      "published": "2026-01-07T01:32:22Z",
+      "was": "public",
+      "views": 30
+    },
+    {
+      "video_id": "1zeEOGp9paE",
+      "title": "TOP 10 MOST EXTREME MOUNTAIN FORMATIONS ON EARTH RANKED!",
+      "published": "2026-01-06T15:46:05Z",
+      "was": "public",
+      "views": 23
+    },
+    {
+      "video_id": "gYeBF4n_djg",
+      "title": "TOP 10 MOST EXTREME UNDERWATER CAVERNS ON EARTH RANKED!",
+      "published": "2026-01-06T15:12:12Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "-JZdgcQSnzA",
+      "title": "TOP 10 MOST EXTREME GEYSERS ON EARTH RANKED!",
+      "published": "2026-01-06T14:52:52Z",
+      "was": "public",
+      "views": 4
+    },
+    {
+      "video_id": "vC8RSEbSiB4",
+      "title": "TOP 10 MOST EXTREME AND REMOTE MOUNTAIN PEAKS ON EARTH RANKED!",
+      "published": "2026-01-06T14:40:15Z",
+      "was": "public",
+      "views": 3
+    },
+    {
+      "video_id": "myvH_zPNKDQ",
+      "title": "TOP 10 MOST EXTREME UNDERWATER CAVERNS ON THE PLANET RANKED!",
+      "published": "2026-01-06T14:35:24Z",
+      "was": "public",
+      "views": 2
+    },
+    {
+      "video_id": "0F3ciXl1ZiQ",
+      "title": "TOP 10 MOST EXTREME NATURAL WONDERS ON EARTH RANKED!",
+      "published": "2026-01-06T14:24:51Z",
+      "was": "public",
+      "views": 263
+    },
+    {
+      "video_id": "KG9kVVhBFKE",
+      "title": "TOP 10 MOST EXTREME NATURAL WONDERS ON EARTH RANKED!",
+      "published": "2026-01-06T14:19:26Z",
+      "was": "public",
+      "views": 61
+    },
+    {
+      "video_id": "_4611awbERI",
+      "title": "TOP 10 MOST EXTREME GEOTHERMAL WONDERS ON EARTH RANKED!",
+      "published": "2026-01-06T14:14:31Z",
+      "was": "public",
+      "views": 190
+    },
+    {
+      "video_id": "-sbVFx5kGDU",
+      "title": "TOP 10 MOST AWE-INSPIRING NATURAL WONDERS ON EARTH RANKED!",
+      "published": "2026-01-05T23:43:19Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "RpUhi5iDXXM",
+      "title": "TOP 10 MOST EXTREME NATURAL WONDERS ON EARTH RANKED!",
+      "published": "2026-01-05T23:38:09Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "FW5WEbjdJeg",
+      "title": "TOP 10 MOST ISOLATED ISLANDS ON EARTH RANKED!",
+      "published": "2026-01-05T23:33:14Z",
+      "was": "public",
+      "views": 6
+    },
+    {
+      "video_id": "zxW3RosqnOM",
+      "title": "TOP 10 MOST BIZARRE NATURAL WONDERS ON EARTH RANKED!",
+      "published": "2026-01-05T23:28:03Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "NUEXI8nppGA",
+      "title": "TOP 10 MOST EXTREME NATURAL WONDERS ON EARTH RANKED!",
+      "published": "2026-01-05T23:22:55Z",
+      "was": "public",
+      "views": 0
+    },
+    {
+      "video_id": "4Y8SxhS75ck",
+      "title": "TOP 10 MOST EXTREME NATURAL WONDERS ON EARTH RANKED!",
+      "published": "2026-01-05T23:18:55Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "Y-3BjFn92tk",
+      "title": "TOP 10 MOST ISOLATED ISLANDS ON EARTH RANKED!",
+      "published": "2026-01-05T23:13:30Z",
+      "was": "public",
+      "views": 2
+    },
+    {
+      "video_id": "bBhsY6iGL5Q",
+      "title": "TOP 10 MOST ISOLATED RESEARCH STATIONS ON EARTH RANKED!",
+      "published": "2026-01-05T23:07:37Z",
+      "was": "public",
+      "views": 124
+    },
+    {
+      "video_id": "M7BBhVFmkvw",
+      "title": "TOP 10 MOST ISOLATED RESEARCH STATIONS ON EARTH RANKED!",
+      "published": "2026-01-05T23:02:36Z",
+      "was": "public",
+      "views": 187
+    },
+    {
+      "video_id": "N4R100yX024",
+      "title": "TOP 10 MOST ISOLATED RESEARCH STATIONS ON EARTH RANKED!",
+      "published": "2026-01-05T22:57:27Z",
+      "was": "public",
+      "views": 57
+    },
+    {
+      "video_id": "kZS03LkjgkQ",
+      "title": "WORST TO BEST: SUPERHERO MOVIE VILLAINS!",
+      "published": "2026-01-04T18:39:08Z",
+      "was": "public",
+      "views": 2
+    },
+    {
+      "video_id": "-yu5PFTJlEQ",
+      "title": "TOP 10 DEADLIEST ROLLER COASTERS RANKED!",
+      "published": "2026-01-04T18:34:14Z",
+      "was": "public",
+      "views": 6
+    },
+    {
+      "video_id": "8Z0-2erjqbg",
+      "title": "TOP 10 DEADLIEST ROADS IN THE WORLD RANKED!",
+      "published": "2026-01-04T18:28:58Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "wi2q36r9Y0Y",
+      "title": "TOP 10 WORST TO BEST THEME PARK ROLLER COASTERS IN THE WORLD!",
+      "published": "2026-01-04T18:23:53Z",
+      "was": "public",
+      "views": 3
+    },
+    {
+      "video_id": "Q2oMmGciJ6M",
+      "title": "TOP 10 DEADLIEST ROLLER COASTERS RANKED!",
+      "published": "2026-01-04T18:18:54Z",
+      "was": "public",
+      "views": 2
+    },
+    {
+      "video_id": "uBZrGA3M56s",
+      "title": "TOP 10 DEADLIEST ROLLER COASTERS RANKED!",
+      "published": "2026-01-04T18:13:43Z",
+      "was": "public",
+      "views": 2
+    },
+    {
+      "video_id": "KFtOwmBXSFY",
+      "title": "WORLD'S MOST EXPENSIVE FOODS RANKED!",
+      "published": "2026-01-04T18:08:35Z",
+      "was": "public",
+      "views": 2
+    },
+    {
+      "video_id": "j1n5z1q6ecY",
+      "title": "TOP 10 DEADLIEST ROLLER COASTERS RANKED!",
+      "published": "2026-01-04T18:03:34Z",
+      "was": "public",
+      "views": 969
+    },
+    {
+      "video_id": "wttRRJX1TqM",
+      "title": "TOP 10 WORST TO BEST SUPERHERO MOVIE VILLAINS!",
+      "published": "2026-01-04T17:58:27Z",
+      "was": "public",
+      "views": 645
+    },
+    {
+      "video_id": "90CkZcHQ-9U",
+      "title": "WORST TO BEST: FAST FOOD FRIES RANKED!",
+      "published": "2026-01-04T17:53:22Z",
+      "was": "public",
+      "views": 147
+    },
+    {
+      "video_id": "Jw7o0c3OcEQ",
+      "title": "TOP 10 Insane Future Techs That ALREADY EXIST! 🤯",
+      "published": "2026-01-03T20:32:02Z",
+      "was": "public",
+      "views": 4
+    },
+    {
+      "video_id": "6Ely33i1IYM",
+      "title": "OCEAN TERRORS EXPOSED 🌊",
+      "published": "2026-01-03T20:29:50Z",
+      "was": "public",
+      "views": 0
+    },
+    {
+      "video_id": "j0YyunN67Nc",
+      "title": "INSANE Ancient Egypt Facts That Sound FAKE! 🤯",
+      "published": "2026-01-03T15:22:41Z",
+      "was": "public",
+      "views": 0
+    },
+    {
+      "video_id": "kDkfACG1u4M",
+      "title": "😱 You Forget 90% of Dreams?!",
+      "published": "2026-01-03T15:20:13Z",
+      "was": "public",
+      "views": 0
+    },
+    {
+      "video_id": "X3qdbjdVUvI",
+      "title": "🚀 Unbelievable Space Secrets",
+      "published": "2026-01-03T15:09:10Z",
+      "was": "public",
+      "views": 3
+    },
+    {
+      "video_id": "NXFUsdbNglE",
+      "title": "🌊 Ocean's Darkest Secrets - Shocking Facts",
+      "published": "2026-01-03T15:04:23Z",
+      "was": "public",
+      "views": 50
+    },
+    {
+      "video_id": "Nlly0Z2sMpU",
+      "title": "🧠 You Won't Believe! #1",
+      "published": "2026-01-03T14:56:24Z",
+      "was": "public",
+      "views": 52
+    },
+    {
+      "video_id": "lsSmj7EcuGc",
+      "title": "CATS ARE ALIENS?! 🐱",
+      "published": "2026-01-03T14:02:37Z",
+      "was": "public",
+      "views": 78
+    },
+    {
+      "video_id": "3VSFkXL2L4g",
+      "title": "Top 10 Random Acts",
+      "published": "2025-12-30T14:43:40Z",
+      "was": "public",
+      "views": 169
+    },
+    {
+      "video_id": "3Rtg7v1F7yA",
+      "title": "Top 10 Weird Events",
+      "published": "2025-12-30T14:40:54Z",
+      "was": "public",
+      "views": 212
+    },
+    {
+      "video_id": "xU7LDp5P8p0",
+      "title": "Top 10 Furry Feline Friends",
+      "published": "2025-12-30T01:49:30Z",
+      "was": "public",
+      "views": 245
+    },
+    {
+      "video_id": "vGp9dS0rG80",
+      "title": "Cute Cats Compilation",
+      "published": "2025-12-29T14:24:32Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "0lNm9Y6TUh8",
+      "title": "Top 10 Superheroes",
+      "published": "2025-12-29T14:14:44Z",
+      "was": "public",
+      "views": 1
+    },
+    {
+      "video_id": "iUtIVkWe6e0",
+      "title": "Top 10 Yankees",
+      "published": "2025-12-29T12:08:37Z",
+      "was": "public",
+      "views": 326
+    },
+    {
+      "video_id": "lW6XKYlxUOY",
+      "title": "Top 10 Cat Moments",
+      "published": "2025-12-29T12:04:37Z",
+      "was": "public",
+      "views": 280
+    },
+    {
+      "video_id": "lbfPkkzfM0M",
+      "title": "Top 10 Games",
+      "published": "2025-12-29T02:14:18Z",
+      "was": "public",
+      "views": 144
     }
   ],
-  "brand": "cca9334f7096",
-  "last_error": "Couldn't check the channel's videos. HTTP 403: The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>."
+  "brand": "cca9334f7096"
 }
