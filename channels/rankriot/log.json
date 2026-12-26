@@ -9,14 +9,26 @@
       "follows": "",
       "at": "2026-12-25T19:52:19+00:00",
       "cover": "2026-12-25T19:52:55+00:00",
-      "views_now": 278
+      "views_now": 749
+    },
+    {
+      "id": "e001-01-2-b",
+      "video_id": "uKPEENjyCIU",
+      "title": "The Goose Who Bought A Lake",
+      "experiment": "e001",
+      "arm": "b",
+      "follows": "",
+      "at": "2026-12-26T16:25:21+00:00",
+      "cover": "2026-12-26T16:25:56+00:00"
     }
   ],
   "channel_id": "UCyWA0sixFPP21cJ06uw3KLg",
-  "last_run": "2026-12-26T08:25:54+00:00",
+  "last_run": "2026-12-26T16:25:56+00:00",
   "said": [
     "Connected to RankRiot",
-    "All 247 old videos are private"
+    "Measured 0 videos",
+    "Posted The Goose Who Bought A Lake: https://youtube.com/shorts/uKPEENjyCIU",
+    "Set the cover of The Goose Who Bought A Lake"
   ],
   "hidden": [
     {
