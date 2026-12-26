@@ -3,10 +3,12 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from studio import autopilot, config, listen, publish
+from studio import autopilot, config, listen, pages, publish
 from studio.config import StudioError
 from studio.script import parse_script
 
+GUESS = {"what": "B, it is faster", "a": "keep x", "b": "use y", "tie": "drop it", "on": "2027-01-03",
+         "already_posted": 0}
 START = datetime(2027, 1, 4, 14, 17, tzinfo=timezone.utc)
 
 
@@ -71,7 +73,7 @@ def channel(clock):
     (folder / "queue").mkdir(parents=True)
     (folder / "plan.json").write_text(json.dumps({
         "name": "RankRiot", "status": "running", "last_session": START.isoformat(),
-        "experiments": {"e1": {"question": "Which?", "a": "x", "b": "y"}}}))
+        "experiments": {"e1": {"question": "Which?", "a": "x", "b": "y", "predicted": GUESS}}}))
     return autopilot.Channel("rankriot")
 
 
@@ -251,8 +253,8 @@ def test_arms_swap_order_so_neither_owns_a_time_slot(channel, monkeypatch):
 
 def test_reviews_are_counted(channel):
     autopilot.judge(channel, approved("a"), "approved")
-    autopilot.judge(channel, approved("b"), "rejected", "crowds")
-    assert "without edits: 1 of 2" in autopilot.summary(channel)
+    autopilot.judge(channel, approved("b"), "rejected", "crowds, not one animal", fault="clip")
+    assert "without edits: 1 of 2" in pages.summary(channel)
 
 
 def test_a_doubted_video_needs_someone_to_vouch_and_say_why(channel):
@@ -272,10 +274,11 @@ def test_the_log_shows_the_numbers_behind_a_result(channel):
         {"id": f"{arm}{i}", "experiment": "e1", "arm": arm, "stats": stats(v), "title": "G",
          "video_id": "v", "at": START.isoformat()}
         for arm, v in (("a", .5), ("b", .75)) for i in range(6)]
-    autopilot.judge(channel, approved("20260101-000000-goose"), "rejected", "crowds")
+    autopilot.judge(channel, approved("20260101-000000-goose"), "rejected", "crowds, not one animal", fault="clip")
     autopilot.note(channel, "Film one animal", "1 of 1 rejected")
-    text = autopilot.logbook(channel)
-    for part in ("**B wins.**", "A 50%, B 75%", "| 100 | 75% | 80% |", "crowds", "Film one animal"):
+    text = pages.logbook(channel) + pages.experiment_page(channel, "e1")
+    for part in ("**B wins.**", "A 50%, B 75%", "| 75% | 80% |", "crowds", "Film one animal",
+                 "B, it is faster", "before its first video", "B wins, needs a decision"):
         assert part in text
     with pytest.raises(StudioError, match="why"):
         autopilot.note(channel, "Something", "")
@@ -285,7 +288,7 @@ def test_an_error_is_saved_in_the_log(channel):
     with pytest.raises(StudioError, match="isn't connected"):
         autopilot.tick(channel)
     assert "isn't connected" in autopilot.Channel("rankriot").log["last_error"]
-    assert "Last error" in autopilot.summary(channel)
+    assert "Last error" in pages.summary(channel)
 
 
 def test_the_channel_is_dressed_once_and_keeps_its_other_settings(channel):
@@ -323,7 +326,7 @@ def test_a_hit_is_found_and_gets_one_post_in_four(channel, clock):
     assert autopilot.hits(channel) == []  # too few videos to know what's usual
     channel.log["posted"].append(post("v5", 50))
     assert [h["id"] for h in autopilot.hits(channel)] == ["big"]
-    assert "Hit:** big" in autopilot.summary(channel)
+    assert "Hit:** big" in pages.summary(channel)
     for name, extra in (("e1-01-1-a", {"experiment": "e1"}), ("hit-001", {"follows": "big"}), ("reserve-001", {})):
         (channel.folder / "queue" / f"{name}.json").write_text(json.dumps({"title": name, **extra}))
     assert [e["id"] for e in channel.queue()] == ["hit-001", "e1-01-1-a", "reserve-001"]
@@ -412,3 +415,75 @@ def test_old_videos_are_listed_then_hidden_and_never_ours(channel):
         ("old1", "public", 7), ("old2", "unlisted", 7)]
     assert "All 2 old videos are private" == autopilot.hide_old(channel, google)
     assert autopilot.hide_old(channel, google) == ""
+
+
+def test_edits_and_rejections_must_say_what_was_wrong(channel):
+    folder = approved("a")
+    for kind in ({"edited": True}, {"edited": True, "fault": "joke", "why": "by hand"}, {"why": "one two three four"}):
+        with pytest.raises(StudioError, match="got wrong"):
+            autopilot.judge(channel, folder, "approved" if "edited" in kind else "rejected", **kind)
+    autopilot.judge(channel, folder, "approved", "two jokes had no ending", edited=True, fault="joke")
+    assert "| joke | 1 |" in pages.logbook(channel)
+
+
+def test_an_experiment_needs_a_prediction_which_then_stays(channel, monkeypatch):
+    monkeypatch.setattr(listen, "problems", lambda *a: [])
+    channel.plan["experiments"]["e002"] = {"question": "Q?", "a": "x", "b": "y"}
+    with pytest.raises(StudioError, match="what you expect"):
+        autopilot.add(channel, approved("a"), "e002", "a")
+    with pytest.raises(StudioError, match="needs"):
+        autopilot.experiment(channel, "e002", "A", "x", "y", "")
+    channel.log["posted"] = [{"id": "e002-01-1-a", "experiment": "e002", "arm": "a", "title": "T", "video_id": "v",
+                              "at": START.isoformat()}]
+    autopilot.experiment(channel, "e002", "A", "x", "y", "z")
+    assert "after 1 of its videos" in pages.experiment_page(channel, "e002")
+    with pytest.raises(StudioError, match="fixed"):
+        autopilot.experiment(channel, "e002", "B", "x", "y", "z")
+
+
+def test_a_finished_experiment_must_be_decided_before_the_next(channel, monkeypatch):
+    monkeypatch.setattr(listen, "problems", lambda *a: [])
+    with pytest.raises(StudioError, match="running"):
+        autopilot.decide(channel, "e1", "l", "c", "e002")
+    channel.log["posted"] = [
+        {"id": f"{arm}{i}", "experiment": "e1", "arm": arm, "stats": stats(v), "title": "G", "video_id": "v",
+         "at": START.isoformat()} for arm, v in (("a", .5), ("b", .75)) for i in range(6)]
+    autopilot.experiment(channel, "e002", "A", "x", "y", "z", "Q?", "x", "y")
+    with pytest.raises(StudioError, match="has a result"):
+        autopilot.add(channel, approved("a"), "e002", "a")
+    with pytest.raises(StudioError, match="learned"):
+        autopilot.decide(channel, "e1", "", "c", "e002")
+    autopilot.decide(channel, "e1", "Speed wins", "Faster cuts", "e002", "abcdef1")
+    assert autopilot.add(channel, config.OUTPUT_DIR / "a", "e002", "a") == "e002-01-1-a"
+    page = pages.experiment_page(autopilot.Channel("rankriot"), "e1")
+    assert "Speed wins" in page and "[Q?](e002.md)" in page and "/commit/abcdef1" in page
+
+
+def test_views_are_kept_over_time(channel, clock):
+    google = Google()
+    google.videos["v"] = {"status": {"privacyStatus": "public"}, "statistics": {}}
+    post = {"id": "e1-01-1-a", "experiment": "e1", "arm": "a", "title": "G", "video_id": "v", "at": START.isoformat()}
+    channel.log["posted"] = [post]
+    for hour in range(1, 24 * 6):
+        clock["now"] = START + timedelta(hours=hour)
+        google.videos["v"]["statistics"]["viewCount"] = str(hour * 10)
+        autopilot.health(channel, google)
+    assert "| 10 (1.0h) | 240 (24.0h) | 480 (48.0h) | 1430 |" in pages.experiment_page(channel, "e1")
+    assert len(post["views"]) < 80  # hourly for 3 days, then daily
+    late = {**post, "views": {}}
+    assert pages.views_at(late, 1, 0.5, 3) == "not read"
+
+
+def test_a_post_remembers_the_app_that_made_it(channel, posting):
+    queued(channel, "e1-01-1-a", "e1", "a")
+    autopilot.post_next(channel, Google(), voice=1, footage=1)
+    app = channel.log["posted"][0]["app"]
+    assert len(app["commit"]) == 40 and f"[{app['version']}]" in pages.experiment_page(channel, "e1")
+
+
+def test_sessions_and_pages_are_written(channel):
+    with pytest.raises(StudioError, match="did"):
+        autopilot.session(channel, "", 5)
+    autopilot.session(channel, "Made videos", 25)
+    assert set(pages.build(channel)) == {"LOG.md", "experiments/e1.md"}
+    assert "| 25 | Made videos |" in (channel.folder / "LOG.md").read_text()

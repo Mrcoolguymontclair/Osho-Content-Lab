@@ -191,6 +191,24 @@
       "experiment": "e002",
       "change": "Test 2 queued: story titles or list titles",
       "why": "10 rankings came from the reserve with new titles, 2 are new from lines the app wrote. The reserve is down to 18 of 28 and needs refilling"
+    },
+    {
+      "on": "2026-12-26",
+      "experiment": "e001",
+      "change": "Early views, from before the app kept every reading",
+      "why": "Animals You Don't Want On Your Flight: 278 at 2.1h, 749 at 20.5h. The Goose Who Bought A Lake: 126 at 2.5h, 151 at 3.0h. Read from the saved versions of log.json"
+    },
+    {
+      "on": "2026-12-26",
+      "experiment": "e001",
+      "change": "The first video has the old voice spacing",
+      "why": "It posted before the 25 December fix, so it has a 0.21s pause mid-sentence that the other 11 don't. Posts now record the app version"
+    },
+    {
+      "on": "2026-12-26",
+      "experiment": "",
+      "change": "Every experiment gets a page with a prediction and a decision; views are kept over time",
+      "why": "Before this, 0 of 2 experiments had a prediction, each run overwrote the last view count, and 22 of 84 reviews only said 'lines written by hand'"
     }
   ]
 }

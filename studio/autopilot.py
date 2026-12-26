@@ -10,7 +10,9 @@ import hashlib
 import itertools
 import json
 import logging
+import re
 import statistics
+import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -40,6 +42,8 @@ MIN_VIEWS, MIN_VIDEOS = 50, 4
 MIN_GAIN, MAX_LUCK = 1.10, 0.10
 VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos"
 PLAYLIST_URL = "https://www.googleapis.com/youtube/v3/playlistItems"
+FAULTS = ("joke", "clip", "title", "ending", "voice", "other")
+HOURLY_VIEWS = timedelta(days=3)  # keep every reading this long, then one a day
 THUMBNAIL_URL = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
 BANNER_URL = "https://www.googleapis.com/upload/youtube/v3/channelBanners/insert"
 REPORTS_URL = "https://youtubeanalytics.googleapis.com/v2/reports"
@@ -137,6 +141,11 @@ def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "", fol
         raise StudioError("Countdowns can't be queued yet: their fact check isn't carried along")
     if experiment and (experiment not in channel.plan["experiments"] or arm not in ("a", "b")):
         raise StudioError("Name an experiment from plan.json, and arm a or b")
+    if experiment and not channel.plan["experiments"][experiment].get("predicted"):
+        raise StudioError(f"Say what you expect from {experiment} first, with `experiment {experiment}`")
+    undecided = [n for n in channel.plan["experiments"] if needs_decision(channel, n)]
+    if experiment and undecided:
+        raise StudioError(f"{undecided[0]} has a result. Record what it taught with `decide {undecided[0]}` first")
     titles = [publish._plain(e["title"]) for e in channel.queue() + channel.log["posted"]]
     if publish._plain(item.review.title) in titles:
         raise StudioError(f"There's already a video called '{item.review.title}'")
@@ -176,9 +185,12 @@ def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "", fol
 
 
 def judge(channel: Channel, folder: Path, status: str, why: str = "", edited: bool = False,
-          vouched: bool = False) -> None:
+          vouched: bool = False, fault: str = "") -> None:
     """Approve or reject a video and remember why, so the commonest fault gets fixed first."""
     item = publish.load(folder)
+    if (edited or status == publish.REJECTED) and (fault not in FAULTS or len(why.split()) < 4):
+        raise StudioError(f"Say what the app got wrong: --fault ({', '.join(FAULTS)}) and --why, "
+                          "in at least four words")
     if vouched and not why:
         raise StudioError("Say --why the doubts are wrong")
     item.review.vouched = item.review.vouched or vouched
@@ -187,7 +199,8 @@ def judge(channel: Channel, folder: Path, status: str, why: str = "", edited: bo
     kept = [r for r in publish._read(path).get("reviews", []) if r["video"] != folder.name]
     publish._write(path, {"reviews": kept + [{
         "video": folder.name, "format": item.manifest.get("format", "ranking"), "verdict": status,
-        "edited": edited, "vouched": vouched, "why": why, "seconds": item.manifest.get("seconds"),
+        "edited": edited, "vouched": vouched, "why": why, "fault": fault,
+        "flagged": bool(item.manifest.get("problems")), "seconds": item.manifest.get("seconds"),
         "render_seconds": item.manifest.get("render_seconds"), "on": now().date().isoformat()}]})
 
 
@@ -199,6 +212,57 @@ def note(channel: Channel, change: str, why: str, experiment: str = "") -> None:
     entries = publish._read(path).get("changes", [])
     publish._write(path, {"changes": entries + [{
         "on": now().date().isoformat(), "experiment": experiment, "change": change, "why": why}]})
+
+
+def experiment(channel: Channel, name: str, predict: str, if_a: str, if_b: str, if_tie: str,
+               question: str = "", a: str = "", b: str = "") -> None:
+    """Start an experiment, or add the prediction to one. Fixed once its first video is up."""
+    if not re.fullmatch(r"e\d{3}", name):
+        raise StudioError("Name experiments e001, e002, ...")
+    known = channel.plan["experiments"].get(name, {})
+    entry = {"question": question or known.get("question"), "a": a or known.get("a"), "b": b or known.get("b")}
+    if not all([*entry.values(), predict, if_a, if_b, if_tie]):
+        raise StudioError("An experiment needs --question, --a, --b, --predict, --if-a, --if-b and --if-tie")
+    posted = sum(p["experiment"] == name for p in channel.log["posted"])
+    changed = any(known.get(k) != v for k, v in entry.items())
+    if posted and (known.get("predicted") or changed):
+        raise StudioError(f"{name} already has {posted} videos up, so its question and prediction are fixed")
+    entry["predicted"] = {"what": predict, "a": if_a, "b": if_b, "tie": if_tie,
+                          "on": now().date().isoformat(), "already_posted": posted}
+    channel.plan["experiments"][name] = entry
+    channel.save_plan()
+
+
+def needs_decision(channel: Channel, name: str) -> bool:
+    return not channel.plan["experiments"][name].get("decided") and compare(channel, name)["result"] != "running"
+
+
+def decide(channel: Channel, name: str, learned: str, change: str, following: str, commit: str = "") -> None:
+    """Close an experiment: what it taught, what changed in the app, and the next question."""
+    if name not in channel.plan["experiments"]:
+        raise StudioError(f"There's no experiment {name}")
+    outcome = compare(channel, name)
+    if outcome["result"] == "running":
+        raise StudioError(f"{name} is still running")
+    if not learned or not change or not following:
+        raise StudioError("Say what it --learned, what to --change in the app, and what's --next")
+    if commit and not re.fullmatch(r"[0-9a-f]{7,40}", commit):
+        raise StudioError("--commit is the id of the commit that changed the app")
+    channel.plan["experiments"][name]["decided"] = {
+        "result": outcome["result"], "learned": learned, "change": change, "next": following,
+        "commit": commit, "on": now().date().isoformat()}
+    channel.save_plan()
+
+
+def session(channel: Channel, did: str, minutes: int) -> None:
+    """Record a work session. Also tells the timer someone is still looking after the channel."""
+    if not did or minutes < 1:
+        raise StudioError("Say what you --did, and how many --minutes it took")
+    path = channel.folder / "sessions.json"
+    publish._write(path, {"sessions": publish._read(path).get("sessions", []) + [{
+        "on": now().isoformat(timespec="minutes"), "minutes": minutes, "did": did}]})
+    channel.plan["last_session"] = now().isoformat(timespec="seconds")
+    channel.save_plan()
 
 
 # ---- posting ----
@@ -262,6 +326,18 @@ def rehearse(channel: Channel) -> str:
     return f"Made {render(queue[0]).video} and its cover ({size // 1000} KB), not posted"
 
 
+def app_version() -> dict:
+    """Which app made a video: a fingerprint of studio/, and a commit to see it in."""
+    def git(*words: str) -> str:
+        done = subprocess.run(["git", *words], cwd=config.ROOT, capture_output=True, text=True)
+        return done.stdout.strip() if done.returncode == 0 else ""
+    try:
+        version, commit = git("rev-parse", "--short=7", "HEAD:studio"), git("rev-parse", "HEAD")
+    except FileNotFoundError:  # git isn't installed
+        return {}
+    return {"version": version, "commit": commit} if version and commit else {}
+
+
 def post_next(channel: Channel, google, voice=None, footage=None) -> str:
     reason = posts_allowed(channel, now())
     if reason:
@@ -281,7 +357,7 @@ def post_next(channel: Channel, google, voice=None, footage=None) -> str:
     channel.log["posted"].append({
         "id": entry["id"], "video_id": video_id, "title": entry["title"],
         "experiment": entry.get("experiment", ""), "arm": entry.get("arm", ""), "follows": entry.get("follows", ""),
-        "at": now().isoformat(timespec="seconds")})
+        "at": now().isoformat(timespec="seconds"), "app": app_version()})
     channel.save_log()
     return f"Posted {entry['title']}: https://youtube.com/shorts/{video_id}"
 
@@ -302,7 +378,10 @@ def health(channel: Channel, google) -> None:
         status = video["status"] if video else {}
         if video:
             post["views_now"] = int(video.get("statistics", {}).get("viewCount", 0))
-            if now() - datetime.fromisoformat(post["at"]) >= timedelta(days=1):
+            age, readings = now() - datetime.fromisoformat(post["at"]), post.setdefault("views", {})
+            if age <= HOURLY_VIEWS or not any(t.startswith(now().date().isoformat()) for t in readings):
+                readings[now().isoformat(timespec="minutes")] = post["views_now"]
+            if age >= timedelta(days=1):
                 post.setdefault("views_day_one", post["views_now"])
         if not video or status.get("uploadStatus") in ("rejected", "failed", "deleted"):
             why = status.get("rejectionReason") or status.get("failureReason") or "it's gone"
@@ -570,102 +649,3 @@ def tick(channel: Channel, post: bool = True) -> list[str]:
         channel.log["said"] = said
         channel.save_log()
     return said
-
-
-def summary(channel: Channel) -> str:
-    """The channel's state in plain words, for the weekly report."""
-    week = now() - timedelta(days=7)
-    posted = [p for p in channel.log["posted"] if datetime.fromisoformat(p["at"]) > week]
-    queue = channel.queue()
-    reserve = sum(not e.get("experiment") for e in queue)
-    lines = [f"# {channel.plan['name']}", "",
-             f"- Posted this week: {len(posted)} (all time {len(channel.log['posted'])})",
-             f"- Views on this week's videos so far: {sum(p.get('views_now', 0) for p in posted)}",
-             f"- Waiting to post: {len(queue) - reserve}, plus {reserve} in reserve",
-             f"- Status: {channel.problem or channel.plan.get('status')}"]
-    if channel.log.get("last_error"):
-        lines.append(f"- Last error: {channel.log['last_error']}")
-    reviews = publish._read(channel.folder / "reviews.json").get("reviews", [])
-    if reviews:
-        good = sum(r["verdict"] == publish.APPROVED and not r["edited"] for r in reviews)
-        lines.append(f"- Videos good enough without edits: {good} of {len(reviews)}")
-    for hit in hits(channel):
-        made = sum(e.get("follows") == hit["id"] for e in channel.queue() + channel.log["posted"])
-        lines.append(f"- **Hit:** {hit['title']} ({hit['id']}, {hit['views_now']} views), {made} of 3 follow-ups made")
-    lines += ["", "## Experiments"]
-    for name, details in channel.plan["experiments"].items():
-        lines.append(f"- **{details['question']}** {json.dumps(compare(channel, name))}")
-    lines += ["", "## This week's videos"]
-    lines += [f"- [{p['title']}](https://youtube.com/shorts/{p['video_id']}): {p.get('views_now', 0)} views"
-              for p in posted] or ["- none"]
-    return "\n".join(lines) + "\n"
-
-
-def _table(heads: list[str], rows: list[list]) -> list[str]:
-    def line(cells):
-        return "| " + " | ".join("" if c is None else str(c).replace("|", "/") for c in cells) + " |"
-    return [line(heads), "|" + "---|" * len(heads), *map(line, rows), ""] if rows else ["None yet.", ""]
-
-
-def _percent(value) -> str:
-    return f"{value:.0%}"
-
-
-def _result(outcome: dict) -> list[str]:
-    if outcome["result"] == "running":
-        return [f"Running: {outcome['posted']} posted, {outcome['to_post']} still to post."]
-    if outcome["result"] == "not enough reach":
-        counted = outcome["counted"]
-        return [f"**Not enough reach.** Videos with {MIN_VIEWS}+ views: {counted['a']} of A, {counted['b']} of B. "
-                f"{MIN_VIDEOS} of each are needed."]
-    stay, kept = outcome["stayed"], outcome["watched"]
-    verdict = "Tie" if outcome["result"] == "tie" else f"{outcome['result'].upper()} wins"
-    return [f"**{verdict}.** Median share who stayed: A {_percent(stay['a'])}, B {_percent(stay['b'])}. "
-            f"Median watched: A {kept['a']:.0f}%, B {kept['b']:.0f}%. "
-            f"Chance of a gap this big by luck: {_percent(outcome['luck'])}. "
-            f"To win: {MIN_GAIN - 1:.0%} better, under {MAX_LUCK:.0%} luck, and not clearly worse on watching."]
-
-
-def logbook(channel: Channel) -> str:
-    """The whole history with its numbers. Built from the data files, never edited by hand."""
-    posted = channel.log["posted"]
-    reviews = publish._read(channel.folder / "reviews.json").get("reviews", [])
-    changes = publish._read(channel.folder / "changes.json").get("changes", [])
-    queue = channel.queue()
-    lines = [f"# {channel.plan['name']} log", "",
-             "Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.", "",
-             "## Totals", ""]
-    good = [r for r in reviews if r["verdict"] == publish.APPROVED]
-    clean = [r for r in good if not r["edited"]]
-    times = [r["render_seconds"] for r in reviews if r.get("render_seconds")]
-    lines += _table(["Measure", "Number"], [
-        ["Videos reviewed", len(reviews)],
-        ["Approved", len(good)],
-        ["Approved without edits", len(clean)],
-        ["Rejected", len(reviews) - len(good)],
-        ["Median render time", f"{statistics.median(times):.0f}s" if times else "not measured"],
-        ["Waiting to post", sum(bool(e.get("experiment")) for e in queue)],
-        ["In reserve", sum(not e.get("experiment") for e in queue)],
-        ["Posted", len(posted)],
-        ["Views so far", sum(p.get("views_now", 0) for p in posted)]])
-    for name, details in channel.plan["experiments"].items():
-        rows = []
-        for post in (p for p in posted if p["experiment"] == name):
-            stats = post.get("stats")
-            stayed = _percent(stats["engagedViews"] / stats["views"]) if stats and stats["views"] else ""
-            rows.append([post["at"][:16].replace("T", " "), post["arm"].upper(),
-                         f"[{post['title']}](https://youtube.com/shorts/{post['video_id']})",
-                         *([stats["views"], stayed, f"{stats.get('averageViewPercentage', 0):.0f}%",
-                            stats.get("likes", 0), stats.get("subscribersGained", 0)]
-                           if stats else ["waiting", "", "", "", ""])])
-        lines += [f"## Experiment {name}: {details['question']}", "",
-                  f"A: {details['a']}. B: {details['b']}.", "", *_result(compare(channel, name)), "",
-                  *_table(["Posted (UTC)", "Arm", "Video", "Views", "Stayed", "Watched", "Likes", "Subs"], rows)]
-    lines += ["## App changes and why", "",
-              *_table(["Date", "Experiment", "Change", "Evidence"],
-                      [[c["on"], c["experiment"], c["change"], c["why"]] for c in reversed(changes)]),
-              "## Reviews", "",
-              *_table(["Date", "Video", "Format", "Length", "Verdict", "Edited", "Notes"],
-                      [[r["on"], r["video"][16:], r["format"], f"{r['seconds']:.0f}s" if r.get("seconds") else "",
-                        r["verdict"], "yes" if r["edited"] else "no", r["why"]] for r in reversed(reviews)])]
-    return "\n".join(lines)

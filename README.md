@@ -130,6 +130,8 @@ posting twice.
 | `pipeline.py` | Sets all timing from the narration, cuts and renders |
 | `captions.py` | Title, ranking list, reveal cards, word-by-word captions |
 | `audio.py` | Mixes voice, ducked music and reveal sounds |
+| `autopilot.py` | Runs a channel: queue, experiments, posting, stats |
+| `pages.py` | Turns a channel's records into `LOG.md` and a page per experiment |
 | `publish.py` | Approvals, Google sign-in and private uploads; `dashboard.py` is its screen |
 | `check.py` | Inspects the finished file for frozen or black picture, silence, wrong length |
 | `demo.py` | Offline stand-ins for the voice and footage |
@@ -164,17 +166,23 @@ countdowns a day (100 requests per model).
    - ~~Animal joke rankings, animal monologues, funny clip library~~ built
    - ~~Factual countdowns, with facts checked against Wikipedia~~ built
    - Maybe later: fake nature documentaries, quizzes with on-screen timers
-4. Publishing: dashboard and private uploads built and tested against a stand-in for YouTube;
-   still to do: a first real upload
-5. Run RankRiot: experiments and daily app improvements. Built, waiting for the channel's sign-in
+4. Publishing: RankRiot's timer uploads for real. The dashboard's private uploads are only tested
+   against a stand-in for YouTube
+5. Run RankRiot: experiments and daily app improvements. running since 25 December 2026
 6. Automation: part of step 5
 
 ### Running a channel
 
 `channels/<name>/` holds `plan.json` (status, experiments), `queue/` (reviewed scripts waiting
-to post) and `log.json` (what was posted, and its stats). `reviews.json` records why
-videos were rejected or edited, and `changes.json` every app change with the evidence for it.
-`LOG.md` puts all of it in one readable page with the numbers. `autopilot.py` works on them, and
+to post) and `log.json` (what was posted, by which version of the app, its views over time and its
+stats). `reviews.json` records what the app got wrong in videos that were rejected or edited,
+`changes.json` every app change with the evidence for it, and `sessions.json` the work done and
+how long it took.
+
+**To read it, start at [`LOG.md`](channels/rankriot/LOG.md).** It has the totals and one line per
+experiment, linking to a page for each: question, prediction, videos, result, decision, app change
+and next question. The timer rebuilds these pages from the files above on every run, so don't edit
+them. `autopilot.py` works on the files, and
 `.github/workflows/autopilot.yml` tries every hour from 13:17 to 23:17 UTC and posts at most four a day,
 at least 2h45m apart. `clock.yml` starts it: a job that waits an hour, starts the
 autopilot, then starts its own next hour. The wait is a 60 minute timer on the repository's `clock`
@@ -216,8 +224,9 @@ status is `running`.
 Claude runs the RankRiot channel through this app to reach the [goal](#goal). Claude picks ideas,
 fixes jokes and approves videos today; each week should need less of that. Each experiment should
 teach the app something it can use on any channel.
-The posting, stats and queue parts are built and tested against a stand-in for YouTube. The
-sign-in works on the real one since 25 December 2026; posting starts that day.
+It has posted for real since 25 December 2026: posts, covers, the banner and view counts all work on
+YouTube. Reading who stayed and how much they watched is only tested against a stand-in, because
+the first video's numbers aren't out yet.
 
 **Old videos:** `hide_old` in `plan.json` sets videos from before a date to private, never deletes
 them, and lists each one with its views in `log.json`. It hides nothing if it finds more than `most`.
@@ -250,10 +259,16 @@ teaches reaches the videos about three cycles later.
 - Every session logs what got in the way: jokes thrown out and why, edits by hand, wrong
   footage, false alarms, slow steps.
 - The worst one is fixed, with a test, before new videos are made. At least one a cycle.
-- Tracked: share of scripts usable without edits, minutes of work per posted video, and defects
-  found after the checks passed. All three should improve.
+- Tracked in `LOG.md`: share of scripts usable without edits, minutes of work per posted video, and
+  videos rejected after passing every check. All three should improve. The last two are counted from
+  26 December 2026.
+- Every edit or rejection names the app's main fault (`--fault`) and says what was wrong.
 - A change that could affect viewers starts with a new experiment, never in the middle of one.
 - First up: a better share of usable jokes (number 1 in the goal).
+
+**Each experiment's record:** a prediction, and what each outcome would change, are written before its
+videos can be queued, and can't be changed once one is up. When the result is in, `decide` records
+what it taught, the app change and the next question. Until then no new experiment can be filled.
 
 **Deciding a winner** (fixed before posting)
 - Main measure: share of views that go past the first seconds (`engagedViews / views`), each
@@ -296,7 +311,7 @@ Google account, new channels included, **except "oshostudios", which nothing may
 code refuses any channel whose name or handle starts with that. YouTube lets apps change a
 channel's description, keywords, banner and playlists. Names, profile pictures and new channels
 can only be done on YouTube's own site, signed in. `brand.json` and `banner.jpg` in the channel's
-folder hold its look; the timer puts them up when they change (tested only against a stand-in).
+folder hold its look; the timer puts them up when they change.
 
 **Limits:** 4 posts a day until an experiment shows more is better. No clips without permission,
 no unproven facts, no faked engagement, nothing deleted from the channel, no channel but

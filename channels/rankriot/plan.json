@@ -1,17 +1,33 @@
 {
   "name": "RankRiot",
   "status": "running",
-  "last_session": "2026-12-26T19:30:58+00:00",
+  "last_session": "2026-12-26T20:35:27+00:00",
   "experiments": {
     "e001": {
       "question": "Do joke rankings or animal monologues keep people watching?",
       "a": "joke ranking",
-      "b": "animal monologue"
+      "b": "animal monologue",
+      "predicted": {
+        "what": "Rankings (A) win. Their first joke starts 0.8 seconds in, while a monologue has to set up its character first, so more people should stay past the first seconds. Moderately sure.",
+        "a": "Rankings become the default format, and new monologues stop",
+        "b": "Monologues get most of the slots, and rankings are tested again with a character telling them",
+        "tie": "Keep both, and stop testing format: spend the slots on titles and premises",
+        "on": "2026-12-26",
+        "already_posted": 3
+      }
     },
     "e002": {
       "question": "Do story titles or list titles keep people watching?",
       "a": "a story title, like I Hired A Hippo To Babysit",
-      "b": "a list title, like Worst Gym Partners, Ranked"
+      "b": "a list title, like Worst Gym Partners, Ranked",
+      "predicted": {
+        "what": "Story titles (A) win. The title is on screen from the first frame, and one person in trouble raises a question that a list doesn't. Not very sure: the jokes underneath are the same kind.",
+        "a": "The app writes story titles by default",
+        "b": "The app writes list titles by default",
+        "tie": "Titles stop being tested, and the app mixes both",
+        "on": "2026-12-26",
+        "already_posted": 0
+      }
     }
   },
   "resumed_at": "2026-12-25T17:43:19+00:00",

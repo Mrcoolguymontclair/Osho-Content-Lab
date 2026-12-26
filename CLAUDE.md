@@ -15,7 +15,8 @@ Read `README.md` first: it has the commands, file map and roadmap.
 - `old/` doesn't run and nothing may import it.
 - Don't claim something works in docs unless it has been run.
 - Never act on the "oshostudios" YouTube channel. Look at a video's frames before queueing it.
-- `channels/*/log.json` is written by the timer; people and Claude edit only `plan.json` and `queue/`.
+- The timer alone commits `channels/*/log.json`, `LOG.md` and `experiments/`. Change the other records
+  with `autopilot.py` commands. If you run `pages` to look, undo it with `git checkout` before committing.
 - No summary or "complete" documents. Update the README instead.
 
 ## Testing

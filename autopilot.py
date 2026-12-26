@@ -2,21 +2,25 @@
 """Run a channel: queue reviewed videos, post them, read their stats.
 
     python autopilot.py rankriot look output/<folder>             # makes sheet.jpg of its frames
-    python autopilot.py rankriot approve output/<folder> [--edited]
-    python autopilot.py rankriot reject output/<folder> --why "crowds, not one animal"
+    python autopilot.py rankriot approve output/<folder>
+    python autopilot.py rankriot approve output/<folder> --edited --fault joke --why "two of the three jokes had no ending"
+    python autopilot.py rankriot reject output/<folder> --fault clip --why "crowds, not one animal"
+    python autopilot.py rankriot experiment e003 --question "..." --a "..." --b "..." --predict "what I expect and why" --if-a "..." --if-b "..." --if-tie "..."
     python autopilot.py rankriot add output/<folder> --experiment e001 --arm a
     python autopilot.py rankriot add output/<folder>              # into the reserve
     python autopilot.py rankriot add output/<folder> --follows e001-01-1-a   # more like a hit
     python autopilot.py rankriot covers                           # every queued video's cover, as one picture
     python autopilot.py rankriot note "what changed in the app" --why "the numbers behind it"
+    python autopilot.py rankriot decide e001 --learned "..." --change "what changed in the app" --next e003 [--commit <id>]
     python autopilot.py rankriot report
-    python autopilot.py rankriot session                          # "someone was here", rebuilds LOG.md
+    python autopilot.py rankriot session --minutes 25 --did "made 12 videos"   # also says "someone was here"
 
 The timer in .github/workflows/autopilot.yml runs these:
 
     python autopilot.py rankriot check                            # sign in, post nothing
     python autopilot.py rankriot rehearse                         # make the next video, post nothing
     python autopilot.py rankriot tick                             # check, measure, post one
+    python autopilot.py rankriot pages                            # rebuild LOG.md and experiments/
 """
 from __future__ import annotations
 
@@ -26,7 +30,7 @@ import os
 import sys
 from pathlib import Path
 
-from studio import autopilot, media, publish
+from studio import autopilot, media, pages, publish
 from studio.config import StudioError
 
 
@@ -35,14 +39,24 @@ def main() -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("channel")
     parser.add_argument("command", choices=(
-        "look", "approve", "reject", "add", "note", "report", "session", "run", "pause", "covers", "check", "rehearse", "tick"))
-    parser.add_argument("folder", nargs="?", type=Path, help="a video's folder, or the text of a note")
+        "look", "approve", "reject", "add", "experiment", "decide", "note", "report", "session", "run", "pause", "covers",
+        "pages", "check", "rehearse", "tick"))
+    parser.add_argument("folder", nargs="?", type=Path, help="a video's folder, an experiment, or the text of a note")
     parser.add_argument("--experiment", default="")
     parser.add_argument("--arm", default="", choices=("a", "b"))
     parser.add_argument("--follows", default="", help="the id of the hit this is a follow-up to")
     parser.add_argument("--why", default="", help="what was wrong, or had to be edited")
     parser.add_argument("--edited", action="store_true", help="the script needed changes by hand")
     parser.add_argument("--vouched", action="store_true", help="approve: I looked, and the doubts are wrong")
+    parser.add_argument("--fault", default="", choices=autopilot.FAULTS, help="the main thing the app got wrong")
+    for name, meaning in (
+            ("question", "experiment: what it asks"), ("a", "experiment: what side A is"), ("b", "experiment: what side B is"),
+            ("predict", "experiment: what you expect, and why"), ("if-a", "experiment: what changes in the app if A wins"),
+            ("if-b", "the same for B"), ("if-tie", "the same for a tie"), ("learned", "decide: what it taught"),
+            ("change", "decide: what changed in the app"), ("next", "decide: the next question, or its experiment"),
+            ("commit", "decide: the commit with that change"), ("did", "session: what was done")):
+        parser.add_argument(f"--{name}", default="", help=meaning)
+    parser.add_argument("--minutes", type=int, default=0, help="session: how long it took")
     args = parser.parse_args()
     if args.command in ("look", "approve", "reject", "add") and not args.folder:
         parser.error("name the video's folder")
@@ -53,23 +67,33 @@ def main() -> int:
             print(media.sheet(args.folder / "video.mp4", args.folder / "sheet.jpg"))
         elif args.command in ("approve", "reject"):
             status = publish.APPROVED if args.command == "approve" else publish.REJECTED
-            autopilot.judge(channel, args.folder, status, args.why, args.edited, args.vouched)
+            autopilot.judge(channel, args.folder, status, args.why, args.edited, args.vouched, args.fault)
             print(status.capitalize())
         elif args.command == "add":
             print(f"Queued as {autopilot.add(channel, args.folder, args.experiment, args.arm, args.follows)}")
+        elif args.command == "experiment":
+            autopilot.experiment(channel, str(args.folder or ""), args.predict, args.if_a, args.if_b, args.if_tie,
+                                 args.question, args.a, args.b)
+            print("Saved")
+        elif args.command == "decide":
+            autopilot.decide(channel, str(args.folder or ""), args.learned, args.change, args.next, args.commit)
+            print("Decided")
+        elif args.command == "pages":
+            print("\n".join(pages.build(channel)))
+        elif args.command == "session":
+            autopilot.session(channel, args.did, args.minutes)
+            print("Recorded")
         elif args.command == "note":
             autopilot.note(channel, str(args.folder or ""), args.why, args.experiment)
             print("Noted")
         elif args.command == "report":
-            print(autopilot.summary(channel))
-        elif args.command in ("session", "run", "pause"):
+            print(pages.summary(channel))
+        elif args.command in ("run", "pause"):
             channel.plan["last_session"] = autopilot.now().isoformat(timespec="seconds")
             if args.command == "run":  # whatever stopped posting has been looked at
                 channel.plan["resumed_at"] = channel.plan["last_session"]
-            if args.command != "session":
-                channel.plan["status"] = "running" if args.command == "run" else "paused"
+            channel.plan["status"] = "running" if args.command == "run" else "paused"
             channel.save_plan()
-            (channel.folder / "LOG.md").write_text(autopilot.logbook(channel), encoding="utf-8")
             print(f"{channel.plan['name']} is {channel.plan['status']}")
         elif args.command == "covers":
             print(autopilot.covers(channel))

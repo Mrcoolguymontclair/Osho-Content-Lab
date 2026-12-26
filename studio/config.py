@@ -12,6 +12,7 @@ MUSIC_DIR = ROOT / "music"
 CLIPS_DIR = ROOT / "clips"
 TOKENS_DIR = ROOT / "tokens"
 CHANNELS_DIR = ROOT / "channels"
+REPO_URL = "https://github.com/mrcoolguymontclair/osho-content-lab"
 
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 SAMPLE_RATE = 48000

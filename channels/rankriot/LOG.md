@@ -1,45 +1,51 @@
 # RankRiot log
 
-Built by `autopilot.py session` from the JSON files here. Don't edit it by hand.
+Built by the timer from the JSON files. Don't edit it by hand.
 
 ## Totals
 
 | Measure | Number |
 |---|---|
+| Posted | 3 |
+| Views so far | 900 |
+| Waiting to post | 21 |
+| In reserve | 18 |
 | Videos reviewed | 84 |
 | Approved | 68 |
 | Approved without edits | 0 |
 | Rejected | 16 |
+| Rejected after passing every check | 0 of 0 (counted from 2026-12-26) |
+| Work per posted video | 6 minutes (13 minutes, 2 videos) |
 | Median render time | 62s |
-| Waiting to post | 21 |
-| In reserve | 18 |
-| Posted | 3 |
-| Views so far | 900 |
 
-## Experiment e001: Do joke rankings or animal monologues keep people watching?
+## Experiments
 
-A: joke ranking. B: animal monologue.
+| Test | Question | Status | Learned | App change |
+|---|---|---|---|---|
+| [e001](experiments/e001.md) | Do joke rankings or animal monologues keep people watching? | 3 of 12 posted |  |  |
+| [e002](experiments/e002.md) | Do story titles or list titles keep people watching? | 0 of 12 posted |  |  |
 
-Running: 3 posted, 9 still to post.
+## What the app got wrong
 
-| Posted (UTC) | Arm | Video | Views | Stayed | Watched | Likes | Subs |
-|---|---|---|---|---|---|---|---|
-| 2026-12-25 19:52 | A | [Animals You Don't Want On Your Flight](https://youtube.com/shorts/0XIdXNvcHlE) | waiting |  |  |  |  |
-| 2026-12-26 16:25 | B | [The Goose Who Bought A Lake](https://youtube.com/shorts/uKPEENjyCIU) | waiting |  |  |  |  |
-| 2026-12-26 19:25 | B | [My Tenant Has Never Paid Rent](https://youtube.com/shorts/TSI8t5i8qsI) | waiting |  |  |  |  |
+Every edited or rejected video, by its main fault.
 
-## Experiment e002: Do story titles or list titles keep people watching?
+| Fault | Videos |
+|---|---|
+| not recorded | 84 |
 
-A: a story title, like I Hired A Hippo To Babysit. B: a list title, like Worst Gym Partners, Ranked.
+## Work sessions
 
-Running: 0 posted, 12 still to post.
-
-None yet.
+| When (UTC) | Minutes | Done |
+|---|---|---|
+| 2026-12-26 20:35 | 13 | Queued test 2 (12 videos, 8 minutes), then built the experiment pages, predictions and view history |
 
 ## App changes and why
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-26 |  | Every experiment gets a page with a prediction and a decision; views are kept over time | Before this, 0 of 2 experiments had a prediction, each run overwrote the last view count, and 22 of 84 reviews only said 'lines written by hand' |
+| 2026-12-26 | e001 | The first video has the old voice spacing | It posted before the 25 December fix, so it has a 0.21s pause mid-sentence that the other 11 don't. Posts now record the app version |
+| 2026-12-26 | e001 | Early views, from before the app kept every reading | Animals You Don't Want On Your Flight: 278 at 2.1h, 749 at 20.5h. The Goose Who Bought A Lake: 126 at 2.5h, 151 at 3.0h. Read from the saved versions of log.json |
 | 2026-12-26 | e002 | Test 2 queued: story titles or list titles | 10 rankings came from the reserve with new titles, 2 are new from lines the app wrote. The reserve is down to 18 of 28 and needs refilling |
 | 2026-12-26 |  | A clock that restarts itself starts the posts | GitHub's schedule started nothing between 03:03 and 18:25 UTC, with 14:17 and two hourly tries due |
 | 2026-12-26 |  | The timer tries every hour, not 4 times a day | GitHub started runs 2 to 5 hours late, so a day after launch only 1 video was up. Still 4 posts a day at most, 2h45m apart |
@@ -75,89 +81,89 @@ None yet.
 
 ## Reviews
 
-| Date | Video | Format | Length | Verdict | Edited | Notes |
-|---|---|---|---|---|---|---|
-| 2026-12-26 | worst-detectives-ranked | joke_ranking | 17s | approved | yes | retitled from the reserve; frames looked at |
-| 2026-12-26 | i-went-on-a-date-with-a-penguin | joke_ranking | 16s | approved | yes | retitled from the reserve; frames looked at |
-| 2026-12-26 | worst-barbers-ranked | joke_ranking | 16s | approved | yes | app-written lines, edited; frames looked at |
-| 2026-12-26 | i-took-life-advice-from-a-camel | joke_ranking | 18s | approved | yes | retitled from the reserve; frames looked at |
-| 2026-12-26 | worst-neighbors-ranked | joke_ranking | 17s | approved | yes | retitled from the reserve; frames looked at |
-| 2026-12-26 | i-let-a-seagull-take-my-order | joke_ranking | 18s | approved | yes | retitled from the reserve; frames looked at |
-| 2026-12-26 | worst-coworkers-ranked | joke_ranking | 17s | approved | yes | retitled from the reserve; frames looked at |
-| 2026-12-26 | i-let-a-goat-be-my-doctor | joke_ranking | 17s | approved | yes | retitled from the reserve; frames looked at |
-| 2026-12-26 | worst-tour-guides-ranked | joke_ranking | 16s | approved | yes | retitled from the reserve; frames looked at |
-| 2026-12-26 | my-pilot-was-a-meerkat | joke_ranking | 19s | approved | yes | app-written lines, edited; frames looked at |
-| 2026-12-26 | worst-gym-partners-ranked | joke_ranking | 15s | approved | yes | retitled from the reserve; frames looked at |
-| 2026-12-26 | i-hired-a-hippo-to-babysit | joke_ranking | 16s | approved | yes | retitled from the reserve; frames looked at |
-| 2026-12-25 | life-advice-from-a-hamster | joke_ranking | 20s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | new-neighbors-moved-in-they-re-animals | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | never-let-a-seagull-take-your-order | joke_ranking | 20s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | the-worst-tour-guides-on-earth | joke_ranking | 18s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | do-not-see-this-doctor | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | my-coworkers-are-all-animals | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | blind-dates-but-they-re-animals | joke_ranking | 18s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | the-worst-detectives-in-nature | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | gym-partners-i-regret | joke_ranking | 17s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | who-let-the-hippo-babysit | joke_ranking | 18s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | if-your-boss-was-an-animal | joke_ranking | 17s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | living-with-animals-ranked | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | living-with-animals-ranked | joke_ranking | 19s | rejected | yes | the sloth is hidden by leaves |
-| 2026-12-25 | i-hired-a-goat-as-my-lawyer | joke_ranking | 18s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | never-invite-these-animals-to-a-wedding | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | worst-getaway-drivers-ranked | joke_ranking | 18s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | animals-you-don-t-want-on-your-flight | joke_ranking | 19s | approved | yes | best 3 of 5 hand-written jokes; frames looked at, animals are right |
-| 2026-12-25 | everyone-says-i-look-peaceful | monologue | 19s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
-| 2026-12-25 | my-neighbors-can-see-everything | monologue | 25s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
-| 2026-12-25 | i-m-five-minutes-away | monologue | 22s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
-| 2026-12-25 | the-other-panda | monologue | 22s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
-| 2026-12-25 | i-left-for-work-on-tuesday | monologue | 23s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
-| 2026-12-25 | i-only-asked-for-a-trim | monologue | 21s | approved | yes | lines written by hand; frames looked at by hand, no vision model |
-| 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | approved | yes | looked: the owl rises into view on 'I get home at five' |
-| 2026-12-24 | animals-ranked-as-your-boss | joke_ranking | 36s | approved | yes | looked: a Canada goose and a nutria, both named correctly |
-| 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | rejected | yes | opens on an empty tree hole |
-| 2026-12-24 | animals-ranked-as-life-coaches | joke_ranking | 37s | approved | yes | looked: it is a nutria, not an otter |
-| 2026-12-24 | animals-ranked-as-new-neighbors | joke_ranking | 36s | approved | yes | lines written by hand |
-| 2026-12-24 | animals-ranked-as-your-waiter | joke_ranking | 37s | approved | yes | lines written by hand |
-| 2026-12-24 | animals-ranked-as-tour-guides | joke_ranking | 36s | approved | yes | lines written by hand |
-| 2026-12-24 | animals-ranked-as-your-doctor | joke_ranking | 36s | approved | yes | lines written by hand |
-| 2026-12-24 | animals-ranked-as-your-boss | joke_ranking | 36s | rejected | yes | the capybara is really a nutria |
-| 2026-12-24 | animals-ranked-as-coworkers | joke_ranking | 37s | approved | yes | lines written by hand |
-| 2026-12-24 | animals-ranked-as-blind-dates | joke_ranking | 35s | approved | yes | lines written by hand |
-| 2026-12-24 | animals-ranked-as-detectives | joke_ranking | 36s | approved | yes | lines written by hand |
-| 2026-12-24 | i-quit-my-diet-on-day-one | monologue | 18s | approved | yes | lines written by hand |
-| 2026-12-24 | i-buried-nine-hundred-nuts | monologue | 19s | approved | yes | looked: squirrel is small in some shots but clear |
-| 2026-12-24 | they-put-me-in-charge | monologue | 18s | approved | yes | lines written by hand |
-| 2026-12-24 | i-only-repeat-what-i-hear | monologue | 18s | approved | yes | looked: parrot is small in one shot but clear |
-| 2026-12-24 | i-teach-yoga-for-beginners | monologue | 20s | approved | yes | lines written by hand |
-| 2026-12-24 | animals-ranked-as-gym-partners | joke_ranking | 35s | approved | yes | looked: a llama or alpaca, not a sheep |
-| 2026-12-24 | we-went-for-a-short-run | monologue | 20s | approved | yes | lines written by hand |
-| 2026-12-24 | animals-ranked-as-your-doctor | joke_ranking | 36s | rejected | yes | the owl turns away during a joke about its face |
-| 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | rejected | yes | the title covers the owl's face |
-| 2026-12-24 | animals-ranked-as-babysitters | joke_ranking | 35s | approved | yes | looked: all five animals are right; the check had crashed |
-| 2026-12-24 | he-asked-me-for-a-ride | monologue | 19s | approved | yes | lines written by hand |
-| 2026-12-24 | somebody-wore-the-same-suit | monologue | 19s | approved | yes | lines written by hand |
-| 2026-12-24 | animals-ranked-as-your-boss | joke_ranking | 36s | rejected | yes | the capybara clip is an empty riverbed |
-| 2026-12-24 | animals-ranked-as-roommates | joke_ranking | 37s | approved | yes | lines written by hand |
-| 2026-12-24 | i-was-challenged-to-a-race | monologue | 18s | approved | yes | lines written by hand |
-| 2026-12-24 | i-make-the-sun-come-up | monologue | 16s | approved | yes | lines written by hand |
-| 2026-12-24 | my-doctor-said-get-some-sun | monologue | 18s | approved | yes | lines written by hand |
-| 2026-12-24 | i-sleep-twenty-hours-a-day | monologue | 21s | approved | yes | looked: one koala, counted across frames |
-| 2026-12-24 | animals-ranked-as-your-lawyer | joke_ranking | 35s | approved | yes | looked: a husky, not a wolf; llama is visible |
-| 2026-12-24 | they-call-me-stubborn | monologue | 20s | approved | yes | looked: one donkey, counted across frames |
-| 2026-12-24 | animals-ranked-as-wedding-guests | joke_ranking | 36s | approved | yes | lines written by hand |
-| 2026-12-24 | animals-ranked-as-getaway-drivers | joke_ranking | 36s | approved | yes | lines written by hand |
-| 2026-12-24 | my-tenant-has-never-paid-rent | monologue | 19s | approved | yes | lines written by hand |
-| 2026-12-24 | i-work-in-home-security | monologue | 19s | approved | yes | lines written by hand |
-| 2026-12-24 | i-am-on-lookout-duty | monologue | 17s | approved | yes | lines written by hand |
-| 2026-12-24 | the-goose-who-bought-a-lake | monologue | 19s | approved | yes | looked: it is a domestic goose, not a duck |
-| 2026-12-24 | animals-ranked-as-airline-passengers | joke_ranking | 36s | approved | yes | looked: tortoise called a turtle |
-| 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | rejected | yes | 2-5 different animals play one character |
-| 2026-12-24 | animals-ranked-as-your-lawyer | joke_ranking | 35s | rejected | yes | the owl's head is out of frame |
-| 2026-12-24 | animals-ranked-as-wedding-guests | joke_ranking | 36s | rejected | yes | the cow is a speck in the distance |
-| 2026-12-24 | animals-ranked-as-airline-passengers | joke_ranking | 36s | rejected | yes | the sloth is a sloth bear |
-| 2026-12-24 | they-call-me-stubborn | monologue | 19s | rejected | yes | 2-5 different animals play one character |
-| 2026-12-24 | he-asked-me-for-a-ride | monologue | 19s | rejected | yes | 2-5 different animals play one character |
-| 2026-12-24 | somebody-wore-the-same-suit | monologue | 19s | rejected | yes | 2-5 different animals play one character |
-| 2026-12-24 | my-tenant-has-never-paid-rent | monologue | 20s | rejected | yes | 2-5 different animals play one character |
-| 2026-12-24 | the-goose-who-bought-a-lake | monologue | 19s | rejected | yes | 2-5 different animals play one character |
-| 2026-12-24 | the-tuesday-crumb-tax | monologue |  | rejected | no | showed flocks, story is about one pigeon; ending didn't land |
+| Date | Video | Format | Length | Verdict | Edited | Fault | Notes |
+|---|---|---|---|---|---|---|---|
+| 2026-12-26 | worst-detectives-ranked | joke_ranking | 17s | approved | yes |  | retitled from the reserve; frames looked at |
+| 2026-12-26 | i-went-on-a-date-with-a-penguin | joke_ranking | 16s | approved | yes |  | retitled from the reserve; frames looked at |
+| 2026-12-26 | worst-barbers-ranked | joke_ranking | 16s | approved | yes |  | app-written lines, edited; frames looked at |
+| 2026-12-26 | i-took-life-advice-from-a-camel | joke_ranking | 18s | approved | yes |  | retitled from the reserve; frames looked at |
+| 2026-12-26 | worst-neighbors-ranked | joke_ranking | 17s | approved | yes |  | retitled from the reserve; frames looked at |
+| 2026-12-26 | i-let-a-seagull-take-my-order | joke_ranking | 18s | approved | yes |  | retitled from the reserve; frames looked at |
+| 2026-12-26 | worst-coworkers-ranked | joke_ranking | 17s | approved | yes |  | retitled from the reserve; frames looked at |
+| 2026-12-26 | i-let-a-goat-be-my-doctor | joke_ranking | 17s | approved | yes |  | retitled from the reserve; frames looked at |
+| 2026-12-26 | worst-tour-guides-ranked | joke_ranking | 16s | approved | yes |  | retitled from the reserve; frames looked at |
+| 2026-12-26 | my-pilot-was-a-meerkat | joke_ranking | 19s | approved | yes |  | app-written lines, edited; frames looked at |
+| 2026-12-26 | worst-gym-partners-ranked | joke_ranking | 15s | approved | yes |  | retitled from the reserve; frames looked at |
+| 2026-12-26 | i-hired-a-hippo-to-babysit | joke_ranking | 16s | approved | yes |  | retitled from the reserve; frames looked at |
+| 2026-12-25 | life-advice-from-a-hamster | joke_ranking | 20s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | new-neighbors-moved-in-they-re-animals | joke_ranking | 19s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | never-let-a-seagull-take-your-order | joke_ranking | 20s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | the-worst-tour-guides-on-earth | joke_ranking | 18s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | do-not-see-this-doctor | joke_ranking | 19s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | my-coworkers-are-all-animals | joke_ranking | 19s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | blind-dates-but-they-re-animals | joke_ranking | 18s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | the-worst-detectives-in-nature | joke_ranking | 19s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | gym-partners-i-regret | joke_ranking | 17s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | who-let-the-hippo-babysit | joke_ranking | 18s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | if-your-boss-was-an-animal | joke_ranking | 17s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | living-with-animals-ranked | joke_ranking | 19s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | living-with-animals-ranked | joke_ranking | 19s | rejected | yes |  | the sloth is hidden by leaves |
+| 2026-12-25 | i-hired-a-goat-as-my-lawyer | joke_ranking | 18s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | never-invite-these-animals-to-a-wedding | joke_ranking | 19s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | worst-getaway-drivers-ranked | joke_ranking | 18s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | animals-you-don-t-want-on-your-flight | joke_ranking | 19s | approved | yes |  | best 3 of 5 hand-written jokes; frames looked at, animals are right |
+| 2026-12-25 | everyone-says-i-look-peaceful | monologue | 19s | approved | yes |  | lines written by hand; frames looked at by hand, no vision model |
+| 2026-12-25 | my-neighbors-can-see-everything | monologue | 25s | approved | yes |  | lines written by hand; frames looked at by hand, no vision model |
+| 2026-12-25 | i-m-five-minutes-away | monologue | 22s | approved | yes |  | lines written by hand; frames looked at by hand, no vision model |
+| 2026-12-25 | the-other-panda | monologue | 22s | approved | yes |  | lines written by hand; frames looked at by hand, no vision model |
+| 2026-12-25 | i-left-for-work-on-tuesday | monologue | 23s | approved | yes |  | lines written by hand; frames looked at by hand, no vision model |
+| 2026-12-25 | i-only-asked-for-a-trim | monologue | 21s | approved | yes |  | lines written by hand; frames looked at by hand, no vision model |
+| 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | approved | yes |  | looked: the owl rises into view on 'I get home at five' |
+| 2026-12-24 | animals-ranked-as-your-boss | joke_ranking | 36s | approved | yes |  | looked: a Canada goose and a nutria, both named correctly |
+| 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | rejected | yes |  | opens on an empty tree hole |
+| 2026-12-24 | animals-ranked-as-life-coaches | joke_ranking | 37s | approved | yes |  | looked: it is a nutria, not an otter |
+| 2026-12-24 | animals-ranked-as-new-neighbors | joke_ranking | 36s | approved | yes |  | lines written by hand |
+| 2026-12-24 | animals-ranked-as-your-waiter | joke_ranking | 37s | approved | yes |  | lines written by hand |
+| 2026-12-24 | animals-ranked-as-tour-guides | joke_ranking | 36s | approved | yes |  | lines written by hand |
+| 2026-12-24 | animals-ranked-as-your-doctor | joke_ranking | 36s | approved | yes |  | lines written by hand |
+| 2026-12-24 | animals-ranked-as-your-boss | joke_ranking | 36s | rejected | yes |  | the capybara is really a nutria |
+| 2026-12-24 | animals-ranked-as-coworkers | joke_ranking | 37s | approved | yes |  | lines written by hand |
+| 2026-12-24 | animals-ranked-as-blind-dates | joke_ranking | 35s | approved | yes |  | lines written by hand |
+| 2026-12-24 | animals-ranked-as-detectives | joke_ranking | 36s | approved | yes |  | lines written by hand |
+| 2026-12-24 | i-quit-my-diet-on-day-one | monologue | 18s | approved | yes |  | lines written by hand |
+| 2026-12-24 | i-buried-nine-hundred-nuts | monologue | 19s | approved | yes |  | looked: squirrel is small in some shots but clear |
+| 2026-12-24 | they-put-me-in-charge | monologue | 18s | approved | yes |  | lines written by hand |
+| 2026-12-24 | i-only-repeat-what-i-hear | monologue | 18s | approved | yes |  | looked: parrot is small in one shot but clear |
+| 2026-12-24 | i-teach-yoga-for-beginners | monologue | 20s | approved | yes |  | lines written by hand |
+| 2026-12-24 | animals-ranked-as-gym-partners | joke_ranking | 35s | approved | yes |  | looked: a llama or alpaca, not a sheep |
+| 2026-12-24 | we-went-for-a-short-run | monologue | 20s | approved | yes |  | lines written by hand |
+| 2026-12-24 | animals-ranked-as-your-doctor | joke_ranking | 36s | rejected | yes |  | the owl turns away during a joke about its face |
+| 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | rejected | yes |  | the title covers the owl's face |
+| 2026-12-24 | animals-ranked-as-babysitters | joke_ranking | 35s | approved | yes |  | looked: all five animals are right; the check had crashed |
+| 2026-12-24 | he-asked-me-for-a-ride | monologue | 19s | approved | yes |  | lines written by hand |
+| 2026-12-24 | somebody-wore-the-same-suit | monologue | 19s | approved | yes |  | lines written by hand |
+| 2026-12-24 | animals-ranked-as-your-boss | joke_ranking | 36s | rejected | yes |  | the capybara clip is an empty riverbed |
+| 2026-12-24 | animals-ranked-as-roommates | joke_ranking | 37s | approved | yes |  | lines written by hand |
+| 2026-12-24 | i-was-challenged-to-a-race | monologue | 18s | approved | yes |  | lines written by hand |
+| 2026-12-24 | i-make-the-sun-come-up | monologue | 16s | approved | yes |  | lines written by hand |
+| 2026-12-24 | my-doctor-said-get-some-sun | monologue | 18s | approved | yes |  | lines written by hand |
+| 2026-12-24 | i-sleep-twenty-hours-a-day | monologue | 21s | approved | yes |  | looked: one koala, counted across frames |
+| 2026-12-24 | animals-ranked-as-your-lawyer | joke_ranking | 35s | approved | yes |  | looked: a husky, not a wolf; llama is visible |
+| 2026-12-24 | they-call-me-stubborn | monologue | 20s | approved | yes |  | looked: one donkey, counted across frames |
+| 2026-12-24 | animals-ranked-as-wedding-guests | joke_ranking | 36s | approved | yes |  | lines written by hand |
+| 2026-12-24 | animals-ranked-as-getaway-drivers | joke_ranking | 36s | approved | yes |  | lines written by hand |
+| 2026-12-24 | my-tenant-has-never-paid-rent | monologue | 19s | approved | yes |  | lines written by hand |
+| 2026-12-24 | i-work-in-home-security | monologue | 19s | approved | yes |  | lines written by hand |
+| 2026-12-24 | i-am-on-lookout-duty | monologue | 17s | approved | yes |  | lines written by hand |
+| 2026-12-24 | the-goose-who-bought-a-lake | monologue | 19s | approved | yes |  | looked: it is a domestic goose, not a duck |
+| 2026-12-24 | animals-ranked-as-airline-passengers | joke_ranking | 36s | approved | yes |  | looked: tortoise called a turtle |
+| 2026-12-24 | my-neighbor-is-a-woodpecker | monologue | 20s | rejected | yes |  | 2-5 different animals play one character |
+| 2026-12-24 | animals-ranked-as-your-lawyer | joke_ranking | 35s | rejected | yes |  | the owl's head is out of frame |
+| 2026-12-24 | animals-ranked-as-wedding-guests | joke_ranking | 36s | rejected | yes |  | the cow is a speck in the distance |
+| 2026-12-24 | animals-ranked-as-airline-passengers | joke_ranking | 36s | rejected | yes |  | the sloth is a sloth bear |
+| 2026-12-24 | they-call-me-stubborn | monologue | 19s | rejected | yes |  | 2-5 different animals play one character |
+| 2026-12-24 | he-asked-me-for-a-ride | monologue | 19s | rejected | yes |  | 2-5 different animals play one character |
+| 2026-12-24 | somebody-wore-the-same-suit | monologue | 19s | rejected | yes |  | 2-5 different animals play one character |
+| 2026-12-24 | my-tenant-has-never-paid-rent | monologue | 20s | rejected | yes |  | 2-5 different animals play one character |
+| 2026-12-24 | the-goose-who-bought-a-lake | monologue | 19s | rejected | yes |  | 2-5 different animals play one character |
+| 2026-12-24 | the-tuesday-crumb-tax | monologue |  | rejected | no |  | showed flocks, story is about one pigeon; ending didn't land |
