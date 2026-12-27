@@ -3,18 +3,18 @@
  "status": "running",
  "problem": "",
  "last_error": "",
- "last_run": "2026-12-27T06:57:40+00:00",
+ "last_run": "2026-12-27T07:03:42+00:00",
  "said": [
   "Connected to RankRiot",
   "Stats work: an old video has 969 views, 224 past the first seconds, 32% watched",
-  "Couldn't read the comments on Animals You Don't Want On Your Flight. HTTP 403: Request had insufficient authentication scopes."
+  "Comments aren't read yet: there's no YOUTUBE_API_KEY"
  ],
  "first_hour": 13,
  "subscribers": {
   "2026-12-27": 10
  },
  "posts_a_day": 4,
- "next_post": "2026-12-27T13:12+00:00",
+ "next_post": "2026-12-27T13:03+00:00",
  "posts": [
   {
    "title": "Animals You Don't Want On Your Flight",
@@ -127,6 +127,66 @@
    "arm": "a"
   },
   {
+   "title": "Worst Parking Jobs, Ranked",
+   "experiment": "e001",
+   "arm": "a"
+  },
+  {
+   "title": "I Only Repeat What I Hear",
+   "experiment": "e001",
+   "arm": "b"
+  },
+  {
+   "title": "I Buried Nine Hundred Nuts",
+   "experiment": "e001",
+   "arm": "b"
+  },
+  {
+   "title": "I Hired A Husky As My Trainer",
+   "experiment": "e001",
+   "arm": "a"
+  },
+  {
+   "title": "Worst Delivery Drivers, Ranked",
+   "experiment": "e001",
+   "arm": "a"
+  },
+  {
+   "title": "I Only Asked For A Trim",
+   "experiment": "e001",
+   "arm": "b"
+  },
+  {
+   "title": "I'm Five Minutes Away",
+   "experiment": "e001",
+   "arm": "b"
+  },
+  {
+   "title": "Worst Judges, Ranked",
+   "experiment": "e001",
+   "arm": "a"
+  },
+  {
+   "title": "Worst Surgeons, Ranked",
+   "experiment": "e001",
+   "arm": "a"
+  },
+  {
+   "title": "The Other Panda",
+   "experiment": "e001",
+   "arm": "b"
+  },
+  {
+   "title": "I Teach Yoga For Beginners",
+   "experiment": "e001",
+   "arm": "b"
+  },
+  {
+   "title": "Worst Lifeguards, Ranked",
+   "experiment": "e001",
+   "arm": "a"
+  },
+  {
    "title": "I Hired A Hippo To Babysit",
    "experiment": "e002",
    "arm": "a"
@@ -222,17 +282,7 @@
    "arm": ""
   },
   {
-   "title": "I Only Repeat What I Hear",
-   "experiment": "",
-   "arm": ""
-  },
-  {
    "title": "They Put Me In Charge",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "I Buried Nine Hundred Nuts",
    "experiment": "",
    "arm": ""
   },
@@ -242,27 +292,7 @@
    "arm": ""
   },
   {
-   "title": "I Teach Yoga For Beginners",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "I Only Asked For A Trim",
-   "experiment": "",
-   "arm": ""
-  },
-  {
    "title": "I Left For Work On Tuesday",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "The Other Panda",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "I'm Five Minutes Away",
    "experiment": "",
    "arm": ""
   },
@@ -307,6 +337,12 @@
  "changes": [
   {
    "on": "2026-12-27",
+   "experiment": "e001",
+   "change": "Test 1 has all 24 videos",
+   "why": "6 new rankings and 6 monologues moved from the reserve, which is down to 12 of 28. Test 2 still needs 12 more"
+  },
+  {
+   "on": "2026-12-27",
    "experiment": "",
    "change": "The app can be tested old version against new",
    "why": "The owner's idea. No hand edits on either side, so viewers judge the writer itself; today 0 of 68 approved videos had none"
@@ -334,12 +370,6 @@
    "experiment": "",
    "change": "A live dashboard shows what's going on",
    "why": "Seeing the channel's state meant opening several files. The page reads one small file the timer writes on every run"
-  },
-  {
-   "on": "2026-12-26",
-   "experiment": "",
-   "change": "Every experiment gets a page with a prediction and a decision; views are kept over time",
-   "why": "Before this, 0 of 2 experiments had a prediction, each run overwrote the last view count, and 22 of 84 reviews only said 'lines written by hand'"
   }
  ]
 }

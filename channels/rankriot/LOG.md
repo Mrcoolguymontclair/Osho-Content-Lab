@@ -9,15 +9,15 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Posted | 4 |
 | Views so far | 2449 |
 | Subscribers | 10 |
-| Waiting to post | 20 |
-| In reserve | 18 |
-| Videos reviewed | 84 |
-| Approved | 68 |
+| Waiting to post | 32 |
+| In reserve | 12 |
+| Videos reviewed | 92 |
+| Approved | 74 |
 | Approved without edits | 0 |
-| Rejected | 16 |
-| Rejected after passing every check | 0 of 0 (counted from 2026-12-26) |
-| Work per posted video | 12 minutes (37 minutes, 3 videos) |
-| Median render time | 62s |
+| Rejected | 18 |
+| Rejected after passing every check | 2 of 8 (counted from 2026-12-26) |
+| Work per posted video | 22 minutes (67 minutes, 3 videos) |
+| Median render time | 60s |
 
 ## Experiments
 
@@ -37,11 +37,14 @@ Every edited or rejected video, by its main fault.
 | Fault | Videos |
 |---|---|
 | not recorded | 84 |
+| joke | 6 |
+| clip | 2 |
 
 ## Work sessions
 
 | When (UTC) | Minutes | Done |
 |---|---|---|
+| 2026-12-27 07:02 | 30 | Doubled tests to 12 a side, filled test 1, tied tests to goals, added app-against-app tests, built comment reading |
 | 2026-12-27 06:49 | 12 | Audited the setup: added a failure alarm, proved the stats on YouTube, recorded subscribers, blocked night posts, listed 5 open risks |
 | 2026-12-26 20:48 | 12 | Built the live dashboard |
 | 2026-12-26 20:35 | 13 | Queued test 2 (12 videos, 8 minutes), then built the experiment pages, predictions and view history |
@@ -50,6 +53,7 @@ Every edited or rejected video, by its main fault.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-27 | e001 | Test 1 has all 24 videos | 6 new rankings and 6 monologues moved from the reserve, which is down to 12 of 28. Test 2 still needs 12 more |
 | 2026-12-27 |  | The app can be tested old version against new | The owner's idea. No hand edits on either side, so viewers judge the writer itself; today 0 of 68 approved videos had none |
 | 2026-12-27 |  | Viewers' comments are read on every run, and every experiment names the goal it serves | Nobody read comments before, and 0 of 2 experiments were tied to a goal |
 | 2026-12-27 |  | Tests are 12 videos a side, not 6 | Simulated at a guessed medium spread: a real 20% gain is found 82% of the time, not 58%. Changed before any result was in |
@@ -95,6 +99,14 @@ Every edited or rejected video, by its main fault.
 
 | Date | Video | Format | Length | Verdict | Edited | Fault | Notes |
 |---|---|---|---|---|---|---|---|
+| 2026-12-27 | worst-lifeguards-ranked | joke_ranking | 16s | approved | yes | joke | premise and all three jokes written by hand |
+| 2026-12-27 | worst-surgeons-ranked | joke_ranking | 17s | approved | yes | joke | picked other drafts, replaced the sleeping surgeon joke |
+| 2026-12-27 | worst-judges-ranked | joke_ranking | 18s | approved | yes | joke | picked other drafts, tightened two weak endings |
+| 2026-12-27 | worst-delivery-drivers-ranked | joke_ranking | 16s | approved | yes | joke | picked other drafts, sharpened the cat line |
+| 2026-12-27 | i-hired-a-husky-as-my-trainer | joke_ranking | 17s | approved | yes | joke | picked other drafts, wrote the ostrich joke |
+| 2026-12-27 | worst-parking-jobs-ranked | joke_ranking | 17s | approved | yes | joke | picked other drafts, wrote the owl joke |
+| 2026-12-27 | worst-lifeguards-ranked | joke_ranking | 16s | rejected | no | clip | the husky walks out of the picture |
+| 2026-12-27 | worst-delivery-drivers-ranked | joke_ranking | 16s | rejected | no | clip | the owl's head is out of view |
 | 2026-12-26 | worst-detectives-ranked | joke_ranking | 17s | approved | yes |  | retitled from the reserve; frames looked at |
 | 2026-12-26 | i-went-on-a-date-with-a-penguin | joke_ranking | 16s | approved | yes |  | retitled from the reserve; frames looked at |
 | 2026-12-26 | worst-barbers-ranked | joke_ranking | 16s | approved | yes |  | app-written lines, edited; frames looked at |
