@@ -43,7 +43,7 @@ def grades(prompt):
 
 
 WORDS = {"title": "Roommates", "outro": "Rent is due."}
-ROUND = [drafts] * 3 + [grades]  # six animals, two at a time
+ROUND = [drafts] * 3 + [grades] * 2  # six animals, two at a time, graded twice
 
 
 def test_only_the_best_joke_of_each_animal_is_used(monkeypatch):
@@ -67,9 +67,9 @@ def test_the_outro_cannot_mention_an_animal_that_was_cut(monkeypatch):
     def remember(prompt):
         cast.extend(prompt.split("lines for each of: ")[1].split(". Use only")[0].split(", "))
         return drafts(prompt)
-    prompts = writer(monkeypatch, *[remember] * 3, grades, with_absent, WORDS)
+    prompts = writer(monkeypatch, *[remember] * 3, grades, grades, with_absent, WORDS)
     comedy.write_joke_ranking("roommates", Search(), [])
-    assert "isn't in the countdown" in prompts[5]
+    assert "isn't in the countdown" in prompts[6]
 
 
 @pytest.mark.parametrize("text,alone", [
@@ -100,7 +100,7 @@ def test_the_writer_learns_from_approved_videos(monkeypatch, tmp_path):
 def test_a_bad_title_is_sent_back_with_the_reason(monkeypatch):
     prompts = writer(monkeypatch, *ROUND, {"outro": "y"}, WORDS)
     comedy.write_joke_ranking("roommates", Search(), [])
-    assert "rejected" in prompts[5] and "title" in prompts[5].split("rejected")[1]
+    assert "rejected" in prompts[6] and "title" in prompts[6].split("rejected")[1]
 
 
 def test_a_monologue_only_uses_clips_of_its_animal(monkeypatch):
@@ -161,3 +161,12 @@ def test_a_used_up_daily_limit_says_when_to_come_back(monkeypatch):
     monkeypatch.setattr(script.requests, "post", lambda *a, **k: Refused())
     with pytest.raises(StudioError, match="Try again in 14 minutes"):
         script.ask_llm([{"role": "user", "content": "hi"}])
+
+
+def test_two_rounds_of_grades_are_averaged_and_the_judge_sees_rejected_lines(monkeypatch):
+    prompts = writer(monkeypatch, {"scores": [{"id": 0, "score": 8}, {"id": 1, "score": 5}]},
+                     {"scores": [{"id": 0, "score": 2}, {"id": 1, "score": 7}]})
+    jokes = [{"id": 0, "animal": "owl", "joke": "One."}, {"id": 1, "animal": "cat", "joke": "Two."}]
+    comedy._score(jokes, "roommates", "")
+    assert [(j["id"], j["score"]) for j in jokes] == [(1, 6.0), (0, 5.0)]
+    assert all(comedy.REJECTED in p for p in prompts)

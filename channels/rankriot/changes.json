@@ -251,6 +251,12 @@
       "experiment": "e002",
       "change": "Test 2 has all 24 videos",
       "why": "6 more a side, 3 of them re-rendered because an animal was hard to see. Both tests now hold 43 unposted videos, about 11 days at 4 a day; the reserve is 12 of 28"
+    },
+    {
+      "on": "2026-12-27",
+      "experiment": "",
+      "change": "The joke judge sees rejected lines and grades twice",
+      "why": "On 119 fresh jokes marked blind it put the better one first 61% of the time, 51% before; 50% is guessing. Its final three picks were no better than chance yet, so jokes still need a person"
     }
   ]
 }

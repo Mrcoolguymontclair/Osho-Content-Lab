@@ -53,9 +53,21 @@ Now the video is: {topic}. Write 5 new lines for each of: {animals}. Use only wh
 about that animal and about this situation. Two sentences, 7 to 15 words in all, natural speech. No
 reused wording, invented prices, similes, puns or exclamation marks. Return JSON
 {{"jokes": [{{"animal": "", "joke": ""}}]}}"""
+# Drafts that were turned down. Seeing these taught the judge more than good lines alone did.
+REJECTED = """Goat | Ate the chart. I feel much clearer now. | the second sentence doesn't follow
+Duck | Sliced deep. He is now wetter than I am. | vague, no picture
+Pug | Bumped the post. He just looks at it. He is not sorry. | a list, no turn
+Cat | He walks on the bar. It is slow. | nothing happens
+Otter | Laughed at the prosecution. The gavel broke. | random
+Sheep | Verdict is consensus. The jury is a flock. | explains the animal
+Husky | Barked at the mirror. I felt motivated. | could be any animal
+Capybara | Entered the puddle. Parked in the middle. | only continues the event"""
 JUDGE = """You choose jokes for a deadpan video series that ranks animals at human jobs. These were
 good enough (video | animal | line):
 {samples}
+
+These were turned down (animal | line | why):
+{rejected}
 
 New video: {topic}. For each candidate ask: is it clear on first hearing; does it rest on something
 true everyone knows about that animal and about this situation; does the second sentence add news
@@ -195,18 +207,22 @@ def _finish(build, notes: str) -> Script:
 def _score(jokes: list[dict], topic: str, samples: str) -> None:
     """Have the main model grade every joke, and sort them best first.
 
-    It is barely better than chance: against a person's marks on 55 jokes it put a good one above a
-    bad one 56% of the time. So every draft is saved for someone to choose from. The small model
-    is no stand-in: on 16 jokes its order didn't match (-0.19)."""
+    It is still weak: against Claude's blind marks on 119 jokes it put the better one first 61% of the time
+    (51% before it saw rejected lines; 50% is guessing). So every draft is saved for someone to choose
+    from. Two rounds are averaged because one alone is noisy. The small model is no stand-in: on 16
+    jokes its order didn't match (-0.19)."""
     listing = "\n".join(f"{j['id']}. ({j['animal']}) {j['joke']}" for j in jokes)
-    try:
-        answer = json.loads(ask_llm([{"role": "user", "content": JUDGE.format(topic=topic, jokes=listing, samples=samples)}],
-                                    0.2, 4000))
-        scores = {_number(grade["id"]): float(grade["score"]) for grade in answer["scores"]}
-    except (ValueError, KeyError, TypeError) as error:
-        raise StudioError(f"The judge's answer made no sense: {error}") from error
+    prompt = JUDGE.format(topic=topic, jokes=listing, samples=samples, rejected=REJECTED)
     for joke in jokes:
-        joke["score"] = scores.get(joke["id"], 0.0)
+        joke["score"] = 0.0
+    for _ in range(2):
+        try:
+            answer = json.loads(ask_llm([{"role": "user", "content": prompt}], 0.2, 6000))
+            scores = {_number(grade["id"]): float(grade["score"]) for grade in answer["scores"]}
+        except (ValueError, KeyError, TypeError) as error:
+            raise StudioError(f"The judge's answer made no sense: {error}") from error
+        for joke in jokes:
+            joke["score"] += scores.get(joke["id"], 0.0) / 2
     jokes.sort(key=lambda j: -j["score"])
 
 
