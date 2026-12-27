@@ -226,8 +226,8 @@ Claude runs the RankRiot channel through this app to reach the [goal](#goal). Cl
 fixes jokes and approves videos today; each week should need less of that. Each experiment should
 teach the app something it can use on any channel.
 It has posted for real since 25 December 2026: posts, covers, the banner and view counts all work on
-YouTube.Who stayed and how much they watched can be read too,
-shown on an old video; no new video's numbers are out yet.
+YouTube. Who stayed and how much they watched can be read too, shown on an old video; no new
+video's numbers are out yet.
 
 **Old videos:** `hide_old` in `plan.json` sets videos from before a date to private, never deletes
 them, and lists each one with its views in `log.json`. It hides nothing if it finds more than `most`.
@@ -298,6 +298,18 @@ the words hide the animal, add `"cover": {"up": 250}` to its queue file to slide
 **Chasing hits:** a video with 3 times the usual first-day views (and at least 100) is a hit once
 there are 5 others to compare it to. The report names it, a session makes 3 more like it within 2
 days (`add --follows <id>`), and they may take one post in four. The rest stay on experiments.
+
+**Weekly audit:** every Sunday the session asks what could fail silently, what could mislead the
+experiments and what could hurt the channel, tests each one for real, and fixes or lists it here.
+
+Known risks, 27 December 2026:
+- **Tests are small.** In a simulation with typical spread, 6 videos a side found a real 20% gain about
+  half the time (56%), and 10% a third of the time. A tie means "not proven", not "no difference".
+- **YouTube won't pay for videos that look mass-produced from a template,** and calls AI-made ones out by
+  name. One voice, one layout and 4 posts a day is close to that. It matters once the channel could earn.
+- **Nobody reads the comments,** the most direct sign of which jokes land.
+- **The queue needs Claude.** No video has passed without edits, so posting stops once the queue is empty.
+- **The goal has no numbers for growth,** so nothing says when to drop a format.
 
 **If Claude is unavailable**
 - A reserve of 28 reviewed videos is kept. When the queue is empty, posting continues from it.

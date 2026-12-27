@@ -511,3 +511,8 @@ def test_a_check_proves_the_stats_can_be_read(channel, monkeypatch):
         autopilot.tick(channel, post=False)
     google.stats["old"] = stats(.5)
     assert "50.0 past the first seconds" in autopilot.tick(channel, post=False)[-1]
+
+
+def test_nothing_posts_in_the_middle_of_the_us_night(channel):
+    assert "night" in autopilot.posts_allowed(channel, START.replace(hour=5))
+    assert not autopilot.posts_allowed(channel, START.replace(hour=2))

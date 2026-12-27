@@ -27,6 +27,7 @@ from .script import parse_script
 log = logging.getLogger(__name__)
 POSTS_A_DAY = 4
 FIRST_HOUR = 13                   # UTC; clock.yml starts nothing before it
+NIGHT = 4                         # UTC; from here to FIRST_HOUR a late backup run must not post
 QUIET_AFTER = timedelta(days=3)   # no session for this long: stretch the reserve
 MAX_REPEATS = 2                   # clips a new video may share with earlier ones
 MAX_ALIKE = 3                     # queued or recent titles that may start with the same two words
@@ -272,6 +273,8 @@ def posts_allowed(channel: Channel, at: datetime) -> str:
     """Why nothing may be posted right now, or an empty string."""
     if channel.plan.get("status") != "running":
         return "the plan is paused"
+    if NIGHT <= at.hour < FIRST_HOUR:
+        return "it's night in the US"
     if channel.problem:
         return f"stopped: {channel.problem}"
     times = [datetime.fromisoformat(p["at"]) for p in channel.log["posted"]]
