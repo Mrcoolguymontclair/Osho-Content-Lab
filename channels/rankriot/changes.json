@@ -245,6 +245,12 @@
       "experiment": "e001",
       "change": "Test 1 has all 24 videos",
       "why": "6 new rankings and 6 monologues moved from the reserve, which is down to 12 of 28. Test 2 still needs 12 more"
+    },
+    {
+      "on": "2026-12-27",
+      "experiment": "e002",
+      "change": "Test 2 has all 24 videos",
+      "why": "6 more a side, 3 of them re-rendered because an animal was hard to see. Both tests now hold 43 unposted videos, about 11 days at 4 a day; the reserve is 12 of 28"
     }
   ]
 }

@@ -1,0 +1,53 @@
+{
+  "title": "Worst Weather Reporters, Ranked",
+  "description": "Worst Weather Reporters, Ranked\n\nClips: Blue Arauz, Joolsmagools  ®️, Kenan Turguç",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "b",
+  "follows": "",
+  "script": {
+    "title": "Worst Weather Reporters, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Squirrel",
+        "narration": "Predicted a long winter. He's said that every day since June.",
+        "queries": [
+          "squirrel"
+        ],
+        "clip_ids": [
+          11653658
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Meerkat",
+        "narration": "Watched the sky all morning. He was only checking for hawks.",
+        "queries": [
+          "meerkat"
+        ],
+        "clip_ids": [
+          37784239
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Duck",
+        "narration": "Called it a beautiful day. The studio is underwater.",
+        "queries": [
+          "duck"
+        ],
+        "clip_ids": [
+          34565688
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The squirrel has started storing things in my car."
+  },
+  "cover": {
+    "item": 1
+  }
+}

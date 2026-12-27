@@ -1,0 +1,50 @@
+{
+  "title": "I Did Karaoke With A Rooster",
+  "description": "I Did Karaoke With A Rooster\n\nClips: Alexandre Bordon, ROMAN ODINTSOV, Anurag Gusain",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "I Did Karaoke With A Rooster",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Monkey",
+        "narration": "Took the microphone and wouldn't share. He was two bites in.",
+        "queries": [
+          "monkey"
+        ],
+        "clip_ids": [
+          30177797
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Parrot",
+        "narration": "Sang my song. In my voice. Better than me.",
+        "queries": [
+          "parrot"
+        ],
+        "clip_ids": [
+          12715048
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Rooster",
+        "narration": "Only takes one request. It's sunrise.",
+        "queries": [
+          "rooster"
+        ],
+        "clip_ids": [
+          34967350
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The monkey says the microphone needed salt."
+  }
+}

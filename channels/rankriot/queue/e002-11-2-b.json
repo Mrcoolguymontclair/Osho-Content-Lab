@@ -1,0 +1,53 @@
+{
+  "title": "Worst Car Salesmen, Ranked",
+  "description": "Worst Car Salesmen, Ranked\n\nClips: SABIK  NISAM, RDNE Stock project, Cengiz Z",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "b",
+  "follows": "",
+  "script": {
+    "title": "Worst Car Salesmen, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Monkey",
+        "narration": "Let me take it for a drive. The steering wheel was extra.",
+        "queries": [
+          "monkey"
+        ],
+        "clip_ids": [
+          27975033
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Llama",
+        "narration": "Wouldn't come down on the price. He looked down on me instead.",
+        "queries": [
+          "llama"
+        ],
+        "clip_ids": [
+          7781797
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Pigeon",
+        "narration": "Every car on the lot is white now. They didn't arrive white.",
+        "queries": [
+          "pigeon"
+        ],
+        "clip_ids": [
+          5177721
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The monkey is now selling the tires separately."
+  },
+  "cover": {
+    "item": 1
+  }
+}

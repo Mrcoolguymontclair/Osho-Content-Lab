@@ -1,0 +1,50 @@
+{
+  "title": "Worst Museum Guards, Ranked",
+  "description": "Worst Museum Guards, Ranked\n\nClips: ROMAN ODINTSOV, C1 Superstar, Doğan Alpaslan  Demir",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "b",
+  "follows": "",
+  "script": {
+    "title": "Worst Museum Guards, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Parrot",
+        "narration": "Someone asked for the alarm code. He was happy to help.",
+        "queries": [
+          "parrot"
+        ],
+        "clip_ids": [
+          12715003
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Cat",
+        "narration": "There was a vase on the shelf. He felt strongly about that.",
+        "queries": [
+          "cat"
+        ],
+        "clip_ids": [
+          36242518
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Pigeon",
+        "narration": "Protects the statues. That's his word for it.",
+        "queries": [
+          "pigeon"
+        ],
+        "clip_ids": [
+          41009466
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The parrot has also mentioned where the safe is."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Worst Flight Attendants, Ranked",
+  "description": "Worst Flight Attendants, Ranked\n\nClips: Shuttercraftsman, Joolsmagools  ®️, ROMAN ODINTSOV",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "b",
+  "follows": "",
+  "script": {
+    "title": "Worst Flight Attendants, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Rabbit",
+        "narration": "Ran through the safety rules in two seconds. He mentioned an exit.",
+        "queries": [
+          "rabbit"
+        ],
+        "clip_ids": [
+          36757432
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Lemur",
+        "narration": "Stared at my snack until I offered it. That was the meal service.",
+        "queries": [
+          "lemur"
+        ],
+        "clip_ids": [
+          37835684
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Ostrich",
+        "narration": "Welcomed us aboard. It's the closest he's been to flying.",
+        "queries": [
+          "ostrich"
+        ],
+        "clip_ids": [
+          11025447
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The rabbit has already found the exit."
+  }
+}

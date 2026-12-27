@@ -1,0 +1,50 @@
+{
+  "title": "I Told A Parrot My Secret",
+  "description": "I Told A Parrot My Secret\n\nClips: Fatıma Acunman, Irina Fedotova, ROMAN ODINTSOV",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "I Told A Parrot My Secret",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Cow",
+        "narration": "Thought about it for nine hours. Had no comment.",
+        "queries": [
+          "cow"
+        ],
+        "clip_ids": [
+          28159631
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Owl",
+        "narration": "Asked who. I told him. He asked again.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          34656427
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Parrot",
+        "narration": "Promised not to repeat it. He repeated that too.",
+        "queries": [
+          "parrot"
+        ],
+        "clip_ids": [
+          12715001
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The cow is still thinking it over."
+  }
+}

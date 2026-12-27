@@ -1,0 +1,53 @@
+{
+  "title": "Worst Librarians, Ranked",
+  "description": "Worst Librarians, Ranked\n\nClips: Efrem  Efre, bunny head, Joolsmagools  ®️",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "b",
+  "follows": "",
+  "script": {
+    "title": "Worst Librarians, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Goose",
+        "narration": "Told everyone to be quiet. That was the loudest part.",
+        "queries": [
+          "goose"
+        ],
+        "clip_ids": [
+          36566892
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Rabbit",
+        "narration": "Loved the cookbook. He only got through the salads.",
+        "queries": [
+          "rabbit"
+        ],
+        "clip_ids": [
+          34087879
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Tortoise",
+        "narration": "I asked for a new release. It's a classic now.",
+        "queries": [
+          "tortoise"
+        ],
+        "clip_ids": [
+          38053062
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The goose has fined me for breathing."
+  },
+  "cover": {
+    "item": 2
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "My Taxi Driver Was A Tortoise",
+  "description": "My Taxi Driver Was A Tortoise\n\nClips: JMarc Sire, Joolsmagools  ®️",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "My Taxi Driver Was A Tortoise",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Donkey",
+        "narration": "Stopped halfway. We're both waiting for him to change his mind.",
+        "queries": [
+          "donkey"
+        ],
+        "clip_ids": [
+          14928361
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Ostrich",
+        "narration": "Arrived in one minute. He doesn't have a car.",
+        "queries": [
+          "ostrich"
+        ],
+        "clip_ids": [
+          36123237
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Tortoise",
+        "narration": "Got me to the airport. The airline had gone out of business.",
+        "queries": [
+          "tortoise"
+        ],
+        "clip_ids": [
+          36135273
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The donkey would like five stars."
+  }
+}

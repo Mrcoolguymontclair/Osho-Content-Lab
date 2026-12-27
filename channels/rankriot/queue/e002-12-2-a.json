@@ -1,0 +1,50 @@
+{
+  "title": "I Shared A Hotel Room With An Owl",
+  "description": "I Shared A Hotel Room With An Owl\n\nClips: Zeynep Gül Ceylan, Frank Litschel, teyi  徐",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "I Shared A Hotel Room With An Owl",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Tortoise",
+        "narration": "Took the stairs. He should be here by checkout.",
+        "queries": [
+          "tortoise"
+        ],
+        "clip_ids": [
+          32419310
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Monkey",
+        "narration": "Emptied the minibar. Put it all under my name.",
+        "queries": [
+          "monkey"
+        ],
+        "clip_ids": [
+          32862904
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Owl",
+        "narration": "Slept all day. At midnight he wanted to talk.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          16669815
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The tortoise has reached the second floor."
+  }
+}

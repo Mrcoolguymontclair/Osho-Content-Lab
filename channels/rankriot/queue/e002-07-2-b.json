@@ -1,0 +1,53 @@
+{
+  "title": "Worst Chefs, Ranked",
+  "description": "Worst Chefs, Ranked\n\nClips: Kenan Turguç, Joolsmagools  ®️, Papy Nounn",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "b",
+  "follows": "",
+  "script": {
+    "title": "Worst Chefs, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Seagull",
+        "narration": "Never cooks. Everything he serves came off another table.",
+        "queries": [
+          "seagull"
+        ],
+        "clip_ids": [
+          34582238
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Lemur",
+        "narration": "Tasted the salad to be sure. There is no salad.",
+        "queries": [
+          "lemur"
+        ],
+        "clip_ids": [
+          37765567
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Rooster",
+        "narration": "Took the omelette off the menu. He won't discuss it.",
+        "queries": [
+          "rooster"
+        ],
+        "clip_ids": [
+          34691695
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The seagull has opened a second location."
+  },
+  "cover": {
+    "item": 2
+  }
+}

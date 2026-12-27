@@ -1,0 +1,50 @@
+{
+  "title": "My Plumber Is A Duck",
+  "description": "My Plumber Is A Duck\n\nClips: Squirrel, yudith djo, Larkkid Dung",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "My Plumber Is A Duck",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Squirrel",
+        "narration": "Found the leak. Filled it with acorns. It's holding.",
+        "queries": [
+          "squirrel"
+        ],
+        "clip_ids": [
+          34710380
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Meerkat",
+        "narration": "Dug up the whole yard. The sink is upstairs.",
+        "queries": [
+          "meerkat"
+        ],
+        "clip_ids": [
+          32027757
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Duck",
+        "narration": "The basement is still flooded. He's asked me to leave it.",
+        "queries": [
+          "duck"
+        ],
+        "clip_ids": [
+          39855288
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The squirrel is coming back for the acorns."
+  }
+}

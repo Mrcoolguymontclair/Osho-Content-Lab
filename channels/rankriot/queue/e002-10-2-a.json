@@ -1,0 +1,50 @@
+{
+  "title": "I Let A Cat House Sit",
+  "description": "I Let A Cat House Sit\n\nClips: Tatsiana Kudry, Ammad Rasool, C1 Superstar",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e002",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "I Let A Cat House Sit",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Seagull",
+        "narration": "The fridge is empty. He says it was like that.",
+        "queries": [
+          "seagull"
+        ],
+        "clip_ids": [
+          34206269
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Goat",
+        "narration": "Watered the plants. Then he ate them. He says they were ready.",
+        "queries": [
+          "goat"
+        ],
+        "clip_ids": [
+          20523317
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Cat",
+        "narration": "Looked after my goldfish. I don't have a goldfish now.",
+        "queries": [
+          "cat"
+        ],
+        "clip_ids": [
+          36242522
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The seagull has asked when I travel next."
+  }
+}
