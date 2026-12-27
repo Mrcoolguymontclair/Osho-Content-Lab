@@ -16,7 +16,7 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Approved without edits | 0 |
 | Rejected | 16 |
 | Rejected after passing every check | 0 of 0 (counted from 2026-12-26) |
-| Work per posted video | 8 minutes (25 minutes, 3 videos) |
+| Work per posted video | 12 minutes (37 minutes, 3 videos) |
 | Median render time | 62s |
 
 ## Experiments
@@ -38,6 +38,7 @@ Every edited or rejected video, by its main fault.
 
 | When (UTC) | Minutes | Done |
 |---|---|---|
+| 2026-12-27 06:49 | 12 | Audited the setup: added a failure alarm, proved the stats on YouTube, recorded subscribers, blocked night posts, listed 5 open risks |
 | 2026-12-26 20:48 | 12 | Built the live dashboard |
 | 2026-12-26 20:35 | 13 | Queued test 2 (12 videos, 8 minutes), then built the experiment pages, predictions and view history |
 
