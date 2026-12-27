@@ -319,8 +319,8 @@ Known risks, 27 December 2026:
   not "no difference". Check the guess once real numbers are in.
 - **YouTube won't pay for videos that look mass-produced from a template,** and calls AI-made ones out by
   name. One voice, one layout and 4 posts a day is close to that. It matters once the channel could earn.
-- **Comments aren't read yet.** The code is ready, but the channel's sign-in may not read them (tried 27 December
-  2026). It needs a YouTube Data API key, saved as the repository secret `YOUTUBE_API_KEY`.
+- **No comments yet.** They are read on every run with a public-data key (secret `YOUTUBE_API_KEY`); the first 4
+  videos had none on 27 December 2026. Nothing acts on them alone.
 - **The queue needs Claude.** No video has passed without edits, so posting stops once the queue is empty.
 - **The goal has no numbers for growth,** so nothing says when to drop a format.
 
