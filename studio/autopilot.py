@@ -488,6 +488,25 @@ def _report(google, video_id: str, start: date, end: date, metrics: str) -> dict
     return dict(zip((h["name"] for h in data.get("columnHeaders", [])), rows[0])) if rows else {}
 
 
+COUNTS, WATCHED = "views,engagedViews,likes,subscribersGained", "averageViewPercentage,averageViewDuration"
+
+
+def prove_stats(channel: Channel, google) -> str:
+    """Read the numbers that decide experiments for a video old enough to have them, so a missing
+    permission or a wrong name shows up now and not when the first result is due."""
+    old = max(channel.log.get("hidden", []), key=lambda v: v["views"], default=None)
+    if not old:
+        return "No old video to try the stats on"
+    start, end = date.fromisoformat(old["published"][:10]), now().date()
+    found = {**_report(google, old["video_id"], start, end, COUNTS),
+             **_report(google, old["video_id"], start, end, WATCHED)}
+    missing = [n for n in f"{COUNTS},{WATCHED}".split(",") if n not in found]
+    if missing:
+        raise StudioError(f"YouTube's stats came back without {', '.join(missing)}")
+    return (f"Stats work: an old video has {found['views']} views, {found['engagedViews']} past the first seconds, "
+            f"{found['averageViewPercentage']:.0f}% watched")
+
+
 def measure(channel: Channel, google) -> int:
     """Read stats for every video whose window is complete. Returns how many."""
     count = 0
@@ -497,10 +516,10 @@ def measure(channel: Channel, google) -> int:
         if "stats" in post or now().date() < end + timedelta(days=STATS_DELAY):
             continue
         late = now().date() >= end + timedelta(days=GIVE_UP_DAYS)
-        counts = _report(google, post["video_id"], start, end, "views,engagedViews,likes,subscribersGained")
+        counts = _report(google, post["video_id"], start, end, COUNTS)
         if not counts and not late:
             continue  # YouTube hasn't finished its numbers; ask again next time
-        watched = _report(google, post["video_id"], start, end, "averageViewPercentage,averageViewDuration")
+        watched = _report(google, post["video_id"], start, end, WATCHED)
         post["stats"] = {"views": 0, "engagedViews": 0, **counts, **watched}
         count += 1
     return count
@@ -644,6 +663,9 @@ def tick(channel: Channel, post: bool = True) -> list[str]:
     try:
         google = channel.google()
         said.append(f"Connected to {channel.plan['name']}")
+        count = channel.details(google).get("statistics", {}).get("subscriberCount")
+        if count is not None:
+            channel.log.setdefault("subscribers", {})[now().date().isoformat()] = int(count)
         # A refusal of either is noted, and doesn't stop posting
         said += filter(None, [hide_old(channel, google), dress(channel, google)])
         if post:
@@ -652,6 +674,8 @@ def tick(channel: Channel, post: bool = True) -> list[str]:
             before = len(channel.log["posted"])
             said.append(post_next(channel, google))
             said += dress_posts(channel, google, patience=6 if len(channel.log["posted"]) > before else 0)
+        else:
+            said.append(prove_stats(channel, google))
         channel.log.pop("last_error", None)
     except StudioError as error:
         channel.log["last_error"] = str(error)

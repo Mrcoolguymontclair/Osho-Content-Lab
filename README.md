@@ -226,8 +226,8 @@ Claude runs the RankRiot channel through this app to reach the [goal](#goal). Cl
 fixes jokes and approves videos today; each week should need less of that. Each experiment should
 teach the app something it can use on any channel.
 It has posted for real since 25 December 2026: posts, covers, the banner and view counts all work on
-YouTube. Reading who stayed and how much they watched is only tested against a stand-in, because
-the first video's numbers aren't out yet.
+YouTube.Who stayed and how much they watched can be read too,
+shown on an old video; no new video's numbers are out yet.
 
 **Old videos:** `hide_old` in `plan.json` sets videos from before a date to private, never deletes
 them, and lists each one with its views in `log.json`. It hides nothing if it finds more than `most`.
@@ -306,6 +306,10 @@ days (`add --follows <id>`), and they may take one post in four. The rest stay o
 
 **Reports:** a weekly email with what was posted, results, app changes and problems. GitHub
 opens an issue with the numbers if Claude hasn't sent one.
+
+**When something breaks:** the run opens a GitHub issue called "RankRiot has a problem" assigned to the
+owner, which GitHub emails, and closes it when a run works again. **Run workflow** with "Fail on purpose"
+tests it. Every plan change also reads an old video's stats, so a broken permission shows up early.
 
 **What Claude may change:** the owner has given it full control of every channel on the project's
 Google account, new channels included, **except "oshostudios", which nothing may touch**. The

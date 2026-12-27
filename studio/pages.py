@@ -168,6 +168,7 @@ def logbook(channel: Channel) -> str:
     lines = [f"# {channel.plan['name']} log", "", BUILT, "", "## Totals", "", *_table(["Measure", "Number"], [
         ["Posted", len(posted)],
         ["Views so far", sum(p.get("views_now", 0) for p in posted)],
+        ["Subscribers", next(reversed(channel.log.get("subscribers", {"": "not read"}).values()))],
         ["Waiting to post", sum(bool(e.get("experiment")) for e in queue)],
         ["In reserve", sum(not e.get("experiment") for e in queue)],
         ["Videos reviewed", len(reviews)],
@@ -204,7 +205,7 @@ def status(channel: Channel) -> dict:
         "name": channel.plan["name"], "status": channel.plan["status"], "problem": channel.problem,
         "last_error": channel.log.get("last_error", ""), "last_run": channel.log.get("last_run", ""),
         "said": channel.log.get("said", []), "first_hour": autopilot.FIRST_HOUR,
-        "posts_a_day": autopilot.POSTS_A_DAY, "next_post": soonest.isoformat(timespec="minutes") if soonest else "",
+        "subscribers": channel.log.get("subscribers", {}), "posts_a_day": autopilot.POSTS_A_DAY, "next_post": soonest.isoformat(timespec="minutes") if soonest else "",
         "posts": [{k: p.get(k) for k in ("title", "video_id", "experiment", "arm", "at", "views_now", "views", "stats")}
                   for p in posted],
         "queue": [{k: e.get(k, "") for k in ("title", "experiment", "arm")} for e in queue],

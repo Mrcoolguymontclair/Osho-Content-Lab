@@ -501,3 +501,13 @@ def test_the_dashboard_says_when_the_next_post_can_go(channel, clock):
     assert soonest() == "2027-01-05T13:00+00:00"  # four are up, so tomorrow
     channel.plan["status"] = "paused"
     assert soonest() == ""
+
+
+def test_a_check_proves_the_stats_can_be_read(channel, monkeypatch):
+    google = Google()
+    monkeypatch.setattr(autopilot.Channel, "google", lambda self: google)
+    channel.log["hidden"] = [{"video_id": "old", "views": 9, "published": "2026-01-02T00:00:00Z"}]
+    with pytest.raises(StudioError, match="without views, engagedViews"):
+        autopilot.tick(channel, post=False)
+    google.stats["old"] = stats(.5)
+    assert "50.0 past the first seconds" in autopilot.tick(channel, post=False)[-1]

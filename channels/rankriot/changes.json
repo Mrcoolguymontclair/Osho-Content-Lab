@@ -215,6 +215,12 @@
       "experiment": "",
       "change": "A live dashboard shows what's going on",
       "why": "Seeing the channel's state meant opening several files. The page reads one small file the timer writes on every run"
+    },
+    {
+      "on": "2026-12-27",
+      "experiment": "",
+      "change": "Failures open an issue, stats are proven early, subscribers are recorded",
+      "why": "Audit after 4 posts: the clock's runs belong to a bot, so a failure emailed nobody; the numbers that decide experiments had never been read from YouTube; the goal needs subscriber growth but 0 readings were kept"
     }
   ]
 }

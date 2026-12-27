@@ -214,7 +214,7 @@ def channel(google=None) -> str:
 
 def channel_details(google=None) -> dict:
     response = _call(google or _google(), "GET", CHANNEL_URL, params={
-        "part": "snippet,contentDetails,brandingSettings", "mine": "true"})
+        "part": "snippet,contentDetails,brandingSettings,statistics", "mine": "true"})
     if response.status_code != 200:
         raise StudioError(f"Couldn't read your channel. {_explain(response)}")
     items = response.json().get("items")

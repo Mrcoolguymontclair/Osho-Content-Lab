@@ -63,13 +63,15 @@ function curve(p){ // views by age, once there are enough readings to show a sha
   const all=[[0,0],...pts],w=all.at(-1)[0],h=Math.max(1,...all.map(q=>q[1]));
   return`<svg viewBox="0 0 100 50" preserveAspectRatio="none" role="img" aria-label="Views over time"><polyline fill="none" stroke="#ffd60a" stroke-width="2" vector-effect="non-scaling-stroke" points="${all.map(q=>`${(q[0]/w*100).toFixed(2)},${(48-q[1]/h*46).toFixed(2)}`).join(" ")}"/></svg>`;
 }
+function subs(d){const n=Object.values(d.subscribers||{});if(!n.length)return"";
+  const up=n.at(-1)-n[0];return` · ${num(n.at(-1))} subscribers${n.length>1?` (${up<0?"":"+"}${num(up)})`:""}`}
 function draw(d){
   const [bad,text]=state(d);$("state").textContent=text;$("state").className=bad?"bad":"";
   const today=d.posts.filter(p=>byUtcDay(p.at)===byUtcDay(Date.now())).length;
   const soon=d.next_post&&new Date(d.next_post)>Date.now();
   const tests=d.queue.filter(q=>q.experiment).length;
   $("top").innerHTML=[
-    [num(d.posts.reduce((s,p)=>s+(p.views_now||0),0)),"views on "+d.posts.length+" new videos"],
+    [num(d.posts.reduce((s,p)=>s+(p.views_now||0),0)),"views on "+d.posts.length+" new videos"+subs(d)],
     [`${today} of ${d.posts_a_day}`,"posted today (UTC day)"],
     [!d.next_post?"None":soon?day(d.next_post)+clock(d.next_post):"Any time","next post, your time. Up to an hour later"],
     [d.queue.length,`videos ready: ${tests} for tests, ${d.queue.length-tests} spare`]
