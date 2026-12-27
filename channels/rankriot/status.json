@@ -3,15 +3,17 @@
  "status": "running",
  "problem": "",
  "last_error": "",
- "last_run": "2026-12-27T00:41:42+00:00",
+ "last_run": "2026-12-27T06:48:02+00:00",
  "said": [
   "Connected to RankRiot",
-  "Measured 0 videos",
-  "Not posting: the last post was too recent"
+  "Stats work: an old video has 969 views, 224 past the first seconds, 32% watched"
  ],
  "first_hour": 13,
+ "subscribers": {
+  "2026-12-27": 10
+ },
  "posts_a_day": 4,
- "next_post": "2026-12-27T13:11+00:00",
+ "next_post": "2026-12-27T13:03+00:00",
  "posts": [
   {
    "title": "Animals You Don't Want On Your Flight",
@@ -300,6 +302,12 @@
  ],
  "changes": [
   {
+   "on": "2026-12-27",
+   "experiment": "",
+   "change": "Failures open an issue, stats are proven early, subscribers are recorded",
+   "why": "Audit after 4 posts: the clock's runs belong to a bot, so a failure emailed nobody; the numbers that decide experiments had never been read from YouTube; the goal needs subscriber growth but 0 readings were kept"
+  },
+  {
    "on": "2026-12-26",
    "experiment": "",
    "change": "A live dashboard shows what's going on",
@@ -328,12 +336,6 @@
    "experiment": "e002",
    "change": "Test 2 queued: story titles or list titles",
    "why": "10 rankings came from the reserve with new titles, 2 are new from lines the app wrote. The reserve is down to 18 of 28 and needs refilling"
-  },
-  {
-   "on": "2026-12-26",
-   "experiment": "",
-   "change": "A clock that restarts itself starts the posts",
-   "why": "GitHub's schedule started nothing between 03:03 and 18:25 UTC, with 14:17 and two hourly tries due"
   }
  ]
 }

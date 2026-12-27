@@ -8,6 +8,7 @@ Built by the timer from the JSON files. Don't edit it by hand.
 |---|---|
 | Posted | 4 |
 | Views so far | 2449 |
+| Subscribers | 10 |
 | Waiting to post | 20 |
 | In reserve | 18 |
 | Videos reviewed | 84 |
@@ -44,6 +45,7 @@ Every edited or rejected video, by its main fault.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-27 |  | Failures open an issue, stats are proven early, subscribers are recorded | Audit after 4 posts: the clock's runs belong to a bot, so a failure emailed nobody; the numbers that decide experiments had never been read from YouTube; the goal needs subscriber growth but 0 readings were kept |
 | 2026-12-26 |  | A live dashboard shows what's going on | Seeing the channel's state meant opening several files. The page reads one small file the timer writes on every run |
 | 2026-12-26 |  | Every experiment gets a page with a prediction and a decision; views are kept over time | Before this, 0 of 2 experiments had a prediction, each run overwrote the last view count, and 22 of 84 reviews only said 'lines written by hand' |
 | 2026-12-26 | e001 | The first video has the old voice spacing | It posted before the 25 December fix, so it has a 0.21s pause mid-sentence that the other 11 don't. Posts now record the app version |
