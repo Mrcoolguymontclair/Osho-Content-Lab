@@ -3,12 +3,10 @@
  "status": "running",
  "problem": "",
  "last_error": "",
- "last_run": "2026-12-27T19:32:33+00:00",
+ "last_run": "2026-12-27T19:42:03+00:00",
  "said": [
   "Connected to RankRiot",
-  "Measured 0 videos",
-  "Posted Somebody Wore The Same Suit: https://youtube.com/shorts/brBmla3Ixrg",
-  "Set the cover of Somebody Wore The Same Suit",
+  "Stats work: an old video has 969 views, 224 past the first seconds, 32% watched",
   "Read 0 comments on recent videos"
  ],
  "first_hour": 13,
@@ -16,7 +14,7 @@
   "2026-12-27": 11
  },
  "posts_a_day": 4,
- "next_post": "2026-12-27T22:17+00:00",
+ "next_post": "2026-12-27T22:27+00:00",
  "posts": [
   {
    "title": "Animals You Don't Want On Your Flight",
@@ -324,6 +322,66 @@
    "arm": "a"
   },
   {
+   "title": "My Plumber Is A Duck",
+   "experiment": "e002",
+   "arm": "a"
+  },
+  {
+   "title": "Worst Chefs, Ranked",
+   "experiment": "e002",
+   "arm": "b"
+  },
+  {
+   "title": "Worst Weather Reporters, Ranked",
+   "experiment": "e002",
+   "arm": "b"
+  },
+  {
+   "title": "I Told A Parrot My Secret",
+   "experiment": "e002",
+   "arm": "a"
+  },
+  {
+   "title": "My Taxi Driver Was A Tortoise",
+   "experiment": "e002",
+   "arm": "a"
+  },
+  {
+   "title": "Worst Museum Guards, Ranked",
+   "experiment": "e002",
+   "arm": "b"
+  },
+  {
+   "title": "Worst Librarians, Ranked",
+   "experiment": "e002",
+   "arm": "b"
+  },
+  {
+   "title": "I Let A Cat House Sit",
+   "experiment": "e002",
+   "arm": "a"
+  },
+  {
+   "title": "I Did Karaoke With A Rooster",
+   "experiment": "e002",
+   "arm": "a"
+  },
+  {
+   "title": "Worst Car Salesmen, Ranked",
+   "experiment": "e002",
+   "arm": "b"
+  },
+  {
+   "title": "Worst Flight Attendants, Ranked",
+   "experiment": "e002",
+   "arm": "b"
+  },
+  {
+   "title": "I Shared A Hotel Room With An Owl",
+   "experiment": "e002",
+   "arm": "a"
+  },
+  {
    "title": "I Am On Lookout Duty",
    "experiment": "",
    "arm": ""
@@ -414,6 +472,18 @@
  "changes": [
   {
    "on": "2026-12-27",
+   "experiment": "",
+   "change": "The joke judge sees rejected lines and grades twice",
+   "why": "On 119 fresh jokes marked blind it put the better one first 61% of the time, 51% before; 50% is guessing. Its final three picks were no better than chance yet, so jokes still need a person"
+  },
+  {
+   "on": "2026-12-27",
+   "experiment": "e002",
+   "change": "Test 2 has all 24 videos",
+   "why": "6 more a side, 3 of them re-rendered because an animal was hard to see. Both tests now hold 43 unposted videos, about 11 days at 4 a day; the reserve is 12 of 28"
+  },
+  {
+   "on": "2026-12-27",
    "experiment": "e001",
    "change": "Test 1 has all 24 videos",
    "why": "6 new rankings and 6 monologues moved from the reserve, which is down to 12 of 28. Test 2 still needs 12 more"
@@ -435,18 +505,6 @@
    "experiment": "",
    "change": "Tests are 12 videos a side, not 6",
    "why": "Simulated at a guessed medium spread: a real 20% gain is found 82% of the time, not 58%. Changed before any result was in"
-  },
-  {
-   "on": "2026-12-27",
-   "experiment": "",
-   "change": "Failures open an issue, stats are proven early, subscribers are recorded",
-   "why": "Audit after 4 posts: the clock's runs belong to a bot, so a failure emailed nobody; the numbers that decide experiments had never been read from YouTube; the goal needs subscriber growth but 0 readings were kept"
-  },
-  {
-   "on": "2026-12-26",
-   "experiment": "",
-   "change": "A live dashboard shows what's going on",
-   "why": "Seeing the channel's state meant opening several files. The page reads one small file the timer writes on every run"
   }
  ]
 }

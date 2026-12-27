@@ -9,15 +9,15 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Posted | 7 |
 | Views so far | 4840 |
 | Subscribers | 11 |
-| Waiting to post | 29 |
+| Waiting to post | 41 |
 | In reserve | 12 |
-| Videos reviewed | 92 |
-| Approved | 74 |
+| Videos reviewed | 108 |
+| Approved | 87 |
 | Approved without edits | 0 |
-| Rejected | 18 |
-| Rejected after passing every check | 2 of 8 (counted from 2026-12-26) |
-| Work per posted video | 11 minutes (67 minutes, 6 videos) |
-| Median render time | 60s |
+| Rejected | 21 |
+| Rejected after passing every check | 5 of 24 (counted from 2026-12-26) |
+| Work per posted video | 14 minutes (86 minutes, 6 videos) |
+| Median render time | 58s |
 
 ## Experiments
 
@@ -37,13 +37,14 @@ Every edited or rejected video, by its main fault.
 | Fault | Videos |
 |---|---|
 | not recorded | 84 |
-| joke | 6 |
-| clip | 2 |
+| joke | 19 |
+| clip | 5 |
 
 ## Work sessions
 
 | When (UTC) | Minutes | Done |
 |---|---|---|
+| 2026-12-27 19:40 | 19 | Filled test 2, made the joke judge better (51% to 61%), sent the weekly report |
 | 2026-12-27 07:02 | 30 | Doubled tests to 12 a side, filled test 1, tied tests to goals, added app-against-app tests, built comment reading |
 | 2026-12-27 06:49 | 12 | Audited the setup: added a failure alarm, proved the stats on YouTube, recorded subscribers, blocked night posts, listed 5 open risks |
 | 2026-12-26 20:48 | 12 | Built the live dashboard |
@@ -53,6 +54,8 @@ Every edited or rejected video, by its main fault.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-27 |  | The joke judge sees rejected lines and grades twice | On 119 fresh jokes marked blind it put the better one first 61% of the time, 51% before; 50% is guessing. Its final three picks were no better than chance yet, so jokes still need a person |
+| 2026-12-27 | e002 | Test 2 has all 24 videos | 6 more a side, 3 of them re-rendered because an animal was hard to see. Both tests now hold 43 unposted videos, about 11 days at 4 a day; the reserve is 12 of 28 |
 | 2026-12-27 | e001 | Test 1 has all 24 videos | 6 new rankings and 6 monologues moved from the reserve, which is down to 12 of 28. Test 2 still needs 12 more |
 | 2026-12-27 |  | The app can be tested old version against new | The owner's idea. No hand edits on either side, so viewers judge the writer itself; today 0 of 68 approved videos had none |
 | 2026-12-27 |  | Viewers' comments are read on every run, and every experiment names the goal it serves | Nobody read comments before, and 0 of 2 experiments were tied to a goal |
@@ -99,6 +102,22 @@ Every edited or rejected video, by its main fault.
 
 | Date | Video | Format | Length | Verdict | Edited | Fault | Notes |
 |---|---|---|---|---|---|---|---|
+| 2026-12-27 | worst-flight-attendants-ranked | joke_ranking | 18s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
+| 2026-12-27 | i-shared-a-hotel-room-with-an-owl | joke_ranking | 16s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
+| 2026-12-27 | worst-car-salesmen-ranked | joke_ranking | 18s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
+| 2026-12-27 | i-did-karaoke-with-a-rooster | joke_ranking | 18s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
+| 2026-12-27 | worst-librarians-ranked | joke_ranking | 16s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
+| 2026-12-27 | i-let-a-cat-house-sit | joke_ranking | 18s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
+| 2026-12-27 | worst-museum-guards-ranked | joke_ranking | 17s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
+| 2026-12-27 | my-taxi-driver-was-a-tortoise | joke_ranking | 17s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
+| 2026-12-27 | worst-weather-reporters-ranked | joke_ranking | 18s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
+| 2026-12-27 | i-told-a-parrot-my-secret | joke_ranking | 16s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
+| 2026-12-27 | worst-chefs-ranked | joke_ranking | 17s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
+| 2026-12-27 | my-plumber-is-a-duck | joke_ranking | 18s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
+| 2026-12-27 | i-shared-a-hotel-room-with-an-owl | joke_ranking | 16s | rejected | no | clip | the owl can hardly be seen in the tree |
+| 2026-12-27 | worst-flight-attendants-ranked | joke_ranking | 18s | rejected | no | clip | the ostrich's head can't be seen |
+| 2026-12-27 | worst-museum-guards-ranked | joke_ranking | 17s | rejected | no | clip | the parrot and the pigeon drift out of the picture |
+| 2026-12-27 | i-hired-a-duck-as-my-plumber | joke_ranking | 18s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
 | 2026-12-27 | worst-lifeguards-ranked | joke_ranking | 16s | approved | yes | joke | premise and all three jokes written by hand |
 | 2026-12-27 | worst-surgeons-ranked | joke_ranking | 17s | approved | yes | joke | picked other drafts, replaced the sleeping surgeon joke |
 | 2026-12-27 | worst-judges-ranked | joke_ranking | 18s | approved | yes | joke | picked other drafts, tightened two weak endings |
