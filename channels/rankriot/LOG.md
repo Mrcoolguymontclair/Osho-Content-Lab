@@ -6,24 +6,24 @@ Built by the timer from the JSON files. Don't edit it by hand.
 
 | Measure | Number |
 |---|---|
-| Posted | 4 |
-| Views so far | 2946 |
+| Posted | 5 |
+| Views so far | 3392 |
 | Subscribers | 10 |
-| Waiting to post | 32 |
+| Waiting to post | 31 |
 | In reserve | 12 |
 | Videos reviewed | 92 |
 | Approved | 74 |
 | Approved without edits | 0 |
 | Rejected | 18 |
 | Rejected after passing every check | 2 of 8 (counted from 2026-12-26) |
-| Work per posted video | 22 minutes (67 minutes, 3 videos) |
+| Work per posted video | 17 minutes (67 minutes, 4 videos) |
 | Median render time | 60s |
 
 ## Experiments
 
 | Test | Question | Goal it serves | Status | Learned | App change |
 |---|---|---|---|---|---|
-| [e001](experiments/e001.md) | Do joke rankings or animal monologues keep people watching? | 5. Learn from results | 4 of 24 posted |  |  |
+| [e001](experiments/e001.md) | Do joke rankings or animal monologues keep people watching? | 5. Learn from results | 5 of 24 posted |  |  |
 | [e002](experiments/e002.md) | Do story titles or list titles keep people watching? | 1. Make good videos alone | 0 of 24 posted |  |  |
 
 ## What viewers said
