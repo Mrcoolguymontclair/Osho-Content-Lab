@@ -7,7 +7,7 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Measure | Number |
 |---|---|
 | Posted | 7 |
-| Views so far | 4840 |
+| Views so far | 5091 |
 | Subscribers | 11 |
 | Waiting to post | 41 |
 | In reserve | 12 |
@@ -55,7 +55,7 @@ Every edited or rejected video, by its main fault.
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
 | 2026-12-27 |  | The joke judge sees rejected lines and grades twice | On 119 fresh jokes marked blind it put the better one first 61% of the time, 51% before; 50% is guessing. Its final three picks were no better than chance yet, so jokes still need a person |
-| 2026-12-27 | e002 | Test 2 has all 24 videos | 6 more a side, 3 of them re-rendered because an animal was hard to see. Both tests now hold 43 unposted videos, about 11 days at 4 a day; the reserve is 12 of 28 |
+| 2026-12-27 | e002 | Test 2 has all 24 videos | 6 more a side, 3 of them re-rendered because an animal was hard to see. Both tests now hold 41 unposted videos, about 10 days at 4 a day; the reserve is 12 of 28 |
 | 2026-12-27 | e001 | Test 1 has all 24 videos | 6 new rankings and 6 monologues moved from the reserve, which is down to 12 of 28. Test 2 still needs 12 more |
 | 2026-12-27 |  | The app can be tested old version against new | The owner's idea. No hand edits on either side, so viewers judge the writer itself; today 0 of 68 approved videos had none |
 | 2026-12-27 |  | Viewers' comments are read on every run, and every experiment names the goal it serves | Nobody read comments before, and 0 of 2 experiments were tied to a goal |
