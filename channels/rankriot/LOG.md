@@ -21,10 +21,14 @@ Built by the timer from the JSON files. Don't edit it by hand.
 
 ## Experiments
 
-| Test | Question | Status | Learned | App change |
-|---|---|---|---|---|
-| [e001](experiments/e001.md) | Do joke rankings or animal monologues keep people watching? | 4 of 12 posted |  |  |
-| [e002](experiments/e002.md) | Do story titles or list titles keep people watching? | 0 of 12 posted |  |  |
+| Test | Question | Goal it serves | Status | Learned | App change |
+|---|---|---|---|---|---|
+| [e001](experiments/e001.md) | Do joke rankings or animal monologues keep people watching? | 5. Learn from results | 4 of 24 posted |  |  |
+| [e002](experiments/e002.md) | Do story titles or list titles keep people watching? | 1. Make good videos alone | 0 of 24 posted |  |  |
+
+## What viewers said
+
+None yet.
 
 ## What the app got wrong
 
@@ -46,6 +50,9 @@ Every edited or rejected video, by its main fault.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-27 |  | The app can be tested old version against new | The owner's idea. No hand edits on either side, so viewers judge the writer itself; today 0 of 68 approved videos had none |
+| 2026-12-27 |  | Viewers' comments are read on every run, and every experiment names the goal it serves | Nobody read comments before, and 0 of 2 experiments were tied to a goal |
+| 2026-12-27 |  | Tests are 12 videos a side, not 6 | Simulated at a guessed medium spread: a real 20% gain is found 82% of the time, not 58%. Changed before any result was in |
 | 2026-12-27 |  | Failures open an issue, stats are proven early, subscribers are recorded | Audit after 4 posts: the clock's runs belong to a bot, so a failure emailed nobody; the numbers that decide experiments had never been read from YouTube; the goal needs subscriber growth but 0 readings were kept |
 | 2026-12-26 |  | A live dashboard shows what's going on | Seeing the channel's state meant opening several files. The page reads one small file the timer writes on every run |
 | 2026-12-26 |  | Every experiment gets a page with a prediction and a decision; views are kept over time | Before this, 0 of 2 experiments had a prediction, each run overwrote the last view count, and 22 of 84 reviews only said 'lines written by hand' |

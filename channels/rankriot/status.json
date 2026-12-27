@@ -3,17 +3,18 @@
  "status": "running",
  "problem": "",
  "last_error": "",
- "last_run": "2026-12-27T06:50:12+00:00",
+ "last_run": "2026-12-27T06:57:40+00:00",
  "said": [
   "Connected to RankRiot",
-  "Stats work: an old video has 969 views, 224 past the first seconds, 32% watched"
+  "Stats work: an old video has 969 views, 224 past the first seconds, 32% watched",
+  "Couldn't read the comments on Animals You Don't Want On Your Flight. HTTP 403: Request had insufficient authentication scopes."
  ],
  "first_hour": 13,
  "subscribers": {
   "2026-12-27": 10
  },
  "posts_a_day": 4,
- "next_post": "2026-12-27T13:05+00:00",
+ "next_post": "2026-12-27T13:12+00:00",
  "posts": [
   {
    "title": "Animals You Don't Want On Your Flight",
@@ -282,9 +283,10 @@
    "question": "Do joke rankings or animal monologues keep people watching?",
    "a": "joke ranking",
    "b": "animal monologue",
-   "status": "4 of 12 posted",
+   "goal": "Learn from results",
+   "status": "4 of 24 posted",
    "posted": 4,
-   "to_post": 8,
+   "to_post": 20,
    "prediction": "Rankings (A) win. Their first joke starts 0.8 seconds in, while a monologue has to set up its character first, so more people should stay past the first seconds. Moderately sure.",
    "learned": ""
   },
@@ -293,14 +295,34 @@
    "question": "Do story titles or list titles keep people watching?",
    "a": "a story title, like I Hired A Hippo To Babysit",
    "b": "a list title, like Worst Gym Partners, Ranked",
-   "status": "0 of 12 posted",
+   "goal": "Make good videos alone",
+   "status": "0 of 24 posted",
    "posted": 0,
-   "to_post": 12,
+   "to_post": 24,
    "prediction": "Story titles (A) win. The title is on screen from the first frame, and one person in trouble raises a question that a list doesn't. Not very sure: the jokes underneath are the same kind.",
    "learned": ""
   }
  ],
+ "comments": [],
  "changes": [
+  {
+   "on": "2026-12-27",
+   "experiment": "",
+   "change": "The app can be tested old version against new",
+   "why": "The owner's idea. No hand edits on either side, so viewers judge the writer itself; today 0 of 68 approved videos had none"
+  },
+  {
+   "on": "2026-12-27",
+   "experiment": "",
+   "change": "Viewers' comments are read on every run, and every experiment names the goal it serves",
+   "why": "Nobody read comments before, and 0 of 2 experiments were tied to a goal"
+  },
+  {
+   "on": "2026-12-27",
+   "experiment": "",
+   "change": "Tests are 12 videos a side, not 6",
+   "why": "Simulated at a guessed medium spread: a real 20% gain is found 82% of the time, not 58%. Changed before any result was in"
+  },
   {
    "on": "2026-12-27",
    "experiment": "",
@@ -318,24 +340,6 @@
    "experiment": "",
    "change": "Every experiment gets a page with a prediction and a decision; views are kept over time",
    "why": "Before this, 0 of 2 experiments had a prediction, each run overwrote the last view count, and 22 of 84 reviews only said 'lines written by hand'"
-  },
-  {
-   "on": "2026-12-26",
-   "experiment": "e001",
-   "change": "The first video has the old voice spacing",
-   "why": "It posted before the 25 December fix, so it has a 0.21s pause mid-sentence that the other 11 don't. Posts now record the app version"
-  },
-  {
-   "on": "2026-12-26",
-   "experiment": "e001",
-   "change": "Early views, from before the app kept every reading",
-   "why": "Animals You Don't Want On Your Flight: 278 at 2.1h, 749 at 20.5h. The Goose Who Bought A Lake: 126 at 2.5h, 151 at 3.0h. Read from the saved versions of log.json"
-  },
-  {
-   "on": "2026-12-26",
-   "experiment": "e002",
-   "change": "Test 2 queued: story titles or list titles",
-   "why": "10 rankings came from the reserve with new titles, 2 are new from lines the app wrote. The reserve is down to 18 of 28 and needs refilling"
   }
  ]
 }
