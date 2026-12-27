@@ -6,12 +6,13 @@ dashboard in docs/. Only the timer commits them, so they never clash with other 
 from __future__ import annotations
 
 import json
+import re
 import statistics
 from collections import Counter
 from datetime import datetime, timedelta
 
 from . import autopilot, config, publish
-from .autopilot import (MAX_LUCK, MIN_GAIN, MIN_VIDEOS, MIN_VIEWS, Channel, compare, hits, needs_decision)
+from .autopilot import (A_SIDE, MAX_LUCK, MIN_GAIN, MIN_VIDEOS, MIN_VIEWS, Channel, compare, hits, needs_decision)
 
 MARKS = (("1 hour", 1, 0.5, 3), ("1 day", 24, 18, 30), ("2 days", 48, 42, 54))  # aim, earliest, latest
 BUILT = "Built by the timer from the JSON files. Don't edit it by hand."
@@ -45,6 +46,17 @@ def views_at(post: dict, aim: float, earliest: float, latest: float) -> str:
 def _app(post: dict) -> str:
     app = post.get("app")
     return f"[{app['version']}]({config.REPO_URL}/tree/{app['commit']}/studio)" if app else "not recorded"
+
+
+def _quote(text: str) -> str:
+    """A stranger's words as plain text: no links, pictures or HTML of theirs on our pages."""
+    return re.sub(r"([\\`*_\[\]<>()#!~@])", r"\\\1", re.sub(r"(https?://|www\.)\S+", "(link)", text))
+
+
+def _comments(posted: list[dict]) -> list[str]:
+    rows = [(c["likes"], p, c) for p in posted for c in p.get("comments", [])]
+    rows.sort(key=lambda row: (-row[0], row[2]["at"]))
+    return _table(["Likes", "Comment", "Video"], [[likes, _quote(c["text"]), _link(p)] for likes, p, c in rows[:40]])
 
 
 def _verdict(result: str) -> str:
@@ -87,7 +99,8 @@ def experiment_page(channel: Channel, name: str) -> str:
     rows += [["queued", e["arm"].upper(), e["title"]] + [""] * 9
              for e in channel.queue() if e.get("experiment") == name]
     lines = [f"# {name}: {details['question']}", "", f"{BUILT} [All experiments](../LOG.md)", "",
-             f"**Status:** {_status(channel, name)}", "", f"- **A:** {details['a']}", f"- **B:** {details['b']}", "",
+             f"**Status:** {_status(channel, name)}", "", f"**Serves goal {details['goal']}:** {autopilot.goals()[details['goal']]}" if "goal" in details else "", "",
+             f"- **A:** {details['a']}", f"- **B:** {details['b']}", "",
              "## Prediction", ""]
     if guess:
         late = guess["already_posted"]
@@ -110,7 +123,18 @@ def experiment_page(channel: Channel, name: str) -> str:
                   "- **Next question:** " + (f"[{after['question']}]({end['next']}.md)" if after else end["next"]), ""]
     else:
         lines += ["Not yet.", ""]
+    if details.get("app"):
+        reviews = [r for r in publish._read(channel.folder / "reviews.json").get("reviews", [])
+                   if r.get("experiment") == name]
+        lines += ["## Drafts that passed untouched", "",
+                  "No script here was edited by hand, so each side shows what that version writes alone.", "",
+                  *_table(["Side", "App version", "Passed", "Reviewed"], [
+                      [arm.upper(), f"[{commit[:7]}]({config.REPO_URL}/tree/{commit}/studio)",
+                       sum(r["arm"] == arm and r["verdict"] == publish.APPROVED for r in reviews),
+                       sum(r["arm"] == arm for r in reviews)] for arm, commit in details["app"].items()])]
     changes = publish._read(channel.folder / "changes.json").get("changes", [])
+    lines += ["## What viewers said", "",
+              *_comments([p for p in channel.log["posted"] if p["experiment"] == name])]
     lines += ["## Notes along the way", "", *_table(
         ["Date", "What", "Evidence"], [[c["on"], c["change"], c["why"]] for c in changes if c["experiment"] == name])]
     return "\n".join(lines)
@@ -120,9 +144,11 @@ def _experiments(channel: Channel, folder: str) -> list[str]:
     rows = []
     for name, details in channel.plan["experiments"].items():
         end = details.get("decided", {})
-        rows.append([f"[{name}]({folder}{name}.md)", details["question"], _status(channel, name),
+        rows.append([f"[{name}]({folder}{name}.md)", details["question"],
+                     f"{details['goal']}. {autopilot.goals()[details['goal']]}" if "goal" in details else "",
+                     _status(channel, name),
                      end.get("learned", ""), end.get("change", "")])
-    return _table(["Test", "Question", "Status", "Learned", "App change"], rows)
+    return _table(["Test", "Question", "Goal it serves", "Status", "Learned", "App change"], rows)
 
 
 def summary(channel: Channel) -> str:
@@ -180,6 +206,7 @@ def logbook(channel: Channel) -> str:
          if since else "not measured yet"],
         ["Median render time", f"{statistics.median(times):.0f}s" if times else "not measured"]]),
         "## Experiments", "", *_experiments(channel, "experiments/"),
+        "## What viewers said", "", *_comments(posted),
         "## What the app got wrong", "", "Every edited or rejected video, by its main fault.", "",
         *_table(["Fault", "Videos"], [list(pair) for pair in faults.most_common()]),
         "## Work sessions", "",
@@ -210,11 +237,14 @@ def status(channel: Channel) -> dict:
                   for p in posted],
         "queue": [{k: e.get(k, "") for k in ("title", "experiment", "arm")} for e in queue],
         "experiments": [{
-            "id": name, "question": d["question"], "a": d["a"], "b": d["b"], "status": _status(channel, name),
+            "id": name, "question": d["question"], "a": d["a"], "b": d["b"],
+            "goal": autopilot.goals().get(d.get("goal"), ""), "status": _status(channel, name),
             "posted": sum(p["experiment"] == name for p in posted),
-            "to_post": sum(e.get("experiment") == name for e in queue),
+            "to_post": max(sum(e.get("experiment") == name for e in queue), 2 * A_SIDE - sum(p["experiment"] == name for p in posted)),
             "prediction": d.get("predicted", {}).get("what", ""),
             "learned": d.get("decided", {}).get("learned", "")} for name, d in channel.plan["experiments"].items()],
+        "comments": sorted(({**c, "title": p["title"]} for p in posted for c in p.get("comments", [])),
+                           key=lambda c: c["at"], reverse=True)[:8],
         "changes": changes[-6:][::-1]}
 
 

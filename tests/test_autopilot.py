@@ -25,6 +25,7 @@ class Google:
         self.name, self.videos, self.stats, self.titles = name, {}, {}, {}
         self.branding, self.banner_status = [], 200
         self.covers, self.cover_status = [], 200
+        self.comments, self.comment_status = [], 200
 
     def request(self, method, url, timeout, params=None, **sent):
         if url == autopilot.BANNER_URL:
@@ -42,6 +43,11 @@ class Google:
             return Reply(200, {"items": [{"id": "UC1", "snippet": {"title": self.name},
                                           "brandingSettings": {"channel": {"country": "US"}},
                                           "contentDetails": {"relatedPlaylists": {"uploads": "UU1"}}}]})
+        if url == autopilot.COMMENTS_URL:
+            return Reply(self.comment_status, {"items": [{"snippet": {"topLevelComment": {"snippet": {
+                "textDisplay": text, "likeCount": likes, "publishedAt": "2027-01-04T15:00:00Z",
+                "authorDisplayName": "@someone", "authorChannelId": {"value": who}}}}}
+                for text, likes, who in self.comments], "error": {"message": "no permission"}})
         if url == autopilot.PLAYLIST_URL:
             return Reply(200, {"items": [{"snippet": {"title": t, "resourceId": {"videoId": v}}}
                                          for v, t in self.titles.items()]})
@@ -200,8 +206,10 @@ def test_late_stats_are_asked_for_again_not_saved_as_zero(channel, clock):
 def test_the_rule_for_a_winner(channel, a, b, watched_b, views, result):
     channel.log["posted"] = [
         {"id": f"{arm}{i}", "experiment": "e1", "arm": arm, "stats": stats(v, w, views)}
-        for arm, values, w in (("a", a, 80), ("b", b, watched_b)) for i, v in enumerate(values)]
+        for arm, values, w in (("a", a, 80), ("b", b, watched_b)) for i, v in enumerate(values * 2)]
     assert autopilot.compare(channel, "e1")["result"] == result
+    del channel.log["posted"][-1]  # one short of 12 a side: too early to say
+    assert autopilot.compare(channel, "e1") == {"result": "running", "posted": 23, "to_post": 1}
 
 
 COUNT = iter(range(1000, 99999))
@@ -273,7 +281,7 @@ def test_the_log_shows_the_numbers_behind_a_result(channel):
     channel.log["posted"] = [
         {"id": f"{arm}{i}", "experiment": "e1", "arm": arm, "stats": stats(v), "title": "G",
          "video_id": "v", "at": START.isoformat()}
-        for arm, v in (("a", .5), ("b", .75)) for i in range(6)]
+        for arm, v in (("a", .5), ("b", .75)) for i in range(12)]
     autopilot.judge(channel, approved("20260101-000000-goose"), "rejected", "crowds, not one animal", fault="clip")
     autopilot.note(channel, "Film one animal", "1 of 1 rejected")
     text = pages.logbook(channel) + pages.experiment_page(channel, "e1")
@@ -432,10 +440,13 @@ def test_an_experiment_needs_a_prediction_which_then_stays(channel, monkeypatch)
     with pytest.raises(StudioError, match="what you expect"):
         autopilot.add(channel, approved("a"), "e002", "a")
     with pytest.raises(StudioError, match="needs"):
-        autopilot.experiment(channel, "e002", "A", "x", "y", "")
+        autopilot.experiment(channel, "e002", "A", "x", "y", "", goal=5)
     channel.log["posted"] = [{"id": "e002-01-1-a", "experiment": "e002", "arm": "a", "title": "T", "video_id": "v",
                               "at": START.isoformat()}]
-    autopilot.experiment(channel, "e002", "A", "x", "y", "z")
+    with pytest.raises(StudioError, match="--goal: 1 Make good videos alone"):
+        autopilot.experiment(channel, "e002", "A", "x", "y", "z")
+    autopilot.experiment(channel, "e002", "A", "x", "y", "z", goal=5)
+    assert "Serves goal 5:** Learn from results" in pages.experiment_page(channel, "e002")
     assert "after 1 of its videos" in pages.experiment_page(channel, "e002")
     with pytest.raises(StudioError, match="fixed"):
         autopilot.experiment(channel, "e002", "B", "x", "y", "z")
@@ -447,8 +458,8 @@ def test_a_finished_experiment_must_be_decided_before_the_next(channel, monkeypa
         autopilot.decide(channel, "e1", "l", "c", "e002")
     channel.log["posted"] = [
         {"id": f"{arm}{i}", "experiment": "e1", "arm": arm, "stats": stats(v), "title": "G", "video_id": "v",
-         "at": START.isoformat()} for arm, v in (("a", .5), ("b", .75)) for i in range(6)]
-    autopilot.experiment(channel, "e002", "A", "x", "y", "z", "Q?", "x", "y")
+         "at": START.isoformat()} for arm, v in (("a", .5), ("b", .75)) for i in range(12)]
+    autopilot.experiment(channel, "e002", "A", "x", "y", "z", "Q?", "x", "y", 5)
     with pytest.raises(StudioError, match="has a result"):
         autopilot.add(channel, approved("a"), "e002", "a")
     with pytest.raises(StudioError, match="learned"):
@@ -510,9 +521,40 @@ def test_a_check_proves_the_stats_can_be_read(channel, monkeypatch):
     with pytest.raises(StudioError, match="without views, engagedViews"):
         autopilot.tick(channel, post=False)
     google.stats["old"] = stats(.5)
-    assert "50.0 past the first seconds" in autopilot.tick(channel, post=False)[-1]
+    assert "50.0 past the first seconds" in " ".join(autopilot.tick(channel, post=False))
 
 
 def test_nothing_posts_in_the_middle_of_the_us_night(channel):
     assert "night" in autopilot.posts_allowed(channel, START.replace(hour=5))
     assert not autopilot.posts_allowed(channel, START.replace(hour=2))
+
+
+def test_comments_are_kept_without_names_and_as_plain_text(channel):
+    google = Google()
+    channel.log.update(channel_id="UC1", posted=[{"id": "e1-01-1-a", "experiment": "e1", "arm": "a", "title": "G",
+                                                  "video_id": "v", "at": START.isoformat()}])
+    google.comments = [("the goose\nkilled me", 3, "UC9"), ("[x](http://bad) <b> | hi", 0, "UC8"), ("thanks!", 9, "UC1")]
+    assert autopilot.read_comments(channel, google) == "Read 2 comments on recent videos"
+    assert "someone" not in json.dumps(channel.log)
+    page = pages.experiment_page(channel, "e1")
+    assert "| 3 | the goose killed me |" in page and "http://bad" not in page and "<b>" not in page.replace("\\<b", "")
+    google.comment_status = 403
+    assert "Couldn't read" in autopilot.read_comments(channel, google)
+    assert len(channel.log["posted"][0]["comments"]) == 2  # a refusal loses nothing
+
+
+def test_an_app_test_takes_only_scripts_nobody_edited(channel, monkeypatch):
+    monkeypatch.setattr(listen, "problems", lambda *a: [])
+    with pytest.raises(StudioError, match="both|two versions"):
+        autopilot.experiment(channel, "e002", "B", "x", "y", "z", "New writer?", "old", "new", 1, old="abcdef1")
+    autopilot.experiment(channel, "e002", "B", "x", "y", "z", "New writer?", "old", "new", 1, "abcdef1", "abcdef2")
+    folder = approved("a")
+    autopilot.judge(channel, folder, "approved", "two jokes had no ending", True, fault="joke",
+                    experiment="e002", arm="a")
+    with pytest.raises(StudioError, match="as the app wrote it"):
+        autopilot.add(channel, folder, "e002", "a")
+    autopilot.judge(channel, folder, "approved", experiment="e002", arm="a")
+    with pytest.raises(StudioError, match="as the app wrote it"):
+        autopilot.add(channel, folder, "e002", "b")
+    assert autopilot.add(channel, folder, "e002", "a") == "e002-01-1-a"
+    assert "tree/abcdef1/studio) | 1 | 1 |" in pages.experiment_page(channel, "e002")

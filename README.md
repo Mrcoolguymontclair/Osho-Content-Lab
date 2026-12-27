@@ -247,14 +247,14 @@ of 1, a best of 969.
 
 | Step | Time |
 |---|---|
-| Write, render and review 12 videos (6 of A, 6 of B) | about 1-2 hours |
-| Post them, 4 a day, alternating | 3 days |
+| Write, render and review 24 videos (12 of A, 12 of B) | about 2-4 hours, over several sessions |
+| Post them, 4 a day, alternating | 6 days |
 | Let the last ones collect views | 2 days |
 | Wait for YouTube to publish the stats | about 2-3 days, to be measured |
 | Compare, record, change the app | about 1 hour |
 
-A result takes about 8 days, but cycles overlap: a new one starts every 3 days. What one
-teaches reaches the videos about three cycles later.
+A result takes about 11 days, but cycles overlap: a new one starts every 6 days. What one
+teaches reaches the videos about two cycles later.
 
 **Improving the app**
 - Every session logs what got in the way: jokes thrown out and why, edits by hand, wrong
@@ -267,7 +267,7 @@ teaches reaches the videos about three cycles later.
 - A change that could affect viewers starts with a new experiment, never in the middle of one.
 - First up: a better share of usable jokes (number 1 in the goal).
 
-**Each experiment's record:** a prediction, and what each outcome would change, are written before its
+**Each experiment's record:** the row of the goal table it serves, a prediction, and what each outcome would change, are written before its
 videos can be queued, and can't be changed once one is up. When the result is in, `decide` records
 what it taught, the app change and the next question. Until then no new experiment can be filled.
 
@@ -276,7 +276,9 @@ what it taught, the app change and the next question. Until then no new experime
   video over its own first 2 days. Then average percentage watched.
 - B wins by beating A by at least 10%, with under a 10% chance of luck (permutation test on the averages), and
   not being clearly worse on percentage watched. Otherwise it's a tie.
-- Videos with under 50 views don't count. Fewer than 4 left on a side means "not enough reach".
+- Videos with under 50 views don't count. Fewer than 8 left on a side means "not enough reach".
+- Each side gets 12 videos, and nothing is decided before all 24 are in. It was 6 until 27 December 2026,
+  changed before any experiment had results.
 
 **First questions:** joke rankings or monologues; which premises; loops that make the first line
 funnier the second time; bringing back animals that did well; rankings worth arguing about; other
@@ -299,15 +301,25 @@ the words hide the animal, add `"cover": {"up": 250}` to its queue file to slide
 there are 5 others to compare it to. The report names it, a session makes 3 more like it within 2
 days (`add --follows <id>`), and they may take one post in four. The rest stay on experiments.
 
+**Two kinds of test:** posting tests ask viewers, and mostly serve goals 2, 5 and 6. Goals 1 and 3 need tests
+of the app itself.
+
+**App tests** put the old version of the writer against the new one: `experiment e003 --old <commit> --new <commit>`.
+Side A's scripts come from the old version, side B's from the new:
+`git worktree add ../old <commit>`, then `make_video.py --script-only` in there. Neither side may be edited
+by hand, so the page also shows how many drafts of each side passed as written. Both sides are rendered
+by the current app, so this tests writing, not looks or sound.
+
 **Weekly audit:** every Sunday the session asks what could fail silently, what could mislead the
 experiments and what could hurt the channel, tests each one for real, and fixes or lists it here.
 
 Known risks, 27 December 2026:
-- **Tests are small.** In a simulation with typical spread, 6 videos a side found a real 20% gain about
-  half the time (56%), and 10% a third of the time. A tie means "not proven", not "no difference".
+- **Tests can still miss things.** In a simulation with a guessed medium spread, 12 videos a side found a real
+  20% gain 82% of the time (58% with 6), but a 10% gain only a third of the time. A tie means "not proven",
+  not "no difference". Check the guess once real numbers are in.
 - **YouTube won't pay for videos that look mass-produced from a template,** and calls AI-made ones out by
   name. One voice, one layout and 4 posts a day is close to that. It matters once the channel could earn.
-- **Nobody reads the comments,** the most direct sign of which jokes land.
+- **Few comments yet.** They are read on every run and shown in `LOG.md`, but nothing acts on them alone.
 - **The queue needs Claude.** No video has passed without edits, so posting stops once the queue is empty.
 - **The goal has no numbers for growth,** so nothing says when to drop a format.
 

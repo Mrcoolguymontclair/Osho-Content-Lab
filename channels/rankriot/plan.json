@@ -14,7 +14,8 @@
         "tie": "Keep both, and stop testing format: spend the slots on titles and premises",
         "on": "2026-12-26",
         "already_posted": 3
-      }
+      },
+      "goal": 5
     },
     "e002": {
       "question": "Do story titles or list titles keep people watching?",
@@ -27,7 +28,8 @@
         "tie": "Titles stop being tested, and the app mixes both",
         "on": "2026-12-26",
         "already_posted": 0
-      }
+      },
+      "goal": 1
     }
   },
   "resumed_at": "2026-12-25T17:43:19+00:00",

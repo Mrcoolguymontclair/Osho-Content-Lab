@@ -5,7 +5,7 @@
     python autopilot.py rankriot approve output/<folder>
     python autopilot.py rankriot approve output/<folder> --edited --fault joke --why "two of the three jokes had no ending"
     python autopilot.py rankriot reject output/<folder> --fault clip --why "crowds, not one animal"
-    python autopilot.py rankriot experiment e003 --question "..." --a "..." --b "..." --predict "what I expect and why" --if-a "..." --if-b "..." --if-tie "..."
+    python autopilot.py rankriot experiment e003 --goal 5 --question "..." --a "..." --b "..." --predict "what I expect and why" --if-a "..." --if-b "..." --if-tie "..."
     python autopilot.py rankriot add output/<folder> --experiment e001 --arm a
     python autopilot.py rankriot add output/<folder>              # into the reserve
     python autopilot.py rankriot add output/<folder> --follows e001-01-1-a   # more like a hit
@@ -54,8 +54,11 @@ def main() -> int:
             ("predict", "experiment: what you expect, and why"), ("if-a", "experiment: what changes in the app if A wins"),
             ("if-b", "the same for B"), ("if-tie", "the same for a tie"), ("learned", "decide: what it taught"),
             ("change", "decide: what changed in the app"), ("next", "decide: the next question, or its experiment"),
+            ("old", "experiment: to test the app itself, the commit of the version before"),
+            ("new", "and the commit of the version after"),
             ("commit", "decide: the commit with that change"), ("did", "session: what was done")):
         parser.add_argument(f"--{name}", default="", help=meaning)
+    parser.add_argument("--goal", type=int, default=0, help="experiment: the row of the README's goal table it serves")
     parser.add_argument("--minutes", type=int, default=0, help="session: how long it took")
     args = parser.parse_args()
     if args.command in ("look", "approve", "reject", "add") and not args.folder:
@@ -67,13 +70,15 @@ def main() -> int:
             print(media.sheet(args.folder / "video.mp4", args.folder / "sheet.jpg"))
         elif args.command in ("approve", "reject"):
             status = publish.APPROVED if args.command == "approve" else publish.REJECTED
-            autopilot.judge(channel, args.folder, status, args.why, args.edited, args.vouched, args.fault)
+            autopilot.judge(channel, args.folder, status, args.why, args.edited, args.vouched, args.fault,
+                            args.experiment, args.arm)
             print(status.capitalize())
         elif args.command == "add":
             print(f"Queued as {autopilot.add(channel, args.folder, args.experiment, args.arm, args.follows)}")
         elif args.command == "experiment":
             autopilot.experiment(channel, str(args.folder or ""), args.predict, args.if_a, args.if_b, args.if_tie,
-                                 args.question, args.a, args.b)
+                                 args.question, args.a, args.b, args.goal,
+                                 args.old, args.new)
             print("Saved")
         elif args.command == "decide":
             autopilot.decide(channel, str(args.folder or ""), args.learned, args.change, args.next, args.commit)

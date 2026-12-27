@@ -221,6 +221,24 @@
       "experiment": "",
       "change": "Failures open an issue, stats are proven early, subscribers are recorded",
       "why": "Audit after 4 posts: the clock's runs belong to a bot, so a failure emailed nobody; the numbers that decide experiments had never been read from YouTube; the goal needs subscriber growth but 0 readings were kept"
+    },
+    {
+      "on": "2026-12-27",
+      "experiment": "",
+      "change": "Tests are 12 videos a side, not 6",
+      "why": "Simulated at a guessed medium spread: a real 20% gain is found 82% of the time, not 58%. Changed before any result was in"
+    },
+    {
+      "on": "2026-12-27",
+      "experiment": "",
+      "change": "Viewers' comments are read on every run, and every experiment names the goal it serves",
+      "why": "Nobody read comments before, and 0 of 2 experiments were tied to a goal"
+    },
+    {
+      "on": "2026-12-27",
+      "experiment": "",
+      "change": "The app can be tested old version against new",
+      "why": "The owner's idea. No hand edits on either side, so viewers judge the writer itself; today 0 of 68 approved videos had none"
     }
   ]
 }
