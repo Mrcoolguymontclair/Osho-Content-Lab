@@ -1,0 +1,53 @@
+{
+  "title": "Worst Surgeons, Ranked",
+  "description": "Worst Surgeons, Ranked\n\nClips: Ammad Rasool, peri ✨, Joolsmagools  ®️",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "Worst Surgeons, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Goat",
+        "narration": "Ate my chart. He says it looked fine.",
+        "queries": [
+          "goat"
+        ],
+        "clip_ids": [
+          20523320
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Cat",
+        "narration": "Fell asleep at the table. So did I. Nobody knows who finished.",
+        "queries": [
+          "cat"
+        ],
+        "clip_ids": [
+          35536554
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Lemur",
+        "narration": "Closed the incision. Then stared at it for an hour.",
+        "queries": [
+          "lemur"
+        ],
+        "clip_ids": [
+          37784780
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The goat has moved on to the X-rays."
+  },
+  "cover": {
+    "item": 2
+  }
+}

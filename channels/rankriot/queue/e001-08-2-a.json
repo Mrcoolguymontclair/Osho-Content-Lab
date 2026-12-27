@@ -1,0 +1,50 @@
+{
+  "title": "I Hired A Husky As My Trainer",
+  "description": "I Hired A Husky As My Trainer\n\nClips: Koushalya  Karthikeyan, Magda Ehlers, iddea photo",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "I Hired A Husky As My Trainer",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Squirrel",
+        "narration": "Buries the weights every night. Finding them is the workout.",
+        "queries": [
+          "squirrel"
+        ],
+        "clip_ids": [
+          17781253
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Ostrich",
+        "narration": "Took me on a light jog. I haven't seen him since.",
+        "queries": [
+          "ostrich"
+        ],
+        "clip_ids": [
+          38873701
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Husky",
+        "narration": "Chewed through the resistance band. He calls it progress.",
+        "queries": [
+          "husky"
+        ],
+        "clip_ids": [
+          27915994
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The squirrel has forgotten where the treadmill is."
+  }
+}

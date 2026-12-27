@@ -1,78 +1,78 @@
 {
-  "title": "I Buried Nine Hundred Nuts",
-  "description": "I Buried Nine Hundred Nuts\n\nClips: cottonbro studio",
+  "title": "I'm Five Minutes Away",
+  "description": "I'm Five Minutes Away\n\nClips: Crisbel Solano",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e001",
+  "arm": "b",
   "script": {
-    "title": "I Buried Nine Hundred Nuts",
+    "title": "I'm Five Minutes Away",
     "hook": "",
     "items": [
       {
         "rank": null,
         "name": "",
-        "narration": "Last autumn I buried nine hundred nuts.",
+        "narration": "My friend is having a party upstairs.",
         "queries": [
-          "squirrel"
+          "sloth"
         ],
         "clip_ids": [
-          6133212
+          36618206
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "I drew no map. I was very confident.",
+        "narration": "I told him I was five minutes away. I was in bed.",
         "queries": [
-          "squirrel"
+          "sloth"
         ],
         "clip_ids": [
-          6133096
+          36618206
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "So far I've found four. One was a button.",
+        "narration": "That was on Monday. I have now left.",
         "queries": [
-          "squirrel"
+          "sloth"
         ],
         "clip_ids": [
-          6133212
+          36618206
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "There's an oak tree by the gate now. I'm told it's one of mine.",
+        "narration": "He called to ask where I was. I said I was parking.",
         "queries": [
-          "squirrel"
+          "sloth"
         ],
         "clip_ids": [
-          6133096
+          36618206
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "So technically, I own a tree.",
+        "narration": "I got him a leaf. I got hungry at the second branch.",
         "queries": [
-          "squirrel"
+          "sloth"
         ],
         "clip_ids": [
-          6133212
+          36618206
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "I would trade it for a nut.",
+        "narration": "I can hear music. I think it's his next birthday.",
         "queries": [
-          "squirrel"
+          "sloth"
         ],
         "clip_ids": [
-          6133096
+          36618206
         ]
       }
     ],
@@ -80,6 +80,6 @@
     "outro": ""
   },
   "cover": {
-    "up": 380
+    "up": 150
   }
 }

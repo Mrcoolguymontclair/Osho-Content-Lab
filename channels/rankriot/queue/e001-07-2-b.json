@@ -3,8 +3,8 @@
   "description": "I Only Repeat What I Hear\n\nClips: Joolsmagools  ®️",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e001",
+  "arm": "b",
   "script": {
     "title": "I Only Repeat What I Hear",
     "hook": "",

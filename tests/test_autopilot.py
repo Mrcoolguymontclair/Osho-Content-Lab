@@ -529,8 +529,10 @@ def test_nothing_posts_in_the_middle_of_the_us_night(channel):
     assert not autopilot.posts_allowed(channel, START.replace(hour=2))
 
 
-def test_comments_are_kept_without_names_and_as_plain_text(channel):
+def test_comments_are_kept_without_names_and_as_plain_text(channel, monkeypatch):
     google = Google()
+    assert "no YOUTUBE_API_KEY" in autopilot.read_comments(channel, google)
+    monkeypatch.setenv("YOUTUBE_API_KEY", "k")
     channel.log.update(channel_id="UC1", posted=[{"id": "e1-01-1-a", "experiment": "e1", "arm": "a", "title": "G",
                                                   "video_id": "v", "at": START.isoformat()}])
     google.comments = [("the goose\nkilled me", 3, "UC9"), ("[x](http://bad) <b> | hi", 0, "UC8"), ("thanks!", 9, "UC1")]

@@ -1,0 +1,53 @@
+{
+  "title": "Worst Parking Jobs, Ranked",
+  "description": "Worst Parking Jobs, Ranked\n\nClips: Joolsmagools  ®️, Instituto Alpha  Fitness, Daisy Kun",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "Worst Parking Jobs, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Ostrich",
+        "narration": "Drove straight into the hedge. He calls it a parking space.",
+        "queries": [
+          "ostrich"
+        ],
+        "clip_ids": [
+          36368033
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Owl",
+        "narration": "Found a spot at midnight. He has been watching it ever since.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          36919107
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Goose",
+        "narration": "Refused to leave. He claims he lives in the trunk.",
+        "queries": [
+          "goose"
+        ],
+        "clip_ids": [
+          11651866
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The ostrich would like his hedge validated."
+  },
+  "cover": {
+    "item": 2
+  }
+}

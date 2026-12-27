@@ -3,8 +3,8 @@
   "description": "I Only Asked For A Trim\n\nClips: Zeynep Coşkun",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e001",
+  "arm": "b",
   "script": {
     "title": "I Only Asked For A Trim",
     "hook": "",

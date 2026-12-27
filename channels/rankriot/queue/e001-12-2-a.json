@@ -1,0 +1,50 @@
+{
+  "title": "Worst Lifeguards, Ranked",
+  "description": "Worst Lifeguards, Ranked\n\nClips: [A] [B] [S], iddea photo, C1 Superstar",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "Worst Lifeguards, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Cat",
+        "narration": "Will not go in the water. He was clear about that.",
+        "queries": [
+          "cat"
+        ],
+        "clip_ids": [
+          30337438
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Husky",
+        "narration": "Jumped in after me. Now we both need help.",
+        "queries": [
+          "husky"
+        ],
+        "clip_ids": [
+          29472689
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Goose",
+        "narration": "Has never lost a swimmer. Nobody is allowed in.",
+        "queries": [
+          "goose"
+        ],
+        "clip_ids": [
+          32449786
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The cat has asked for a drier job."
+  }
+}

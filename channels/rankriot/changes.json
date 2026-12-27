@@ -239,6 +239,12 @@
       "experiment": "",
       "change": "The app can be tested old version against new",
       "why": "The owner's idea. No hand edits on either side, so viewers judge the writer itself; today 0 of 68 approved videos had none"
+    },
+    {
+      "on": "2026-12-27",
+      "experiment": "e001",
+      "change": "Test 1 has all 24 videos",
+      "why": "6 new rankings and 6 monologues moved from the reserve, which is down to 12 of 28. Test 2 still needs 12 more"
     }
   ]
 }

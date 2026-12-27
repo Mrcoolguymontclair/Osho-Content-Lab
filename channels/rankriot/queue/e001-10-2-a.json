@@ -1,0 +1,50 @@
+{
+  "title": "Worst Judges, Ranked",
+  "description": "Worst Judges, Ranked\n\nClips: Papy Nounn, Durim Zeqiri, Thea Cintia Paixão da Silva",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "Worst Judges, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Rooster",
+        "narration": "Delivered the verdict at dawn. The jury was still asleep.",
+        "queries": [
+          "rooster"
+        ],
+        "clip_ids": [
+          35531335
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Penguin",
+        "narration": "Accepted fish as evidence. The evidence is gone.",
+        "queries": [
+          "penguin"
+        ],
+        "clip_ids": [
+          12463591
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Sheep",
+        "narration": "Let both suspects go. He couldn't tell them apart.",
+        "queries": [
+          "sheep"
+        ],
+        "clip_ids": [
+          37302692
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The rooster has called a second trial. It is five a.m."
+  }
+}

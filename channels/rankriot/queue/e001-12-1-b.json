@@ -1,85 +1,82 @@
 {
-  "title": "I'm Five Minutes Away",
-  "description": "I'm Five Minutes Away\n\nClips: Crisbel Solano",
+  "title": "I Teach Yoga For Beginners",
+  "description": "I Teach Yoga For Beginners\n\nClips: Joolsmagools  ®️",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e001",
+  "arm": "b",
   "script": {
-    "title": "I'm Five Minutes Away",
+    "title": "I Teach Yoga For Beginners",
     "hook": "",
     "items": [
       {
         "rank": null,
         "name": "",
-        "narration": "My friend is having a party upstairs.",
+        "narration": "I teach yoga for beginners.",
         "queries": [
-          "sloth"
+          "lemur"
         ],
         "clip_ids": [
-          36618206
+          37769966
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "I told him I was five minutes away. I was in bed.",
+        "narration": "Step one. Sit down and face the sun.",
         "queries": [
-          "sloth"
+          "lemur"
         ],
         "clip_ids": [
-          36618206
+          37770154
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "That was on Monday. I have now left.",
+        "narration": "There is no step two.",
         "queries": [
-          "sloth"
+          "lemur"
         ],
         "clip_ids": [
-          36618206
+          37770218
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "He called to ask where I was. I said I was parking.",
+        "narration": "A woman asked when we start moving. I asked her to leave.",
         "queries": [
-          "sloth"
+          "lemur"
         ],
         "clip_ids": [
-          36618206
+          37770306
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "I got him a leaf. I got hungry at the second branch.",
+        "narration": "I charge forty dollars. Nobody has asked why.",
         "queries": [
-          "sloth"
+          "lemur"
         ],
         "clip_ids": [
-          36618206
+          37769823
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "I can hear music. I think it's his next birthday.",
+        "narration": "Last week eleven people cried. I was asleep.",
         "queries": [
-          "sloth"
+          "lemur"
         ],
         "clip_ids": [
-          36618206
+          37770218
         ]
       }
     ],
     "format": "monologue",
     "outro": ""
-  },
-  "cover": {
-    "up": 150
   }
 }

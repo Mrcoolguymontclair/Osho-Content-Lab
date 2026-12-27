@@ -1,78 +1,78 @@
 {
-  "title": "The Other Panda",
-  "description": "The Other Panda\n\nClips: Hobi Photography",
+  "title": "I Buried Nine Hundred Nuts",
+  "description": "I Buried Nine Hundred Nuts\n\nClips: cottonbro studio",
   "made_for_kids": false,
   "synthetic": false,
-  "experiment": "",
-  "arm": "",
+  "experiment": "e001",
+  "arm": "b",
   "script": {
-    "title": "The Other Panda",
+    "title": "I Buried Nine Hundred Nuts",
     "hook": "",
     "items": [
       {
         "rank": null,
         "name": "",
-        "narration": "There are two kinds of panda. I'm the other one.",
+        "narration": "Last autumn I buried nine hundred nuts.",
         "queries": [
-          "red panda"
+          "squirrel"
         ],
         "clip_ids": [
-          29900748
+          6133212
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "I had the name first. You can look that up.",
+        "narration": "I drew no map. I was very confident.",
         "queries": [
-          "red panda"
+          "squirrel"
         ],
         "clip_ids": [
-          29900748
+          6133096
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "Then a big one arrived. He sits down for a living.",
+        "narration": "So far I've found four. One was a button.",
         "queries": [
-          "red panda"
+          "squirrel"
         ],
         "clip_ids": [
-          29900748
+          6133212
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "He gets flown around the world. I get asked if I'm a fox.",
+        "narration": "There's an oak tree by the gate now. I'm told it's one of mine.",
         "queries": [
-          "red panda"
+          "squirrel"
         ],
         "clip_ids": [
-          29900748
+          6133096
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "So I wrote him a letter. He ate it.",
+        "narration": "So technically, I own a tree.",
         "queries": [
-          "red panda"
+          "squirrel"
         ],
         "clip_ids": [
-          29900748
+          6133212
         ]
       },
       {
         "rank": null,
         "name": "",
-        "narration": "In fairness, it was written on bamboo.",
+        "narration": "I would trade it for a nut.",
         "queries": [
-          "red panda"
+          "squirrel"
         ],
         "clip_ids": [
-          29900748
+          6133096
         ]
       }
     ],
@@ -80,6 +80,6 @@
     "outro": ""
   },
   "cover": {
-    "up": 250
+    "up": 380
   }
 }

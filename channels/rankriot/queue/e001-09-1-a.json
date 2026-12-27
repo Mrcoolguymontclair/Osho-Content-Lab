@@ -1,0 +1,50 @@
+{
+  "title": "Worst Delivery Drivers, Ranked",
+  "description": "Worst Delivery Drivers, Ranked\n\nClips: Joolsmagools  ®️, Zeynep Coşkun, Dr Photographer",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e001",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "Worst Delivery Drivers, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Lemur",
+        "narration": "Checked the address. Then he ate the box.",
+        "queries": [
+          "lemur"
+        ],
+        "clip_ids": [
+          37767375
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "The Cat",
+        "narration": "Knocked it off the porch. Rang the bell so I could watch.",
+        "queries": [
+          "cat"
+        ],
+        "clip_ids": [
+          41751704
+        ]
+      },
+      {
+        "rank": 1,
+        "name": "The Owl",
+        "narration": "Knows exactly where it is. He just does not care.",
+        "queries": [
+          "owl"
+        ],
+        "clip_ids": [
+          40363073
+        ]
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The lemur rated the box four stars."
+  }
+}
