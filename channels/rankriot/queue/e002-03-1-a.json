@@ -45,7 +45,10 @@
       }
     ],
     "format": "joke_ranking",
-    "outro": "The pigeon is performing surgery."
+    "outro": "So now there's only one doctor I trust."
+  },
+  "also": {
+    "e003": "b"
   },
   "cover": {
     "up": 150

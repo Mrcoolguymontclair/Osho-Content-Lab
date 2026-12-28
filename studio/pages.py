@@ -78,30 +78,75 @@ def _result(outcome: dict) -> str:
         counted = outcome["counted"]
         return (f"**Not enough reach.** Videos with {MIN_VIEWS}+ views: {counted['a']} of A, {counted['b']} of B. "
                 f"{MIN_VIDEOS} of each are needed.")
+    main = "staying" if outcome["measure"] == "stayed" else "watching"
+    other = "watching" if main == "staying" else "staying"
     stay, kept = outcome["stayed"], outcome["watched"]
     return (f"**{_verdict(outcome['result'])}.** Median share who stayed: A {_percent(stay['a'])}, B {_percent(stay['b'])}. "
             f"Median watched: A {kept['a']:.0f}%, B {kept['b']:.0f}%. "
             f"Chance of a gap this big by luck: {_percent(outcome['luck'])}. "
-            f"To win: {MIN_GAIN - 1:.0%} better, under {MAX_LUCK:.0%} luck, and not clearly worse on watching.")
+            f"To win: {MIN_GAIN - 1:.0%} better at {main}, under {MAX_LUCK:.0%} luck, and not clearly worse on {other}.")
+
+
+def _shared(channel: Channel, name: str) -> list[str]:
+    """What it's judged on, and how it does within each side of a test sharing its videos."""
+    details = channel.plan["experiments"][name]
+    judged = details.get("measure", "stayed")
+    lines = ["**Judged on:** " + ("the share who stay past the first seconds" if judged == "stayed"
+                                  else "the average percentage watched"), ""]
+    other = details.get("with") or autopilot.partner(channel, name)
+    if not other:
+        return lines
+    lines += [f"Shares its videos with [{other}]({other}.md), judged on the other number. Each side here is half A and "
+              "half B there. If one test's gap depends on the other's side, it shows here:", ""]
+    rows = []
+    for mine in "ab":
+        cells = []
+        for theirs in "ab":
+            seen = [p["stats"] for p in channel.log["posted"] if autopilot.side(p, name) == mine
+                    and autopilot.side(p, other) == theirs and p.get("stats", {}).get("views", 0) >= MIN_VIEWS]
+            values = [s["engagedViews"] / s["views"] if judged == "stayed" else s.get("averageViewPercentage", 0) / 100
+                      for s in seen]
+            cells.append(f"{_percent(statistics.mean(values))} ({len(values)})" if values else "waiting")
+        rows.append([mine.upper(), *cells])
+    return lines + _table(["Side", f"{other} A", f"{other} B"], rows)
+
+
+def _ideas(channel: Channel) -> list[str]:
+    return _table(["Score", "Question", "Goal", "Could help (1-5)", "Chance", "Days", "Why", "Status"], [
+        [i["score"], i["question"], i["goal"], i["gain"], f"{i['chance']}%", f"{i['days']:g}", i["why"],
+         f"[{i['experiment']}](experiments/{i['experiment']}.md)" if i["experiment"] else "waiting"]
+        for i in autopilot.ideas(channel)])
+
+
+def _strength(channel: Channel) -> str:
+    """Whether 12 videos a side are enough, from how much our own videos really vary."""
+    lines = []
+    for measure in autopilot.MEASURES:
+        found = autopilot.spread(channel, measure)
+        if found is not None:
+            lines.append(f"{measure.capitalize()}: videos on the same side vary by {_percent(found)} of their average, so "
+                         f"{A_SIDE} a side would notice a real 20% gain {_percent(autopilot.power(found, 1.2))} of the time and "
+                         f"a 10% gain {_percent(autopilot.power(found, 1.1))}.")
+    return "\n\n".join(lines) or "Not known yet: it needs stats on at least 4 videos of one side."
 
 
 def experiment_page(channel: Channel, name: str) -> str:
     details = channel.plan["experiments"][name]
     guess, end = details.get("predicted"), details.get("decided")
     rows = []
-    for post in (p for p in channel.log["posted"] if p["experiment"] == name):
+    for post in (p for p in channel.log["posted"] if autopilot.side(p, name)):
         stats = post.get("stats")
         stayed = _percent(stats["engagedViews"] / stats["views"]) if stats and stats["views"] else ""
-        rows.append([post["at"][:16].replace("T", " "), post["arm"].upper(), _link(post), _app(post),
+        rows.append([post["at"][:16].replace("T", " "), autopilot.side(post, name).upper(), _link(post), _app(post),
                      *(views_at(post, *mark[1:]) for mark in MARKS), post.get("views_now", ""),
                      *([stayed, f"{stats.get('averageViewPercentage', 0):.0f}%", stats.get("likes", 0),
                         stats.get("subscribersGained", 0)] if stats else ["waiting", "", "", ""])])
-    rows += [["queued", e["arm"].upper(), e["title"]] + [""] * 9
-             for e in channel.queue() if e.get("experiment") == name]
+    rows += [["queued", autopilot.side(e, name).upper(), e["title"]] + [""] * 9
+             for e in channel.queue() if autopilot.side(e, name)]
     lines = [f"# {name}: {details['question']}", "", f"{BUILT} [All experiments](../LOG.md)", "",
              f"**Status:** {_status(channel, name)}", "", f"**Serves goal {details['goal']}:** {autopilot.goals()[details['goal']]}" if "goal" in details else "", "",
              f"- **A:** {details['a']}", f"- **B:** {details['b']}", "",
-             "## Prediction", ""]
+             *_shared(channel, name), "## Prediction", ""]
     if guess:
         late = guess["already_posted"]
         lines += [guess["what"], "",
@@ -134,7 +179,7 @@ def experiment_page(channel: Channel, name: str) -> str:
                        sum(r["arm"] == arm for r in reviews)] for arm, commit in details["app"].items()])]
     changes = publish._read(channel.folder / "changes.json").get("changes", [])
     lines += ["## What viewers said", "",
-              *_comments([p for p in channel.log["posted"] if p["experiment"] == name])]
+              *_comments([p for p in channel.log["posted"] if autopilot.side(p, name)])]
     lines += ["## Notes along the way", "", *_table(
         ["Date", "What", "Evidence"], [[c["on"], c["change"], c["why"]] for c in changes if c["experiment"] == name])]
     return "\n".join(lines)
@@ -206,6 +251,9 @@ def logbook(channel: Channel) -> str:
          if since else "not measured yet"],
         ["Median render time", f"{statistics.median(times):.0f}s" if times else "not measured"]]),
         "## Experiments", "", *_experiments(channel, "experiments/"),
+        "## What to test next", "", "Score = how much it could help x its chance / the days it adds. The numbers are "
+        "guesses, made before the test.", "", *_ideas(channel),
+        "## Are the tests big enough?", "", _strength(channel), "",
         "## What viewers said", "", *_comments(posted),
         "## What the app got wrong", "", "Every edited or rejected video, by its main fault.", "",
         *_table(["Fault", "Videos"], [list(pair) for pair in faults.most_common()]),
@@ -233,16 +281,19 @@ def status(channel: Channel) -> dict:
         "last_error": channel.log.get("last_error", ""), "last_run": channel.log.get("last_run", ""),
         "said": channel.log.get("said", []), "first_hour": autopilot.FIRST_HOUR,
         "subscribers": channel.log.get("subscribers", {}), "posts_a_day": autopilot.POSTS_A_DAY, "next_post": soonest.isoformat(timespec="minutes") if soonest else "",
-        "posts": [{k: p.get(k) for k in ("title", "video_id", "experiment", "arm", "at", "views_now", "views", "stats")}
+        "posts": [{k: p.get(k) for k in ("title", "video_id", "experiment", "arm", "also", "at", "views_now", "views", "stats")}
                   for p in posted],
         "queue": [{k: e.get(k, "") for k in ("title", "experiment", "arm")} for e in queue],
         "experiments": [{
             "id": name, "question": d["question"], "a": d["a"], "b": d["b"],
             "goal": autopilot.goals().get(d.get("goal"), ""), "status": _status(channel, name),
-            "posted": sum(p["experiment"] == name for p in posted),
-            "to_post": max(sum(e.get("experiment") == name for e in queue), 2 * A_SIDE - sum(p["experiment"] == name for p in posted)),
+            "posted": sum(bool(autopilot.side(p, name)) for p in posted),
+            "to_post": max(sum(bool(autopilot.side(e, name)) for e in queue),
+                           2 * A_SIDE - sum(bool(autopilot.side(p, name)) for p in posted)),
             "prediction": d.get("predicted", {}).get("what", ""),
             "learned": d.get("decided", {}).get("learned", "")} for name, d in channel.plan["experiments"].items()],
+        "ideas": [{k: i[k] for k in ("question", "score", "why")} for i in autopilot.ideas(channel)
+                  if not i["experiment"]][:5],
         "comments": sorted(({**c, "title": p["title"]} for p in posted for c in p.get("comments", [])),
                            key=lambda c: c["at"], reverse=True)[:8],
         "changes": changes[-6:][::-1]}

@@ -45,7 +45,10 @@
       }
     ],
     "format": "joke_ranking",
-    "outro": "The goose has fined me for breathing."
+    "outro": "Somebody had to bring back some order."
+  },
+  "also": {
+    "e003": "b"
   },
   "cover": {
     "item": 2

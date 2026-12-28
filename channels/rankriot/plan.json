@@ -1,7 +1,7 @@
 {
   "name": "RankRiot",
   "status": "running",
-  "last_session": "2026-12-27T19:40:54+00:00",
+  "last_session": "2026-12-28T08:12:42+00:00",
   "experiments": {
     "e001": {
       "question": "Do joke rankings or animal monologues keep people watching?",
@@ -30,6 +30,22 @@
         "already_posted": 0
       },
       "goal": 1
+    },
+    "e003": {
+      "question": "Do endings that loop into the first line keep people watching longer than endings that stop?",
+      "a": "an ending that stops, like The seagull has opened a second location",
+      "b": "an ending that runs into the first line, like And then there was a knock at the door... The Tortoise",
+      "goal": 6,
+      "measure": "watched",
+      "predicted": {
+        "what": "Loops (B) win. Shorts repeat by themselves, and a line that runs on into the start hides the seam, so some people watch part of it twice. Not very sure: most viewers may be gone before the ending.",
+        "a": "The app keeps writing endings that stop",
+        "b": "The app writes looping endings by default",
+        "tie": "Keep the ending that stops, which is easier to write, and stop testing endings",
+        "on": "2026-12-28",
+        "already_posted": 0
+      },
+      "with": "e002"
     }
   },
   "resumed_at": "2026-12-25T17:43:19+00:00",

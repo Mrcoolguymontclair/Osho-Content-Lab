@@ -45,7 +45,10 @@
       }
     ],
     "format": "joke_ranking",
-    "outro": "The seagull has reopened as a fish shop."
+    "outro": "So I went looking for someone faster."
+  },
+  "also": {
+    "e003": "b"
   },
   "cover": {
     "up": 300

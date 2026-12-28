@@ -45,7 +45,10 @@
       }
     ],
     "format": "joke_ranking",
-    "outro": "Two of us are still on the cliff."
+    "outro": "So we went back to our first guide."
+  },
+  "also": {
+    "e003": "b"
   },
   "cover": {
     "up": 150

@@ -257,6 +257,12 @@
       "experiment": "",
       "change": "The joke judge sees rejected lines and grades twice",
       "why": "On 119 fresh jokes marked blind it put the better one first 61% of the time, 51% before; 50% is guessing. Its final three picks were no better than chance yet, so jokes still need a person"
+    },
+    {
+      "on": "2026-12-28",
+      "experiment": "e003",
+      "change": "Ideas are scored, and two tests can share the same videos",
+      "why": "Asked if the choice of tests was optimal: 0 of 2 had been compared with other ideas, and tests ran one at a time. Test 3 adds no posts: 12 of test 2's 24 videos got a looping ending"
     }
   ]
 }

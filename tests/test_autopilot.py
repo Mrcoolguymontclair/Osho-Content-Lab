@@ -215,6 +215,11 @@ def test_the_rule_for_a_winner(channel, a, b, watched_b, views, result):
 COUNT = iter(range(1000, 99999))
 
 
+def scored(channel, *questions):
+    for question in questions:
+        autopilot.idea(channel, question, 5, 3, 40, 6, "a guess")
+
+
 def approved(name="v", **changes):
     folder = config.OUTPUT_DIR / name
     folder.mkdir(parents=True)
@@ -459,6 +464,9 @@ def test_a_finished_experiment_must_be_decided_before_the_next(channel, monkeypa
     channel.log["posted"] = [
         {"id": f"{arm}{i}", "experiment": "e1", "arm": arm, "stats": stats(v), "title": "G", "video_id": "v",
          "at": START.isoformat()} for arm, v in (("a", .5), ("b", .75)) for i in range(12)]
+    with pytest.raises(StudioError, match="Score it"):
+        autopilot.experiment(channel, "e002", "A", "x", "y", "z", "Q?", "x", "y", 5)
+    scored(channel, "Q?")
     autopilot.experiment(channel, "e002", "A", "x", "y", "z", "Q?", "x", "y", 5)
     with pytest.raises(StudioError, match="has a result"):
         autopilot.add(channel, approved("a"), "e002", "a")
@@ -546,6 +554,7 @@ def test_comments_are_kept_without_names_and_as_plain_text(channel, monkeypatch)
 
 
 def test_an_app_test_takes_only_scripts_nobody_edited(channel, monkeypatch):
+    scored(channel, "New writer?")
     monkeypatch.setattr(listen, "problems", lambda *a: [])
     with pytest.raises(StudioError, match="both|two versions"):
         autopilot.experiment(channel, "e002", "B", "x", "y", "z", "New writer?", "old", "new", 1, old="abcdef1")
@@ -560,3 +569,72 @@ def test_an_app_test_takes_only_scripts_nobody_edited(channel, monkeypatch):
         autopilot.add(channel, folder, "e002", "b")
     assert autopilot.add(channel, folder, "e002", "a") == "e002-01-1-a"
     assert "tree/abcdef1/studio) | 1 | 1 |" in pages.experiment_page(channel, "e002")
+
+
+def test_ideas_are_ranked_by_what_they_give_for_the_days(channel):
+    autopilot.idea(channel, "Slow?", 6, 5, 50, 10, "big but slow")
+    autopilot.idea(channel, "Cheap?", 6, 3, 40, 1, "shares videos")
+    assert [(i["question"], i["score"]) for i in autopilot.ideas(channel)] == [("Cheap?", 120), ("Slow?", 25)]
+    with pytest.raises(StudioError, match="--chance"):
+        autopilot.idea(channel, "Sure thing?", 6, 3, 100, 1, "never certain")
+    autopilot.experiment(channel, "e002", "A", "x", "y", "z", "Cheap?", "x", "y", 6)
+    assert autopilot.ideas(channel)[0]["experiment"] == "e002"
+    assert [i["question"] for i in pages.status(channel)["ideas"]] == ["Slow?"]
+
+
+def paired(channel, monkeypatch):
+    """e002 filled with 12 a side, and e003 (judged on watching) sharing its videos."""
+    monkeypatch.setattr(listen, "problems", lambda *a: [])
+    scored(channel, "Titles?", "Endings?")
+    autopilot.experiment(channel, "e002", "A", "x", "y", "z", "Titles?", "x", "y", 5)
+    autopilot.experiment(channel, "e003", "A", "x", "y", "z", "Endings?", "stops", "loops", 5)
+    for n in range(12):
+        for arm in "ab":
+            autopilot.add(channel, approved(f"{arm}{n} video"), "e002", arm)
+    with pytest.raises(StudioError, match="same number"):
+        autopilot.pair(channel, "e003", "e002")
+    autopilot.experiment(channel, "e003", "A", "x", "y", "z", measure="watched")
+    return autopilot.pair(channel, "e003", "e002")
+
+
+def test_two_tests_share_videos_without_leaning_on_each_other(channel, monkeypatch):
+    again = paired(channel, monkeypatch)
+    assert len(again) == 12
+    # a video that still has the old ending counts for neither side of the second test
+    assert sum(bool(autopilot.side(e, "e003")) for e in channel.queue()) == 12
+    for i, name in enumerate(again):
+        assert autopilot.add(channel, approved(f"new{i} video"), replaces=name) == name
+    queue = channel.queue()
+    assert len(queue) == 24
+    cells = [(autopilot.side(e, "e002"), autopilot.side(e, "e003")) for e in queue]
+    assert all(cells.count((x, y)) == 6 for x in "ab" for y in "ab")
+    slots = [(i % 4, autopilot.side(e, "e003")) for i, e in enumerate(queue)]
+    assert all(slots.count((t, x)) == 3 for t in range(4) for x in "ab")  # each time of day, evenly
+    with pytest.raises(StudioError, match="waiting in the queue"):
+        autopilot.add(channel, config.OUTPUT_DIR / "a0 video", replaces="e002-99-1-a")
+
+
+def test_each_shared_test_is_decided_on_its_own_number(channel, monkeypatch):
+    for i, name in enumerate(paired(channel, monkeypatch)):
+        autopilot.add(channel, approved(f"new{i} video"), replaces=name)
+    channel.log["posted"] = [
+        {"id": e["id"], "title": e["title"], "video_id": "v", "at": START.isoformat(), "experiment": "e002",
+         "arm": e["arm"], "also": e["also"],
+         "stats": stats({"a": .5, "b": .7}[e["arm"]] + n / 1000, {"a": 60, "b": 80}[e["also"]["e003"]] + n / 10)}
+        for n, e in enumerate(channel.queue())]
+    assert autopilot.compare(channel, "e002")["result"] == "b"
+    assert autopilot.compare(channel, "e003")["result"] == "b"
+    page = pages.experiment_page(channel, "e003")
+    assert "Judged on:** the average percentage watched" in page and "| B | 81% (6) | 81% (6) |" in page
+    assert "better at watching" in page and "24 a side" not in page
+    assert autopilot.spread(channel, "stayed") < 0.05
+    assert "12 a side would notice a real 20% gain 100%" in pages.logbook(channel)
+
+
+def test_a_second_test_cannot_join_once_videos_are_up(channel, monkeypatch):
+    scored(channel, "Endings?")
+    autopilot.experiment(channel, "e003", "A", "x", "y", "z", "Endings?", "stops", "loops", 5, measure="watched")
+    channel.log["posted"] = [{"id": "e1-01-1-a", "experiment": "e1", "arm": "a", "title": "T", "video_id": "v",
+                              "at": START.isoformat()}]
+    with pytest.raises(StudioError, match="before either"):
+        autopilot.pair(channel, "e003", "e1")

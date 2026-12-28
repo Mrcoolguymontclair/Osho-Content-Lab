@@ -5,7 +5,9 @@
     python autopilot.py rankriot approve output/<folder>
     python autopilot.py rankriot approve output/<folder> --edited --fault joke --why "two of the three jokes had no ending"
     python autopilot.py rankriot reject output/<folder> --fault clip --why "crowds, not one animal"
-    python autopilot.py rankriot experiment e003 --goal 5 --question "..." --a "..." --b "..." --predict "what I expect and why" --if-a "..." --if-b "..." --if-tie "..."
+    python autopilot.py rankriot idea "Do ...?" --goal 6 --gain 3 --chance 40 --days 6 --why "..."   # best score goes next
+    python autopilot.py rankriot experiment e003 --goal 5 --question "..." --a "..." --b "..." --predict "what I expect and why" --if-a "..." --if-b "..." --if-tie "..." [--measure watched]
+    python autopilot.py rankriot pair e003 --experiment e002      # test e003 on e002's videos too
     python autopilot.py rankriot add output/<folder> --experiment e001 --arm a
     python autopilot.py rankriot add output/<folder>              # into the reserve
     python autopilot.py rankriot add output/<folder> --follows e001-01-1-a   # more like a hit
@@ -39,11 +41,12 @@ def main() -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("channel")
     parser.add_argument("command", choices=(
-        "look", "approve", "reject", "add", "experiment", "decide", "note", "report", "session", "run", "pause", "covers",
+        "look", "approve", "reject", "add", "idea", "experiment", "pair", "decide", "note", "report", "session", "run", "pause", "covers",
         "pages", "check", "rehearse", "tick"))
     parser.add_argument("folder", nargs="?", type=Path, help="a video's folder, an experiment, or the text of a note")
     parser.add_argument("--experiment", default="")
     parser.add_argument("--arm", default="", choices=("a", "b"))
+    parser.add_argument("--replaces", default="", help="add: the id of the queued video it takes the place of")
     parser.add_argument("--follows", default="", help="the id of the hit this is a follow-up to")
     parser.add_argument("--why", default="", help="what was wrong, or had to be edited")
     parser.add_argument("--edited", action="store_true", help="the script needed changes by hand")
@@ -59,6 +62,10 @@ def main() -> int:
             ("commit", "decide: the commit with that change"), ("did", "session: what was done")):
         parser.add_argument(f"--{name}", default="", help=meaning)
     parser.add_argument("--goal", type=int, default=0, help="experiment: the row of the README's goal table it serves")
+    parser.add_argument("--measure", default="", choices=autopilot.MEASURES, help="experiment: the number that decides it")
+    parser.add_argument("--gain", type=int, default=0, help="idea: how much it could help, 1 to 5")
+    parser.add_argument("--chance", type=int, default=0, help="idea: percent chance that it helps")
+    parser.add_argument("--days", type=float, default=0, help="idea: how many days it would add")
     parser.add_argument("--minutes", type=int, default=0, help="session: how long it took")
     args = parser.parse_args()
     if args.command in ("look", "approve", "reject", "add") and not args.folder:
@@ -74,12 +81,18 @@ def main() -> int:
                             args.experiment, args.arm)
             print(status.capitalize())
         elif args.command == "add":
-            print(f"Queued as {autopilot.add(channel, args.folder, args.experiment, args.arm, args.follows)}")
+            print(f"Queued as {autopilot.add(channel, args.folder, args.experiment, args.arm, args.follows, args.replaces)}")
         elif args.command == "experiment":
             autopilot.experiment(channel, str(args.folder or ""), args.predict, args.if_a, args.if_b, args.if_tie,
                                  args.question, args.a, args.b, args.goal,
-                                 args.old, args.new)
+                                 args.old, args.new, args.measure)
             print("Saved")
+        elif args.command == "idea":
+            autopilot.idea(channel, str(args.folder or ""), args.goal, args.gain, args.chance, args.days, args.why)
+            print("Scored")
+        elif args.command == "pair":
+            again = autopilot.pair(channel, str(args.folder or ""), args.experiment)
+            print("Paired. Make these again as side B, then `add <folder> --replaces <id>`: " + (", ".join(again) or "none"))
         elif args.command == "decide":
             autopilot.decide(channel, str(args.folder or ""), args.learned, args.change, args.next, args.commit)
             print("Decided")

@@ -45,6 +45,9 @@
       }
     ],
     "format": "joke_ranking",
-    "outro": "The squirrel is coming back for the acorns."
+    "outro": "So I called the only plumber still answering."
+  },
+  "also": {
+    "e003": "b"
   }
 }

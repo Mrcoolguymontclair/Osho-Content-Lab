@@ -1,0 +1,76 @@
+{
+  "ideas": [
+    {
+      "question": "Do endings that loop into the first line keep people watching longer than endings that stop?",
+      "goal": 6,
+      "gain": 3,
+      "chance": 40,
+      "days": 1.0,
+      "why": "Shorts repeat by themselves, so a line that runs into the start could win a second watch. It shares test 2's videos, so it adds about a day of work",
+      "on": "2026-12-28"
+    },
+    {
+      "question": "Does a better joke writer beat the old one with no edits by a person?",
+      "goal": 1,
+      "gain": 5,
+      "chance": 45,
+      "days": 8.0,
+      "why": "The biggest gap: no video has been good enough without edits. The writer has to get better first, so 2 days of work and 6 of posts",
+      "on": "2026-12-28"
+    },
+    {
+      "question": "Do animals that did well once do well again?",
+      "goal": 2,
+      "gain": 4,
+      "chance": 35,
+      "days": 6.0,
+      "why": "If they do, the app can choose its own subjects from its results",
+      "on": "2026-12-28"
+    },
+    {
+      "question": "Are 11-second videos watched better than 17-second ones?",
+      "goal": 6,
+      "gain": 3,
+      "chance": 40,
+      "days": 6.0,
+      "why": "Two animals instead of three. Shorter ones are easier to finish, but have fewer jokes",
+      "on": "2026-12-28"
+    },
+    {
+      "question": "Does the animal's real sound in the first second make people stay?",
+      "goal": 6,
+      "gain": 3,
+      "chance": 35,
+      "days": 7.0,
+      "why": "Sound is part of the first impression. It needs licensed sounds, so a day more",
+      "on": "2026-12-28"
+    },
+    {
+      "question": "Does a different dry voice keep people better?",
+      "goal": 6,
+      "gain": 3,
+      "chance": 25,
+      "days": 6.0,
+      "why": "One voice reads everything. The owner likes this one",
+      "on": "2026-12-28"
+    },
+    {
+      "question": "Do rankings people can argue with get more comments?",
+      "goal": 6,
+      "gain": 2,
+      "chance": 30,
+      "days": 6.0,
+      "why": "0 comments so far. Comments may help reach, but that is not proven",
+      "on": "2026-12-28"
+    },
+    {
+      "question": "Do 2 posts a day reach as many people as 4?",
+      "goal": 8,
+      "gain": 3,
+      "chance": 25,
+      "days": 12.0,
+      "why": "Fewer, better videos would look less mass-produced. It needs a week of each",
+      "on": "2026-12-28"
+    }
+  ]
+}

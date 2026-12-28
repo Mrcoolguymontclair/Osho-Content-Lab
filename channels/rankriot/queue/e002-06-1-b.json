@@ -45,7 +45,10 @@
       }
     ],
     "format": "joke_ranking",
-    "outro": "The pug has asked for a lawyer, and lunch."
+    "outro": "There was only one detective left to ask."
+  },
+  "also": {
+    "e003": "b"
   },
   "cover": {
     "item": 1

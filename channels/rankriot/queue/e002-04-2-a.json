@@ -45,7 +45,10 @@
       }
     ],
     "format": "joke_ranking",
-    "outro": "The seagull is asking about my fries."
+    "outro": "And guess who came to take my order."
+  },
+  "also": {
+    "e003": "b"
   },
   "cover": {
     "up": 380

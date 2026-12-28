@@ -46,5 +46,8 @@
     ],
     "format": "joke_ranking",
     "outro": "The seagull has asked when I travel next."
+  },
+  "also": {
+    "e003": "a"
   }
 }

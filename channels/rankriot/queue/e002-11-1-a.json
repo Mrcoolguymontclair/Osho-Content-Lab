@@ -45,6 +45,9 @@
       }
     ],
     "format": "joke_ranking",
-    "outro": "The monkey says the microphone needed salt."
+    "outro": "Then somebody got up for one more song."
+  },
+  "also": {
+    "e003": "b"
   }
 }

@@ -31,7 +31,7 @@ li.next{color:var(--gold);font-weight:700}footer{color:var(--soft);font-size:14p
 <section class="top" id="top"></section>
 <div class="two"><section><h2>Videos</h2><div id="videos"></div></section>
 <section><h2>Tests</h2><div id="tests"></div></section></div>
-<div class="two"><section><h2>Up next</h2><ol id="queue"></ol></section>
+<div class="two"><section><h2>Up next</h2><ol id="queue"></ol><h2 style="margin-top:48px">What to test next</h2><ul id="ideas"></ul></section>
 <section><h2>What changed in the app</h2><ul id="changes"></ul></section></div>
 <div class="two"><section><h2>What viewers said</h2><ul id="comments"></ul></section>
 <section><h2>Last run</h2><ul id="said"></ul></section></div>
@@ -82,7 +82,7 @@ function draw(d){
     const s=p.stats,id=encodeURIComponent(p.video_id);
     const more=s&&s.views?` · ${Math.round(s.engagedViews/s.views*100)}% stayed · ${Math.round(s.averageViewPercentage||0)}% watched`:"";
     return`<div class="vid"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">
-    <div><a href="https://youtube.com/shorts/${id}">${esc(p.title)}</a><p class="soft">${ago(p.at)}${p.experiment?` · test ${+p.experiment.slice(1)}, side ${esc(p.arm.toUpperCase())}`:""}${more}</p></div>
+    <div><a href="https://youtube.com/shorts/${id}">${esc(p.title)}</a><p class="soft">${ago(p.at)}${p.experiment?` · test ${+p.experiment.slice(1)}, side ${esc(p.arm.toUpperCase())}`:""}${Object.entries(p.also||{}).map(([t,a])=>` · test ${+t.slice(1)}, side ${esc(a.toUpperCase())}`).join("")}${more}</p></div>
     <b>${p.views_now==null?"–":num(p.views_now)}</b>${curve(p)||`<div class="bar"><i style="width:${(p.views_now||0)/most*100}%"></i></div>`}</div>`}).join("")||"<p>Nothing posted yet.</p>";
   document.querySelectorAll(".vid img").forEach(i=>i.onerror=()=>{const n=document.createElement("span");n.className="no";i.replaceWith(n)});
   $("tests").innerHTML=d.experiments.slice().reverse().sort((a,b)=>(b.posted>0&&b.to_post>0)-(a.posted>0&&a.to_post>0)).map(e=>`<div class="test"><h3>${esc(e.question)}</h3>
@@ -90,6 +90,7 @@ function draw(d){
     <div class="dots" aria-hidden="true">${Array.from({length:e.posted+e.to_post},(_,i)=>`<i class="${i<e.posted?"on":""}"></i>`).join("")}</div>
     <p><b>${esc(e.status)}</b></p>${e.learned?`<p>${esc(e.learned)}</p>`:e.prediction?`<p class="soft">My guess: ${esc(e.prediction)}</p>`:""}</div>`).join("");
   $("queue").innerHTML=d.queue.slice(0,8).map((q,i)=>`<li class="${i?"":"next"}">${esc(q.title)}</li>`).join("")+(d.queue.length>8?`<li class="soft">and ${d.queue.length-8} more</li>`:"");
+  $("ideas").innerHTML=(d.ideas||[]).map(i=>`<li>${esc(i.question)}<p class="soft">Score ${num(i.score)}. ${esc(i.why)}</p></li>`).join("")||"<li>None waiting.</li>";
   $("changes").innerHTML=d.changes.map(c=>`<li>${esc(c.change)}<p class="soft">${esc(c.why)}</p></li>`).join("");
   $("comments").innerHTML=(d.comments||[]).map(c=>`<li>${esc(c.text)}<p class="soft">${esc(c.title)}${c.likes?` · ${num(c.likes)} likes`:""}</p></li>`).join("")||"<li>No comments yet.</li>";
   $("said").innerHTML=d.said.map(s=>`<li>${esc(s)}</li>`).join("");

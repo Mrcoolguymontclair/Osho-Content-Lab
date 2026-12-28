@@ -45,6 +45,9 @@
       }
     ],
     "format": "joke_ranking",
-    "outro": "The parrot has also mentioned where the safe is."
+    "outro": "So the museum put somebody else in charge."
+  },
+  "also": {
+    "e003": "b"
   }
 }

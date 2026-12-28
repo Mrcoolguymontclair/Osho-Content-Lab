@@ -46,5 +46,8 @@
     ],
     "format": "joke_ranking",
     "outro": "The rooster has announced the landing. We are still climbing."
+  },
+  "also": {
+    "e003": "a"
   }
 }

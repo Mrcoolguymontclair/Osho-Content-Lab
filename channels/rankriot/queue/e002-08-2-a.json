@@ -45,6 +45,9 @@
       }
     ],
     "format": "joke_ranking",
-    "outro": "The cow is still thinking it over."
+    "outro": "So next time I'm telling someone quieter."
+  },
+  "also": {
+    "e003": "b"
   }
 }

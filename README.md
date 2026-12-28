@@ -273,16 +273,26 @@ what it taught, the app change and the next question. Until then no new experime
 
 **Deciding a winner** (fixed before posting)
 - Main measure: share of views that go past the first seconds (`engagedViews / views`), each
-  video over its own first 2 days. Then average percentage watched.
+  video over its own first 2 days. Then average percentage watched. Tests of what comes later in a video, such
+  as its ending, are judged the other way round (`--measure watched`).
 - B wins by beating A by at least 10%, with under a 10% chance of luck (permutation test on the averages), and
   not being clearly worse on percentage watched. Otherwise it's a tie.
 - Videos with under 50 views don't count. Fewer than 8 left on a side means "not enough reach".
 - Each side gets 12 videos, and nothing is decided before all 24 are in. It was 6 until 27 December 2026,
   changed before any experiment had results.
 
-**First questions:** joke rankings or monologues; which premises; loops that make the first line
-funnier the second time; bringing back animals that did well; rankings worth arguing about; other
-dry voices and real animal sounds; then posting more or less often.
+**Choosing what to test:** every idea is scored before it can become a test: `idea "<question>" --goal --gain
+--chance --days --why`. Score = how much it could help (1-5) x the chance that it helps (%) / the days it adds. The
+best score goes next, or the session says why not. The list is on the dashboard and in `LOG.md`. The numbers are
+guesses, written down so they can be compared, and checked against results later.
+
+**Two tests on the same videos:** `pair e003 --experiment e002` tests a second question on videos the first
+one already needs. It is only allowed when the two are judged on different numbers (`--measure stayed` or
+`watched`), and before either has a video up. Each side of one is split evenly over the sides and posting times
+of the other, and the page shows all four groups, in case one change only works with the other. No more than two at once.
+
+**Is 12 a side enough?** `LOG.md` works it out from how much our own videos vary, as soon as one side
+has stats on 4 of them. No test is stopped early because one side looks ahead: early leads are often luck.
 
 **Built in before the first post** (from measuring our own videos)
 - Joke rankings said the title and "Number five" aloud, so the first joke started 4.8 seconds in.
@@ -316,7 +326,7 @@ experiments and what could hurt the channel, tests each one for real, and fixes 
 Known risks, 27 December 2026:
 - **Tests can still miss things.** In a simulation with a guessed medium spread, 12 videos a side found a real
   20% gain 82% of the time (58% with 6), but a 10% gain only a third of the time. A tie means "not proven",
-  not "no difference". Check the guess once real numbers are in.
+  not "no difference". `LOG.md` replaces the guess with real numbers once they are in.
 - **YouTube won't pay for videos that look mass-produced from a template,** and calls AI-made ones out by
   name. One voice, one layout and 4 posts a day is close to that. It matters once the channel could earn.
 - **No comments yet.** They are read on every run with a public-data key (secret `YOUTUBE_API_KEY`); the first 4

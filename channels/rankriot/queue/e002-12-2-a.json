@@ -45,6 +45,9 @@
       }
     ],
     "format": "joke_ranking",
-    "outro": "The tortoise has reached the second floor."
+    "outro": "And then there was a knock at the door."
+  },
+  "also": {
+    "e003": "b"
   }
 }

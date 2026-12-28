@@ -48,6 +48,7 @@ A_SIDE = 12                       # videos on each side of an experiment
 MIN_VIEWS, MIN_VIDEOS = 50, 8
 SHUFFLES = 20_000                 # checking every split of 12 and 12 would take 2.7 million
 MIN_GAIN, MAX_LUCK = 1.10, 0.10
+MEASURES = ("stayed", "watched")  # past the first seconds, and average percentage watched
 VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos"
 PLAYLIST_URL = "https://www.googleapis.com/youtube/v3/playlistItems"
 FAULTS = ("joke", "clip", "title", "ending", "voice", "other")
@@ -137,14 +138,70 @@ def _start_of(title: str) -> str:
     return " ".join(title.lower().split()[:2])
 
 
-def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "", follows: str = "") -> str:
-    """Queue a finished video, as its script. It is rendered again just before posting."""
+def side(video: dict, experiment: str) -> str:
+    """Which side of an experiment a queued or posted video is on, or an empty string. A video can be in
+    two: its own, and a second one tested on the same videos."""
+    if video.get("experiment") == experiment:
+        return video.get("arm", "")
+    return video.get("also", {}).get(experiment, "")
+
+
+def second_side(name: str) -> str:
+    """The side a queued video takes in the second test. Each side of the first test is split in half,
+    and so are its time slots, so neither test can lean on the other."""
+    number, arm = int(name.split("-")[1]), name[-1]
+    return "a" if (number % 4 in (1, 2)) == (arm == "a") else "b"
+
+
+def partner(channel: Channel, experiment: str) -> str:
+    """The second test sharing this one's videos, if there is one."""
+    return next((n for n, d in channel.plan["experiments"].items() if d.get("with") == experiment), "")
+
+
+def pair(channel: Channel, second: str, first: str) -> list[str]:
+    """Test a second question on the first one's videos. Returns the queued ones to make again as side B.
+
+    Side A must be how the videos already are. The two must be judged on different numbers, or one
+    could be mistaken for the other."""
+    known = channel.plan["experiments"]
+    if second not in known or first not in known or second == first:
+        raise StudioError("Name two experiments that exist")
+    if any(side(p, n) for p in channel.log["posted"] for n in (first, second)):
+        raise StudioError("Pair them before either has a video up, or the sides won't be even")
+    if known[first].get("measure", "stayed") == known[second].get("measure", "stayed"):
+        raise StudioError("Both are judged on the same number, so they would get in each other's way")
+    if partner(channel, first) not in ("", second):
+        raise StudioError(f"{first} already shares its videos with {partner(channel, first)}")
+    known[second]["with"] = first
+    channel.save_plan()
+    again = []
+    for entry in channel.queue():
+        if entry.get("experiment") == first and second not in entry.get("also", {}):
+            if second_side(entry["id"]) == "b":
+                again.append(entry["id"])
+                continue
+            path = channel.folder / "queue" / f"{entry['id']}.json"
+            publish._write(path, {**publish._read(path), "also": {second: "a"}})
+    return again
+
+
+def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "", follows: str = "",
+        replaces: str = "") -> str:
+    """Queue a finished video, as its script. It is rendered again just before posting.
+
+    With replaces, it takes the place of a queued video, in the same experiment and on the same side."""
     from . import listen
 
     item = publish.load(folder)
     if item.review.status != publish.APPROVED:
         raise StudioError("Watch the video and approve it first")
     script = parse_script(item.script)
+    before = next((e for e in channel.queue() if e["id"] == replaces), {})
+    if replaces and not before:
+        raise StudioError(f"Nothing called {replaces} is waiting in the queue")
+    if replaces:
+        experiment, arm, follows = before["experiment"], before["arm"], before.get("follows", "")
+    others = [e for e in channel.queue() if e["id"] != replaces]
     if not all(i.clip_ids for i in script.items):
         raise StudioError("This script doesn't name its exact clips, so it could come out different")
     if script.format == "ranking":
@@ -160,19 +217,19 @@ def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "", fol
             raise StudioError("This tests the app, so the script must be as the app wrote it. Review it with "
                               f"--experiment {experiment} --arm {arm}, and no --edited")
     undecided = [n for n in channel.plan["experiments"] if needs_decision(channel, n)]
-    if experiment and undecided:
+    if experiment and undecided and not replaces:
         raise StudioError(f"{undecided[0]} has a result. Record what it taught with `decide {undecided[0]}` first")
-    titles = [publish._plain(e["title"]) for e in channel.queue() + channel.log["posted"]]
+    titles = [publish._plain(e["title"]) for e in others + channel.log["posted"]]
     if publish._plain(item.review.title) in titles:
         raise StudioError(f"There's already a video called '{item.review.title}'")
     start = _start_of(item.review.title)
-    alike = sum(_start_of(t) == start for t in [e["title"] for e in channel.queue()]
+    alike = sum(_start_of(t) == start for t in [e["title"] for e in others]
                 + [p["title"] for p in channel.log["posted"][-20:]])
     if alike >= MAX_ALIKE and not follows:
         raise StudioError(f"{alike} titles already start with '{start}'. Give this one a different title.")
     if follows and follows not in {p["id"] for p in channel.log["posted"]}:
         raise StudioError(f"Nothing called {follows} has been posted")
-    seen = {number for path in (channel.folder / "queue").glob("*.json")
+    seen = {number for path in (channel.folder / "queue").glob("*.json") if path.stem != replaces
             for i in publish._read(path)["script"]["items"] for number in i.get("clip_ids", [])}
     repeats = {number for i in script.items for number in i.clip_ids} & seen
     if len(repeats) > MAX_REPEATS:
@@ -186,17 +243,23 @@ def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "", fol
     taken = [int(p.stem[len(prefix):].split("-")[0]) for p in queue.glob(f"{prefix}*.json")
              if not experiment or p.stem.endswith(f"-{arm}")]
     number = max(taken, default=0) + 1
-    if experiment:  # a b, b a, a b, ... so neither side always gets the same time of day
+    if replaces:
+        name = replaces
+    elif experiment:  # a b, b a, a b, ... so neither side always gets the same time of day
         first = "a" if number % 2 else "b"
         name = f"{prefix}{number:02d}-{1 if arm == first else 2}-{arm}"
     else:
         name = f"{prefix}{number:03d}"
     data = script.to_dict()
     data.pop("facts")
+    second = partner(channel, experiment) if experiment else ""
+    extra = {"also": {second: second_side(name)}} if second else {}
+    if before.get("cover"):
+        extra["cover"] = before["cover"]
     publish._write(queue / f"{name}.json", {
         "title": item.review.title.strip(), "description": item.review.description,
         "made_for_kids": item.review.made_for_kids, "synthetic": item.review.synthetic,
-        "experiment": experiment, "arm": arm, "follows": follows, "script": data})
+        "experiment": experiment, "arm": arm, "follows": follows, "script": data, **extra})
     return name
 
 
@@ -238,7 +301,7 @@ def goals() -> dict[int, str]:
 
 
 def experiment(channel: Channel, name: str, predict: str, if_a: str, if_b: str, if_tie: str,
-               question: str = "", a: str = "", b: str = "", goal: int = 0, old: str = "", new: str = "") -> None:
+               question: str = "", a: str = "", b: str = "", goal: int = 0, old: str = "", new: str = "", measure: str = "") -> None:
     """Start an experiment, or add the prediction to one. Fixed once its first video is up.
 
     With old and new commits it tests the app itself: side A's scripts come from the old writer and
@@ -254,7 +317,12 @@ def experiment(channel: Channel, name: str, predict: str, if_a: str, if_b: str, 
         known["goal"] = goal
         channel.save_plan()
         return
-    entry = {"question": question or known.get("question"), "a": a or known.get("a"), "b": b or known.get("b"), "goal": goal}
+    entry = {"question": question or known.get("question"), "a": a or known.get("a"), "b": b or known.get("b"), "goal": goal,
+             "measure": measure or known.get("measure", "stayed")}
+    if entry["measure"] not in MEASURES:
+        raise StudioError(f"--measure is one of {', '.join(MEASURES)}")
+    if not known and entry["question"] not in {i["question"] for i in ideas(channel)}:
+        raise StudioError("Score it against the other ideas first, with `idea \"<the same question>\"`")
     if old or new:
         if not all(re.fullmatch(r"[0-9a-f]{7,40}", c) for c in (old, new)):
             raise StudioError("An app test needs --old and --new, the commits of the two versions")
@@ -263,7 +331,7 @@ def experiment(channel: Channel, name: str, predict: str, if_a: str, if_b: str, 
         entry["app"] = known["app"]
     if not all([*entry.values(), predict, if_a, if_b, if_tie]):
         raise StudioError("An experiment needs --question, --a, --b, --predict, --if-a, --if-b and --if-tie")
-    posted = sum(p["experiment"] == name for p in channel.log["posted"])
+    posted = sum(bool(side(p, name)) for p in channel.log["posted"])
     changed = any(known.get(k) != entry[k] for k in ("question", "a", "b"))
     if posted and (known.get("predicted") or changed):
         raise StudioError(f"{name} already has {posted} videos up, so its question and prediction are fixed")
@@ -271,6 +339,26 @@ def experiment(channel: Channel, name: str, predict: str, if_a: str, if_b: str, 
                           "on": now().date().isoformat(), "already_posted": posted}
     channel.plan["experiments"][name] = entry
     channel.save_plan()
+
+
+def idea(channel: Channel, question: str, goal: int, gain: int, chance: int, days: float, why: str) -> None:
+    """Score something worth testing, or score it again. The numbers are guesses; writing them down
+    lets ideas be compared, and shows later how good the guesses were."""
+    if goal not in goals() or not 1 <= gain <= 5 or not 1 <= chance <= 99 or days <= 0 or not question or not why:
+        raise StudioError("An idea needs its question, --goal (a README row), --gain 1 to 5 (how much it could "
+                          "help), --chance 1 to 99 (percent, that it helps), --days it would add, and --why")
+    path = channel.folder / "ideas.json"
+    kept = [i for i in publish._read(path).get("ideas", []) if i["question"] != question]
+    publish._write(path, {"ideas": kept + [{"question": question, "goal": goal, "gain": gain, "chance": chance,
+                                             "days": days, "why": why, "on": now().date().isoformat()}]})
+
+
+def ideas(channel: Channel) -> list[dict]:
+    """Every idea, best first: gain x chance / days. Ones already tested say in which experiment."""
+    tested = {d["question"]: name for name, d in channel.plan["experiments"].items()}
+    found = [{**i, "score": round(i["gain"] * i["chance"] / i["days"]), "experiment": tested.get(i["question"], "")}
+             for i in publish._read(channel.folder / "ideas.json").get("ideas", [])]
+    return sorted(found, key=lambda i: -i["score"])
 
 
 def needs_decision(channel: Channel, name: str) -> bool:
@@ -410,6 +498,7 @@ def post_next(channel: Channel, google, voice=None, footage=None) -> str:
     channel.log["posted"].append({
         "id": entry["id"], "video_id": video_id, "title": entry["title"],
         "experiment": entry.get("experiment", ""), "arm": entry.get("arm", ""), "follows": entry.get("follows", ""),
+        "also": entry.get("also", {}),
         "at": now().isoformat(timespec="seconds"), "app": app_version()})
     channel.save_log()
     return f"Posted {entry['title']}: https://youtube.com/shorts/{video_id}"
@@ -613,28 +702,57 @@ def luck(a: list[float], b: list[float]) -> float:
 
 def compare(channel: Channel, experiment: str) -> dict:
     """Decide an experiment by the rule fixed in the README."""
-    posts = [p for p in channel.log["posted"] if p["experiment"] == experiment]
-    waiting = sum(e.get("experiment") == experiment for e in channel.queue())
-    short = any(sum(p["arm"] == arm for p in posts) < A_SIDE for arm in "ab")
+    posts = [p for p in channel.log["posted"] if side(p, experiment)]
+    waiting = sum(bool(side(e, experiment)) for e in channel.queue())
+    short = any(sum(side(p, experiment) == arm for p in posts) < A_SIDE for arm in "ab")
     if short or waiting or any("stats" not in p for p in posts):
         return {"result": "running", "posted": len(posts), "to_post": max(waiting, 2 * A_SIDE - len(posts))}
     stay, watched = {"a": [], "b": []}, {"a": [], "b": []}
     for post in posts:
         stats = post["stats"]
         if stats["views"] >= MIN_VIEWS:
-            stay[post["arm"]].append(stats["engagedViews"] / stats["views"])
-            watched[post["arm"]].append(stats.get("averageViewPercentage", 0))
+            stay[side(post, experiment)].append(stats["engagedViews"] / stats["views"])
+            watched[side(post, experiment)].append(stats.get("averageViewPercentage", 0))
     if min(len(stay["a"]), len(stay["b"])) < MIN_VIDEOS:
         return {"result": "not enough reach", "counted": {k: len(v) for k, v in stay.items()}}
     middle = {arm: statistics.median(values) for arm, values in stay.items()}
     kept = {arm: statistics.median(values) for arm, values in watched.items()}
-    chance = luck(stay["a"], stay["b"])
+    judged = channel.plan["experiments"].get(experiment, {}).get("measure", "stayed")
+    # The other number is a guard: a win mustn't cost much of it
+    main, guard = (middle, kept) if judged == "stayed" else (kept, middle)
+    chance = luck(*(stay if judged == "stayed" else watched).values())
     result = "tie"
     for best, other in (("a", "b"), ("b", "a")):
-        if (middle[best] >= MIN_GAIN * middle[other] and chance < MAX_LUCK
-                and kept[best] >= 0.9 * kept[other]):
+        if (main[best] >= MIN_GAIN * main[other] and chance < MAX_LUCK
+                and guard[best] >= 0.9 * guard[other]):
             result = best
-    return {"result": result, "stayed": middle, "watched": kept, "luck": round(chance, 3)}
+    return {"result": result, "stayed": middle, "watched": kept, "luck": round(chance, 3), "measure": judged}
+
+
+def power(spread: float, gain: float, size: int = A_SIDE) -> float:
+    """How often the rule would notice a real gain, if videos vary by `spread` of their average."""
+    dice = random.Random(0)
+    found = 0
+    for _ in range(3000):
+        a, b = ([dice.gauss(level, spread) for _ in range(size)] for level in (1.0, gain))
+        noise = math.sqrt((statistics.variance(a) + statistics.variance(b)) / size)
+        clear = statistics.mean(b) - statistics.mean(a) > 1.72 * noise  # the 10% rule, for 12 a side
+        found += clear and statistics.median(b) >= MIN_GAIN * statistics.median(a)
+    return found / 3000
+
+
+def spread(channel: Channel, measure: str) -> float | None:
+    """How much videos on the same side of an experiment really differ, as a share of their average."""
+    groups: dict[tuple, list[float]] = {}
+    for post in channel.log["posted"]:
+        stats = post.get("stats")
+        if post.get("experiment") and stats and stats["views"] >= MIN_VIEWS:
+            value = (stats["engagedViews"] / stats["views"] if measure == "stayed"
+                     else stats.get("averageViewPercentage", 0))
+            groups.setdefault((post["experiment"], post["arm"]), []).append(value)
+    shares = [(len(v) - 1, statistics.stdev(v) / statistics.mean(v)) for v in groups.values()
+              if len(v) >= 4 and statistics.mean(v)]
+    return math.sqrt(sum(n * s * s for n, s in shares) / sum(n for n, _ in shares)) if shares else None
 
 
 # ---- everything the timer does ----

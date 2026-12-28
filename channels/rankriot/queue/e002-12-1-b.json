@@ -46,5 +46,8 @@
     ],
     "format": "joke_ranking",
     "outro": "The rabbit has already found the exit."
+  },
+  "also": {
+    "e003": "a"
   }
 }
