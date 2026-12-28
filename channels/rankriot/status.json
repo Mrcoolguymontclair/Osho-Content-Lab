@@ -3,7 +3,7 @@
  "status": "running",
  "problem": "",
  "last_error": "",
- "last_run": "2026-12-28T08:14:13+00:00",
+ "last_run": "2026-12-28T11:22:30+00:00",
  "said": [
   "Connected to RankRiot",
   "Stats work: an old video has 969 views, 224 past the first seconds, 32% watched",
@@ -15,7 +15,7 @@
   "2026-12-28": 12
  },
  "posts_a_day": 4,
- "next_post": "2026-12-28T13:14+00:00",
+ "next_post": "2026-12-28T13:07+00:00",
  "posts": [
   {
    "title": "Animals You Don't Want On Your Flight",
@@ -329,6 +329,91 @@
    "arm": "a"
   },
   {
+   "title": "3 Animals Deadlier Than Sharks",
+   "experiment": "e004",
+   "arm": "b"
+  },
+  {
+   "title": "The Male Discovers A Barbecue",
+   "experiment": "e004",
+   "arm": "c"
+  },
+  {
+   "title": "3 Animal Questions, Each Harder",
+   "experiment": "e004",
+   "arm": "d"
+  },
+  {
+   "title": "Everyone At The Family Reunion",
+   "experiment": "e004",
+   "arm": "e"
+  },
+  {
+   "title": "The Office Worker, In The Wild",
+   "experiment": "e004",
+   "arm": "c"
+  },
+  {
+   "title": "I Am On Lookout Duty",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Work In Home Security",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Sleep Twenty Hours A Day",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "My Doctor Said Get Some Sun",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Make The Sun Come Up",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Was Challenged To A Race",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "We Went For A Short Run",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "They Put Me In Charge",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Quit My Diet On Day One",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "I Left For Work On Tuesday",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "My Neighbors Can See Everything",
+   "experiment": "",
+   "arm": ""
+  },
+  {
+   "title": "Everyone Says I Look Peaceful",
+   "experiment": "",
+   "arm": ""
+  },
+  {
    "title": "I Hired A Hippo To Babysit",
    "experiment": "e002",
    "arm": "a"
@@ -447,74 +532,16 @@
    "title": "I Shared A Hotel Room With An Owl",
    "experiment": "e002",
    "arm": "a"
-  },
-  {
-   "title": "I Am On Lookout Duty",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "I Work In Home Security",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "I Sleep Twenty Hours A Day",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "My Doctor Said Get Some Sun",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "I Make The Sun Come Up",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "I Was Challenged To A Race",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "We Went For A Short Run",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "They Put Me In Charge",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "I Quit My Diet On Day One",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "I Left For Work On Tuesday",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "My Neighbors Can See Everything",
-   "experiment": "",
-   "arm": ""
-  },
-  {
-   "title": "Everyone Says I Look Peaceful",
-   "experiment": "",
-   "arm": ""
   }
  ],
  "experiments": [
   {
    "id": "e001",
    "question": "Do joke rankings or animal monologues keep people watching?",
-   "a": "joke ranking",
-   "b": "animal monologue",
+   "sides": {
+    "a": "joke ranking",
+    "b": "animal monologue"
+   },
    "goal": "Learn from results",
    "status": "9 of 24 posted",
    "posted": 9,
@@ -525,10 +552,12 @@
   {
    "id": "e002",
    "question": "Do story titles or list titles keep people watching?",
-   "a": "a story title, like I Hired A Hippo To Babysit",
-   "b": "a list title, like Worst Gym Partners, Ranked",
+   "sides": {
+    "a": "a story title, like I Hired A Hippo To Babysit",
+    "b": "a list title, like Worst Gym Partners, Ranked"
+   },
    "goal": "Make good videos alone",
-   "status": "0 of 24 posted",
+   "status": "Ready, waits for e004",
    "posted": 0,
    "to_post": 24,
    "prediction": "Story titles (A) win. The title is on screen from the first frame, and one person in trouble raises a question that a list doesn't. Not very sure: the jokes underneath are the same kind.",
@@ -537,13 +566,32 @@
   {
    "id": "e003",
    "question": "Do endings that loop into the first line keep people watching longer than endings that stop?",
-   "a": "an ending that stops, like The seagull has opened a second location",
-   "b": "an ending that runs into the first line, like And then there was a knock at the door... The Tortoise",
+   "sides": {
+    "a": "an ending that stops, like The seagull has opened a second location",
+    "b": "an ending that runs into the first line, like And then there was a knock at the door... The Tortoise"
+   },
    "goal": "Grow a channel",
-   "status": "0 of 24 posted",
+   "status": "Ready, waits for e004",
    "posted": 0,
    "to_post": 24,
    "prediction": "Loops (B) win. Shorts repeat by themselves, and a line that runs on into the start hides the seam, so some people watch part of it twice. Not very sure: most viewers may be gone before the ending.",
+   "learned": ""
+  },
+  {
+   "id": "e004",
+   "question": "Which kind of video holds people best?",
+   "sides": {
+    "a": "Joke ranking: three animals ranked at a human job",
+    "b": "Factual countdown: three true facts, checked against Wikipedia",
+    "c": "Mock nature documentary about people",
+    "d": "Timed quiz: three questions, three seconds each",
+    "e": "Captions over animal clips, with music and no voice"
+   },
+   "goal": "Learn from results",
+   "status": "0 of 40 posted",
+   "posted": 0,
+   "to_post": 40,
+   "prediction": "The quiz, because a question makes you wait for its answer. The captions could surprise: they are the shortest and the closest to what people share. The factual countdown is the likeliest to lose, because the subject is well worn",
    "learned": ""
   }
  ],
@@ -578,6 +626,12 @@
  "changes": [
   {
    "on": "2026-12-28",
+   "experiment": "e004",
+   "change": "Added three kinds of video (mock documentary, timed quiz, captions with no voice), let fact-checked countdowns into the queue, and added rounds that compare several kinds at once",
+   "why": "The first test compares two alike formats and the next two were about details. The owner asked why formats weren't tested first. That was a fair catch: no idea on the list was a new kind of video"
+  },
+  {
+   "on": "2026-12-28",
    "experiment": "e003",
    "change": "Ideas are scored, and two tests can share the same videos",
    "why": "Asked if the choice of tests was optimal: 0 of 2 had been compared with other ideas, and tests ran one at a time. Test 3 adds no posts: 12 of test 2's 24 videos got a looping ending"
@@ -605,12 +659,6 @@
    "experiment": "",
    "change": "The app can be tested old version against new",
    "why": "The owner's idea. No hand edits on either side, so viewers judge the writer itself; today 0 of 68 approved videos had none"
-  },
-  {
-   "on": "2026-12-27",
-   "experiment": "",
-   "change": "Viewers' comments are read on every run, and every experiment names the goal it serves",
-   "why": "Nobody read comments before, and 0 of 2 experiments were tied to a goal"
   }
  ]
 }

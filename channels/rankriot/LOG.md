@@ -9,14 +9,14 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Posted | 9 |
 | Views so far | 5931 |
 | Subscribers | 12 |
-| Waiting to post | 39 |
+| Waiting to post | 44 |
 | In reserve | 12 |
-| Videos reviewed | 120 |
-| Approved | 99 |
+| Videos reviewed | 125 |
+| Approved | 104 |
 | Approved without edits | 0 |
 | Rejected | 21 |
-| Rejected after passing every check | 5 of 36 (counted from 2026-12-26) |
-| Work per posted video | 14 minutes (111 minutes, 8 videos) |
+| Rejected after passing every check | 5 of 41 (counted from 2026-12-26) |
+| Work per posted video | 18 minutes (141 minutes, 8 videos) |
 | Median render time | 58s |
 
 ## Experiments
@@ -24,8 +24,9 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Test | Question | Goal it serves | Status | Learned | App change |
 |---|---|---|---|---|---|
 | [e001](experiments/e001.md) | Do joke rankings or animal monologues keep people watching? | 5. Learn from results | 9 of 24 posted |  |  |
-| [e002](experiments/e002.md) | Do story titles or list titles keep people watching? | 1. Make good videos alone | 0 of 24 posted |  |  |
-| [e003](experiments/e003.md) | Do endings that loop into the first line keep people watching longer than endings that stop? | 6. Grow a channel | 0 of 24 posted |  |  |
+| [e002](experiments/e002.md) | Do story titles or list titles keep people watching? | 1. Make good videos alone | Ready, waits for e004 |  |  |
+| [e003](experiments/e003.md) | Do endings that loop into the first line keep people watching longer than endings that stop? | 6. Grow a channel | Ready, waits for e004 |  |  |
+| [e004](experiments/e004.md) | Which kind of video holds people best? | 5. Learn from results | 0 of 40 posted |  |  |
 
 ## What to test next
 
@@ -34,6 +35,7 @@ Score = how much it could help x its chance / the days it adds. The numbers are 
 | Score | Question | Goal | Could help (1-5) | Chance | Days | Why | Status |
 |---|---|---|---|---|---|---|---|
 | 120 | Do endings that loop into the first line keep people watching longer than endings that stop? | 6 | 3 | 40% | 1 | Shorts repeat by themselves, so a line that runs into the start could win a second watch. It shares test 2's videos, so it adds about a day of work | [e003](experiments/e003.md) |
+| 30 | Which kind of video holds people best? | 5 | 5 | 60% | 10 | Both formats so far are deadpan animal jokes. A better kind of video could multiply views; titles and endings only add to one, so this goes before them | [e004](experiments/e004.md) |
 | 28 | Does a better joke writer beat the old one with no edits by a person? | 1 | 5 | 45% | 8 | The biggest gap: no video has been good enough without edits. The writer has to get better first, so 2 days of work and 6 of posts | waiting |
 | 23 | Do animals that did well once do well again? | 2 | 4 | 35% | 6 | If they do, the app can choose its own subjects from its results | waiting |
 | 20 | Are 11-second videos watched better than 17-second ones? | 6 | 3 | 40% | 6 | Two animals instead of three. Shorter ones are easier to finish, but have fewer jokes | waiting |
@@ -60,11 +62,13 @@ Every edited or rejected video, by its main fault.
 | joke | 19 |
 | ending | 12 |
 | clip | 5 |
+| other | 5 |
 
 ## Work sessions
 
 | When (UTC) | Minutes | Done |
 |---|---|---|
+| 2026-12-28 11:21 | 30 | Put kinds of video before details: built three new kinds and rounds, let checked countdowns into the queue, and queued the first 5 of 40 videos |
 | 2026-12-28 08:12 | 25 | Scored 8 ideas, paired test 3 with test 2, made 12 looping endings |
 | 2026-12-27 19:40 | 19 | Filled test 2, made the joke judge better (51% to 61%), sent the weekly report |
 | 2026-12-27 07:02 | 30 | Doubled tests to 12 a side, filled test 1, tied tests to goals, added app-against-app tests, built comment reading |
@@ -76,6 +80,7 @@ Every edited or rejected video, by its main fault.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-28 | e004 | Added three kinds of video (mock documentary, timed quiz, captions with no voice), let fact-checked countdowns into the queue, and added rounds that compare several kinds at once | The first test compares two alike formats and the next two were about details. The owner asked why formats weren't tested first. That was a fair catch: no idea on the list was a new kind of video |
 | 2026-12-28 | e003 | Ideas are scored, and two tests can share the same videos | Asked if the choice of tests was optimal: 0 of 2 had been compared with other ideas, and tests ran one at a time. Test 3 adds no posts: 12 of test 2's 24 videos got a looping ending |
 | 2026-12-27 |  | The joke judge sees rejected lines and grades twice | On 119 fresh jokes marked blind it put the better one first 61% of the time, 51% before; 50% is guessing. Its final three picks were no better than chance yet, so jokes still need a person |
 | 2026-12-27 | e002 | Test 2 has all 24 videos | 6 more a side, 3 of them re-rendered because an animal was hard to see. Both tests now hold 41 unposted videos, about 10 days at 4 a day; the reserve is 12 of 28 |
@@ -125,6 +130,11 @@ Every edited or rejected video, by its main fault.
 
 | Date | Video | Format | Length | Verdict | Edited | Fault | Notes |
 |---|---|---|---|---|---|---|---|
+| 2026-12-28 | 3-animals-deadlier-than-sharks | ranking | 29s | approved | yes | other | written by hand: the app's own rewrite was dull and off the subject. Wikipedia says 4.3 shark deaths a year, a handful; about 500 for hippos is the usual estimate; the years follow from the two figures |
+| 2026-12-28 | 3-animal-questions-each-harder | quiz | 26s | approved | yes | other | written by hand: the app can make this format but not write it yet. Wombats do make cube-shaped droppings; a published study explains it, the checker just found no quote |
+| 2026-12-28 | everyone-at-the-family-reunion | captions | 14s | approved | yes | other | written by hand: the app can make this format but not write it yet |
+| 2026-12-28 | the-office-worker-in-the-wild | documentary | 25s | approved | yes | other | written by hand: the app can make this format but not write it yet |
+| 2026-12-28 | the-male-discovers-a-barbecue | documentary | 23s | approved | yes | other | written by hand: the app can make this format but not write it yet |
 | 2026-12-28 | i-shared-a-hotel-room-with-an-owl | joke_ranking | 15s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
 | 2026-12-28 | i-did-karaoke-with-a-rooster | joke_ranking | 18s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
 | 2026-12-28 | worst-librarians-ranked | joke_ranking | 16s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
