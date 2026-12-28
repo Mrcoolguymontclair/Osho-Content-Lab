@@ -100,5 +100,8 @@
       "url": "https://en.wikipedia.org/wiki/Pineapple"
     }
   ],
-  "vouched": true
+  "vouched": true,
+  "cover": {
+    "item": 2
+  }
 }
