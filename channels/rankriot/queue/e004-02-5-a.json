@@ -1,0 +1,53 @@
+{
+  "title": "Animals Running Airport Security",
+  "description": "Animals Running Airport Security\n\nClips: Zulfiya Scherbakova, Anil  Sharma, Hasan basri Yentekün",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "Animals Running Airport Security",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Horse",
+        "narration": "Searched my bag for two hours. He wanted the apples.",
+        "queries": [],
+        "clip_ids": [
+          9906478
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "The Pigeon",
+        "narration": "Let everyone through. For bread.",
+        "queries": [],
+        "clip_ids": [
+          34951677
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "The Pomeranian",
+        "narration": "Confiscated my sandwich. There is no paperwork.",
+        "queries": [],
+        "clip_ids": [
+          40174154
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "My flight left on Tuesday."
+  },
+  "cover": {
+    "item": 2
+  }
+}

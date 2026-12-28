@@ -1,0 +1,104 @@
+{
+  "title": "3 Foods With A Strange Past",
+  "description": "3 Foods With A Strange Past\n\nClips: Kapaw, kevin yung, Luis  Vargas, SHVETS production, RDNE Stock project\n\nSources:\nhttps://en.wikipedia.org/wiki/Pineapple",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "b",
+  "follows": "",
+  "script": {
+    "title": "3 Foods With A Strange Past",
+    "hook": "One of these foods was once too expensive to eat.",
+    "items": [
+      {
+        "rank": 3,
+        "name": "Coffee",
+        "narration": "In fifteen eleven, coffee was banned in Mecca, because of the way it woke people up.",
+        "queries": [],
+        "clip_ids": [
+          32941224,
+          41769151
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "Chocolate",
+        "narration": "Long before it was a candy bar, people in Mexico used cocoa beans as money.",
+        "queries": [],
+        "clip_ids": [
+          7012967,
+          7012966
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "Pineapple",
+        "narration": "In eighteenth century Britain, one cost a fortune. People showed off the same one at party after party, until it rotted.",
+        "queries": [],
+        "clip_ids": [
+          7199175,
+          8456406
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "ranking",
+    "outro": ""
+  },
+  "facts": [
+    {
+      "part": "hook",
+      "claim": "One of these foods was once too expensive to eat.",
+      "article": "Pineapple",
+      "verdict": "supported",
+      "quote": "Because of the expense of direct import and the enormous cost in equipment and labour required to grow them in a temperate climate, in greenhouses called \"pineries\", pineapple became a symbol of wealth. They were initially used mainly for display at dinner parties, rather than being eaten, and were used again and again until they began to rot.",
+      "url": "https://en.wikipedia.org/wiki/Pineapple"
+    },
+    {
+      "part": "3",
+      "claim": "Coffee was banned in Mecca in 1511.",
+      "article": "Coffee",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "3",
+      "claim": "Coffee was banned in Mecca because of the way it woke people up.",
+      "article": "Coffee",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "2",
+      "claim": "People in Mexico used cocoa beans as money long before it was a candy bar.",
+      "article": "Cacao",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "1",
+      "claim": "In eighteenth century Britain, a pineapple cost a fortune.",
+      "article": "Pineapple",
+      "verdict": "supported",
+      "quote": "Because of the expense of direct import and the enormous cost in equipment and labour required to grow them in a temperate climate, in greenhouses called 'pineries', pineapple became a symbol of wealth.",
+      "url": "https://en.wikipedia.org/wiki/Pineapple"
+    },
+    {
+      "part": "1",
+      "claim": "People showed off the same pineapple at party after party until it rotted.",
+      "article": "Pineapple",
+      "verdict": "supported",
+      "quote": "They were initially used mainly for display at dinner parties, rather than being eaten, and were used again and again until they began to rot.",
+      "url": "https://en.wikipedia.org/wiki/Pineapple"
+    }
+  ],
+  "vouched": true
+}

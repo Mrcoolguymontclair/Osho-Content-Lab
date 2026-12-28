@@ -1,0 +1,53 @@
+{
+  "title": "Worst Substitute Teachers, Ranked",
+  "description": "Worst Substitute Teachers, Ranked\n\nClips: Efrem  Efre, Raymond Petrik, Michal Petráš",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "Worst Substitute Teachers, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Goose",
+        "narration": "Took attendance. Then he chased it.",
+        "queries": [],
+        "clip_ids": [
+          36566885
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "The Squirrel",
+        "narration": "Hid the homework. Nobody will find it until spring.",
+        "queries": [],
+        "clip_ids": [
+          39788344
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "The Border Collie",
+        "narration": "Had all thirty kids in one corner by nine.",
+        "queries": [],
+        "clip_ids": [
+          34688820
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "Best behaved they've ever been."
+  },
+  "cover": {
+    "item": 2
+  }
+}

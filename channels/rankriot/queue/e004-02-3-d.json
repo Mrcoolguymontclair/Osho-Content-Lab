@@ -1,0 +1,124 @@
+{
+  "title": "3 Food Questions That Feel Wrong",
+  "description": "3 Food Questions That Feel Wrong\n\nClips: Any Lane, Click In Awe, G star Media, MART  PRODUCTION, Micheile Henderson\n\nSources:\nhttps://en.wikipedia.org/wiki/Banana\nhttps://en.wikipedia.org/wiki/Strawberry\nhttps://en.wikipedia.org/wiki/Peanut\nhttps://en.wikipedia.org/wiki/Honey",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "d",
+  "follows": "",
+  "script": {
+    "title": "3 Food Questions That Feel Wrong",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "Banana",
+        "narration": "Which of these is actually a berry?",
+        "queries": [],
+        "clip_ids": [
+          5944925,
+          5944793
+        ],
+        "options": [
+          "Raspberry",
+          "Strawberry",
+          "Banana"
+        ],
+        "reveal": "The banana. The strawberry isn't one."
+      },
+      {
+        "rank": null,
+        "name": "Peanut",
+        "narration": "Which of these is not really a nut?",
+        "queries": [],
+        "clip_ids": [
+          40993037,
+          39668995
+        ],
+        "options": [
+          "Peanut",
+          "Hazelnut",
+          "Chestnut"
+        ],
+        "reveal": "The peanut. It's a legume, and it grows underground."
+      },
+      {
+        "rank": null,
+        "name": "Honey",
+        "narration": "Which food never spoils if you keep it sealed?",
+        "queries": [],
+        "clip_ids": [
+          8107923,
+          11293864
+        ],
+        "options": [
+          "Bread",
+          "Honey",
+          "Cheese"
+        ],
+        "reveal": "Honey. Some was still edible after thousands of years."
+      }
+    ],
+    "format": "quiz",
+    "outro": "How many did you get?"
+  },
+  "facts": [
+    {
+      "part": "1",
+      "claim": "Banana is a berry.",
+      "article": "Banana",
+      "verdict": "supported",
+      "quote": "A banana is an elongated, edible fruit that is botanically a berry produced by several kinds of large treelike herbaceous flowering plants in the genus Musa.",
+      "url": "https://en.wikipedia.org/wiki/Banana"
+    },
+    {
+      "part": "1",
+      "claim": "Strawberry is not a berry.",
+      "article": "Strawberry",
+      "verdict": "supported",
+      "quote": "Botanically, the strawberry is not a berry, but an aggregate accessory fruit.",
+      "url": "https://en.wikipedia.org/wiki/Strawberry"
+    },
+    {
+      "part": "2",
+      "claim": "Peanut is not a nut.",
+      "article": "Peanut",
+      "verdict": "supported",
+      "quote": "While the name contains 'nut', peanuts are not true nuts and so those with tree nut allergy may not harbor an allergy to peanuts.",
+      "url": "https://en.wikipedia.org/wiki/Peanut"
+    },
+    {
+      "part": "2",
+      "claim": "Peanut is a legume.",
+      "article": "Peanut",
+      "verdict": "supported",
+      "quote": "The peanut belongs to the flowering plant family Fabaceae (or Leguminosae), commonly known as the pea family.",
+      "url": "https://en.wikipedia.org/wiki/Peanut"
+    },
+    {
+      "part": "2",
+      "claim": "Peanut grows underground.",
+      "article": "Peanut",
+      "verdict": "supported",
+      "quote": "Peanut fruits develop underground, an unusual feature known as geocarpy.",
+      "url": "https://en.wikipedia.org/wiki/Peanut"
+    },
+    {
+      "part": "3",
+      "claim": "Honey never spoils if sealed.",
+      "article": "Honey",
+      "verdict": "supported",
+      "quote": "Due to honey's high sugar concentration and acidic pH level many microorganisms cannot grow in it and, when properly stored, honey therefore does not spoil.",
+      "url": "https://en.wikipedia.org/wiki/Honey"
+    },
+    {
+      "part": "3",
+      "claim": "Honey was still edible after thousands of years.",
+      "article": "Honey",
+      "verdict": "supported",
+      "quote": "Samples of honey discovered in archaeological contexts have proven edible even after millennia.",
+      "url": "https://en.wikipedia.org/wiki/Honey"
+    }
+  ],
+  "vouched": false
+}

@@ -47,6 +47,9 @@ def _parts(script: Script) -> dict[str, str]:
 
 def find_claims(script: Script) -> list[dict]:
     parts = _parts(script)
+    quiz = ("- Each line is a quiz question. Its first claim joins the question and the right answer: \"The octopus has "
+            "three hearts.\" Then one claim per fact said after it. Never quote the question or the options.\n"
+            if script.format == "quiz" else "")
     listing = "\n".join(f"[{part}] {text}" for part, text in parts.items())
     answer = _json(f"""List every checkable factual claim in this video script, titled "{script.title}".
 
@@ -57,9 +60,9 @@ def find_claims(script: Script) -> list[dict]:
   Most lines hold 2-4 claims.
 - Each is a full sentence that names its subject and keeps exact figures, dates and places. Include what a line takes for granted (that the thing exists, where it is).
 - A question that assumes a fact contains that claim. Skip jokes, opinions and plain questions.
-- article: the Wikipedia article most likely to confirm it, by its usual title.
+{quiz}- article: the Wikipedia article most likely to confirm it, by its usual title.
 
-Return JSON {{"claims": [{{"part": "hook or rank", "claim": "", "article": ""}}]}}""",
+Return JSON {{"claims": [{{"part": "{' or '.join(parts)}", "claim": "", "article": ""}}]}}""",
         config.setting("CHECK_MODEL", config.CHECK_MODEL))
     claims = []
     for c in answer.get("claims", []):

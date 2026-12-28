@@ -1,0 +1,61 @@
+{
+  "title": "Every Monday Meeting",
+  "description": "Every Monday Meeting\n\nClips: farouk unseen, Taiz Vyas, Ruhşen Toygun, Viktoria B.",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "e",
+  "follows": "",
+  "script": {
+    "title": "Every Monday Meeting",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the boss, who said five minutes",
+        "queries": [],
+        "clip_ids": [
+          39426445
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one who keeps asking about lunch",
+        "queries": [],
+        "clip_ids": [
+          32186036
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one who hasn't spoken since March",
+        "queries": [],
+        "clip_ids": [
+          31819085
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "me, nodding at the right moments",
+        "queries": [],
+        "clip_ids": [
+          17940991
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "captions",
+    "outro": ""
+  }
+}

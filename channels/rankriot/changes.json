@@ -269,6 +269,12 @@
       "experiment": "e004",
       "change": "Added three kinds of video (mock documentary, timed quiz, captions with no voice), let fact-checked countdowns into the queue, and added rounds that compare several kinds at once",
       "why": "The first test compares two alike formats and the next two were about details. The owner asked why formats weren't tested first. That was a fair catch: no idea on the list was a new kind of video"
+    },
+    {
+      "on": "2026-12-28",
+      "experiment": "e004",
+      "change": "The fact checker now splits a quiz question into real claims, joining the question to its right answer",
+      "why": "It asked the model to label claims 'hook or rank', which a quiz doesn't have, so they were thrown away: 0 of 3 proven before, 7 of 7 after on the food quiz. It also caught a false one: no edible honey was found in Egyptian tombs"
     }
   ]
 }

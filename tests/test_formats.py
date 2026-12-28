@@ -53,6 +53,7 @@ def test_quiz_answers_are_checked_like_any_fact(monkeypatch):
     asked = []
     monkeypatch.setattr(facts, "ask_llm", lambda messages, *a: asked.append(messages[0]["content"]) or '{"claims": []}')
     found = facts.find_claims(parse_script(QUIZ))
-    assert "The right answer is Octopus" in asked[0] and found[0]["article"] == "Octopus"
+    assert "The right answer is Octopus" in asked[0] and "joins the question" in asked[0] and '"part": "1"' in asked[0]
+    assert found[0]["article"] == "Octopus"
     item = publish.Finished(config.OUTPUT_DIR, {"format": "quiz"}, {}, publish.Review("t", ""))
     assert item.doubts == ["the facts haven't been checked"]

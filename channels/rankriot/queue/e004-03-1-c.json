@@ -1,0 +1,61 @@
+{
+  "title": "The Gym, In Early January",
+  "description": "The Gym, In Early January\n\nClips: khezez  | خزاز, Natasha Filippovskaya, Tima Miroshnichenko, IsaaK Alexandre KaRslian",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "c",
+  "follows": "",
+  "script": {
+    "title": "The Gym, In Early January",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "January. The watering hole is suddenly very crowded.",
+        "queries": [],
+        "clip_ids": [
+          34800557
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "A newcomer selects a weight. It is too heavy. He cannot put it back now. People have seen.",
+        "queries": [],
+        "clip_ids": [
+          5747987
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "An older male rests between sets. The last set was in November.",
+        "queries": [],
+        "clip_ids": [
+          6389829
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "By February, only one remains. Nobody knows how. Nobody asks.",
+        "queries": [],
+        "clip_ids": [
+          35854214
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "documentary",
+    "outro": ""
+  }
+}

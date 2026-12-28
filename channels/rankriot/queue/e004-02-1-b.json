@@ -1,0 +1,128 @@
+{
+  "title": "3 Strangest Ways Animals Sleep",
+  "description": "3 Strangest Ways Animals Sleep\n\nClips: Stephan Leuzinger, Nishant Aneja, Barbara Olsen, Niraj Shrestha, Diana ✨\n\nSources:\nhttps://en.wikipedia.org/wiki/Horse\nhttps://en.wikipedia.org/wiki/Dolphin",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "b",
+  "follows": "",
+  "script": {
+    "title": "3 Strangest Ways Animals Sleep",
+    "hook": "These three animals have found very strange ways to sleep.",
+    "items": [
+      {
+        "rank": 3,
+        "name": "Horse",
+        "narration": "It can doze standing up. Its legs lock in place, so it doesn't fall over.",
+        "queries": [],
+        "clip_ids": [
+          7881191,
+          29237287
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "Sea Otter",
+        "narration": "It sleeps floating on its back, often wrapped in seaweed so it doesn't drift away.",
+        "queries": [],
+        "clip_ids": [
+          34213433,
+          34213432
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "Dolphin",
+        "narration": "Only half of its brain sleeps at a time. The other half keeps it breathing.",
+        "queries": [],
+        "clip_ids": [
+          10136766,
+          11042818
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "ranking",
+    "outro": ""
+  },
+  "facts": [
+    {
+      "part": "hook",
+      "claim": "These three animals have found very strange ways to sleep.",
+      "article": "Animal sleep",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "3",
+      "claim": "A horse can doze standing up.",
+      "article": "Horse",
+      "verdict": "supported",
+      "quote": "Horses are able to sleep both standing up and lying down.",
+      "url": "https://en.wikipedia.org/wiki/Horse"
+    },
+    {
+      "part": "3",
+      "claim": "A horse's legs lock in place when it stands.",
+      "article": "Horse",
+      "verdict": "supported",
+      "quote": "In an adaptation from life in the wild, horses are able to enter light sleep by using a \"stay apparatus\" in their legs, allowing them to doze without collapsing.",
+      "url": "https://en.wikipedia.org/wiki/Horse"
+    },
+    {
+      "part": "3",
+      "claim": "A horse does not fall over when it stands.",
+      "article": "Horse",
+      "verdict": "supported",
+      "quote": "In an adaptation from life in the wild, horses are able to enter light sleep by using a \"stay apparatus\" in their legs, allowing them to doze without collapsing.",
+      "url": "https://en.wikipedia.org/wiki/Horse"
+    },
+    {
+      "part": "2",
+      "claim": "A sea otter sleeps floating on its back.",
+      "article": "Sea otter",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "2",
+      "claim": "A sea otter is often wrapped in seaweed while sleeping.",
+      "article": "Sea otter",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "2",
+      "claim": "A sea otter does not drift away while sleeping.",
+      "article": "Sea otter",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "1",
+      "claim": "Only half of a dolphin's brain sleeps at a time.",
+      "article": "Dolphin",
+      "verdict": "supported",
+      "quote": "Generally, dolphins sleep with only one brain hemisphere in slow-wave sleep at a time, thus maintaining enough consciousness to breathe and to watch for possible predators and other threats.",
+      "url": "https://en.wikipedia.org/wiki/Dolphin"
+    },
+    {
+      "part": "1",
+      "claim": "The other half of a dolphin's brain keeps it breathing.",
+      "article": "Dolphin",
+      "verdict": "supported",
+      "quote": "Generally, dolphins sleep with only one brain hemisphere in slow-wave sleep at a time, thus maintaining enough consciousness to breathe and to watch for possible predators and other threats.",
+      "url": "https://en.wikipedia.org/wiki/Dolphin"
+    }
+  ],
+  "vouched": true
+}

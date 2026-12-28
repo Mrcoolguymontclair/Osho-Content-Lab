@@ -116,5 +116,8 @@
       "url": ""
     }
   ],
-  "vouched": true
+  "vouched": true,
+  "cover": {
+    "item": 2
+  }
 }

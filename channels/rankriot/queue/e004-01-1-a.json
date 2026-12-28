@@ -1,0 +1,50 @@
+{
+  "title": "My Wedding DJ Was A Rooster",
+  "description": "My Wedding DJ Was A Rooster\n\nClips: Joolsmagools  ®️, Djimmer Koster, Nature Lover",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "a",
+  "follows": "",
+  "script": {
+    "title": "My Wedding DJ Was A Rooster",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Tortoise",
+        "narration": "Is still setting up. The wedding was in June.",
+        "queries": [],
+        "clip_ids": [
+          37785001
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "The Camel",
+        "narration": "Chewed through the speaker cable. It sounded better.",
+        "queries": [],
+        "clip_ids": [
+          29701211
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "The Rooster",
+        "narration": "Played one song. At five in the morning.",
+        "queries": [],
+        "clip_ids": [
+          20780336
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "The couple loved it. They're also chickens."
+  }
+}

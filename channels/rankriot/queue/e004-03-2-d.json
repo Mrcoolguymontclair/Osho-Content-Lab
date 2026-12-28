@@ -1,0 +1,124 @@
+{
+  "title": "3 Geography Questions, All Traps",
+  "description": "3 Geography Questions, All Traps\n\nClips: Mohammed  Alsufi, Marina Leonova, Mike Derkach, Muhammad Junaid, Memory Lane\n\nSources:\nhttps://en.wikipedia.org/wiki/Desert\nhttps://en.wikipedia.org/wiki/Time_in_France",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "d",
+  "follows": "",
+  "script": {
+    "title": "3 Geography Questions, All Traps",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "Sudan",
+        "narration": "Which country has the most pyramids?",
+        "queries": [],
+        "clip_ids": [
+          34939275,
+          7602132
+        ],
+        "options": [
+          "Egypt",
+          "Sudan",
+          "Mexico"
+        ],
+        "reveal": "Sudan. It has about twice as many as Egypt."
+      },
+      {
+        "rank": null,
+        "name": "Antarctica",
+        "narration": "What is the largest desert on Earth?",
+        "queries": [],
+        "clip_ids": [
+          12902301,
+          40368762
+        ],
+        "options": [
+          "The Sahara",
+          "The Gobi",
+          "Antarctica"
+        ],
+        "reveal": "Antarctica. Deserts don't have to be hot."
+      },
+      {
+        "rank": null,
+        "name": "France",
+        "narration": "Which country has the most time zones?",
+        "queries": [],
+        "clip_ids": [
+          7601040,
+          37243132
+        ],
+        "options": [
+          "France",
+          "Russia",
+          "The USA"
+        ],
+        "reveal": "France, with twelve. Its islands all count."
+      }
+    ],
+    "format": "quiz",
+    "outro": "How many did you get?"
+  },
+  "facts": [
+    {
+      "part": "1",
+      "claim": "Sudan has the most pyramids.",
+      "article": "Pyramids of Sudan",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "1",
+      "claim": "Sudan has about twice as many pyramids as Egypt.",
+      "article": "Pyramids of Sudan",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "2",
+      "claim": "Antarctica is the largest desert on Earth.",
+      "article": "Antarctic Desert",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "2",
+      "claim": "Deserts don't have to be hot.",
+      "article": "Desert",
+      "verdict": "supported",
+      "quote": "Polar deserts (also seen as 'cold deserts') have similar features, except the main form of precipitation is snow rather than rain.",
+      "url": "https://en.wikipedia.org/wiki/Desert"
+    },
+    {
+      "part": "3",
+      "claim": "France has the most time zones.",
+      "article": "Time zones in France",
+      "verdict": "supported",
+      "quote": "With its overseas territories, France uses 12 different time zones (13 including its claim in Antarctica), more than any other country in the world.",
+      "url": "https://en.wikipedia.org/wiki/Time_in_France"
+    },
+    {
+      "part": "3",
+      "claim": "France has twelve time zones.",
+      "article": "Time zones in France",
+      "verdict": "supported",
+      "quote": "With its overseas territories, France uses 12 different time zones (13 including its claim in Antarctica), more than any other country in the world.",
+      "url": "https://en.wikipedia.org/wiki/Time_in_France"
+    },
+    {
+      "part": "3",
+      "claim": "France's islands all count towards its time zones.",
+      "article": "Time zones in France",
+      "verdict": "supported",
+      "quote": "All parts of Overseas France use different time zones from Metropolitan France.",
+      "url": "https://en.wikipedia.org/wiki/Time_in_France"
+    }
+  ],
+  "vouched": true
+}

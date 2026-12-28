@@ -1,0 +1,64 @@
+{
+  "title": "The Group Trip, One Hour In",
+  "description": "The Group Trip, One Hour In\n\nClips: Hao Le, Sami  Abdullah, Ex Route Adventures, Anil  Sharma",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "e",
+  "follows": "",
+  "script": {
+    "title": "The Group Trip, One Hour In",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one who made the spreadsheet",
+        "queries": [],
+        "clip_ids": [
+          37796661
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one who is \"five minutes away\"",
+        "queries": [],
+        "clip_ids": [
+          30051567
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one in charge of the map",
+        "queries": [],
+        "clip_ids": [
+          18379769
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "me, already regretting it",
+        "queries": [],
+        "clip_ids": [
+          36508833
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "captions",
+    "outro": ""
+  },
+  "cover": {
+    "item": 3
+  }
+}
