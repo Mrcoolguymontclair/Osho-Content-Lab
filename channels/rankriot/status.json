@@ -3,12 +3,10 @@
  "status": "running",
  "problem": "",
  "last_error": "",
- "last_run": "2026-12-28T19:37:50+00:00",
+ "last_run": "2026-12-28T19:49:46+00:00",
  "said": [
   "Connected to RankRiot",
-  "Measured 0 videos",
-  "Posted If Your Boss Was An Animal: https://youtube.com/shorts/6L7QPfSm7o0",
-  "Set the cover of If Your Boss Was An Animal",
+  "Stats work: an old video has 969 views, 224 past the first seconds, 32% watched",
   "Read 0 comments on recent videos"
  ],
  "first_hour": 13,
@@ -17,7 +15,7 @@
   "2026-12-28": 14
  },
  "posts_a_day": 4,
- "next_post": "2026-12-29T13:07+00:00",
+ "next_post": "2026-12-29T13:04+00:00",
  "posts": [
   {
    "title": "Animals You Don't Want On Your Flight",
@@ -434,6 +432,11 @@
    "arm": "a"
   },
   {
+   "title": "My Wedding DJ Was A Rooster",
+   "experiment": "e004",
+   "arm": "a"
+  },
+  {
    "title": "3 Animals Deadlier Than Sharks",
    "experiment": "e004",
    "arm": "b"
@@ -454,9 +457,54 @@
    "arm": "e"
   },
   {
+   "title": "3 Strangest Ways Animals Sleep",
+   "experiment": "e004",
+   "arm": "b"
+  },
+  {
    "title": "The Office Worker, In The Wild",
    "experiment": "e004",
    "arm": "c"
+  },
+  {
+   "title": "3 Food Questions That Feel Wrong",
+   "experiment": "e004",
+   "arm": "d"
+  },
+  {
+   "title": "Every Monday Meeting",
+   "experiment": "e004",
+   "arm": "e"
+  },
+  {
+   "title": "Animals Running Airport Security",
+   "experiment": "e004",
+   "arm": "a"
+  },
+  {
+   "title": "The Gym, In Early January",
+   "experiment": "e004",
+   "arm": "c"
+  },
+  {
+   "title": "3 Geography Questions, All Traps",
+   "experiment": "e004",
+   "arm": "d"
+  },
+  {
+   "title": "The Group Trip, One Hour In",
+   "experiment": "e004",
+   "arm": "e"
+  },
+  {
+   "title": "Worst Substitute Teachers, Ranked",
+   "experiment": "e004",
+   "arm": "a"
+  },
+  {
+   "title": "3 Foods With A Strange Past",
+   "experiment": "e004",
+   "arm": "b"
   },
   {
    "title": "I Am On Lookout Duty",
@@ -732,6 +780,12 @@
   {
    "on": "2026-12-28",
    "experiment": "e004",
+   "change": "The fact checker now splits a quiz question into real claims, joining the question to its right answer",
+   "why": "It asked the model to label claims 'hook or rank', which a quiz doesn't have, so they were thrown away: 0 of 3 proven before, 7 of 7 after on the food quiz. It also caught a false one: no edible honey was found in Egyptian tombs"
+  },
+  {
+   "on": "2026-12-28",
+   "experiment": "e004",
    "change": "Added three kinds of video (mock documentary, timed quiz, captions with no voice), let fact-checked countdowns into the queue, and added rounds that compare several kinds at once",
    "why": "The first test compares two alike formats and the next two were about details. The owner asked why formats weren't tested first. That was a fair catch: no idea on the list was a new kind of video"
   },
@@ -758,12 +812,6 @@
    "experiment": "e001",
    "change": "Test 1 has all 24 videos",
    "why": "6 new rankings and 6 monologues moved from the reserve, which is down to 12 of 28. Test 2 still needs 12 more"
-  },
-  {
-   "on": "2026-12-27",
-   "experiment": "",
-   "change": "The app can be tested old version against new",
-   "why": "The owner's idea. No hand edits on either side, so viewers judge the writer itself; today 0 of 68 approved videos had none"
   }
  ]
 }

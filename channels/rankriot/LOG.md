@@ -9,15 +9,15 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Posted | 12 |
 | Views so far | 8383 |
 | Subscribers | 14 |
-| Waiting to post | 41 |
+| Waiting to post | 51 |
 | In reserve | 12 |
-| Videos reviewed | 125 |
-| Approved | 104 |
+| Videos reviewed | 135 |
+| Approved | 114 |
 | Approved without edits | 0 |
 | Rejected | 21 |
-| Rejected after passing every check | 5 of 41 (counted from 2026-12-26) |
-| Work per posted video | 13 minutes (141 minutes, 11 videos) |
-| Median render time | 58s |
+| Rejected after passing every check | 5 of 51 (counted from 2026-12-26) |
+| Work per posted video | 15 minutes (167 minutes, 11 videos) |
+| Median render time | 56s |
 
 ## Experiments
 
@@ -59,15 +59,16 @@ Every edited or rejected video, by its main fault.
 | Fault | Videos |
 |---|---|
 | not recorded | 84 |
-| joke | 19 |
+| joke | 22 |
 | ending | 12 |
+| other | 12 |
 | clip | 5 |
-| other | 5 |
 
 ## Work sessions
 
 | When (UTC) | Minutes | Done |
 |---|---|---|
+| 2026-12-28 19:48 | 26 | Made 10 videos for the format round (15 of 40 now), fixed how quiz facts are checked, pointed 4 covers at a clearer animal |
 | 2026-12-28 11:21 | 30 | Put kinds of video before details: built three new kinds and rounds, let checked countdowns into the queue, and queued the first 5 of 40 videos |
 | 2026-12-28 08:12 | 25 | Scored 8 ideas, paired test 3 with test 2, made 12 looping endings |
 | 2026-12-27 19:40 | 19 | Filled test 2, made the joke judge better (51% to 61%), sent the weekly report |
@@ -80,6 +81,7 @@ Every edited or rejected video, by its main fault.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-28 | e004 | The fact checker now splits a quiz question into real claims, joining the question to its right answer | It asked the model to label claims 'hook or rank', which a quiz doesn't have, so they were thrown away: 0 of 3 proven before, 7 of 7 after on the food quiz. It also caught a false one: no edible honey was found in Egyptian tombs |
 | 2026-12-28 | e004 | Added three kinds of video (mock documentary, timed quiz, captions with no voice), let fact-checked countdowns into the queue, and added rounds that compare several kinds at once | The first test compares two alike formats and the next two were about details. The owner asked why formats weren't tested first. That was a fair catch: no idea on the list was a new kind of video |
 | 2026-12-28 | e003 | Ideas are scored, and two tests can share the same videos | Asked if the choice of tests was optimal: 0 of 2 had been compared with other ideas, and tests ran one at a time. Test 3 adds no posts: 12 of test 2's 24 videos got a looping ending |
 | 2026-12-27 |  | The joke judge sees rejected lines and grades twice | On 119 fresh jokes marked blind it put the better one first 61% of the time, 51% before; 50% is guessing. Its final three picks were no better than chance yet, so jokes still need a person |
@@ -130,6 +132,16 @@ Every edited or rejected video, by its main fault.
 
 | Date | Video | Format | Length | Verdict | Edited | Fault | Notes |
 |---|---|---|---|---|---|---|---|
+| 2026-12-28 | 3-foods-with-a-strange-past | ranking | 26s | approved | yes | other | written by hand to start the round on time. Vouched: the 1511 Mecca coffee ban under Khair Beg is in standard coffee histories; Wikipedia's Cocoa bean article has beans as currency in Mesoamerica before the Spanish |
+| 2026-12-28 | 3-geography-questions-all-traps | quiz | 27s | approved | yes | other | written by hand: the app can make this format but not write it yet. Vouched: Wikipedia's Nubian pyramids article counts about 255, more than double Egypt's; Antarctica is the largest desert by area at about 14 million square km |
+| 2026-12-28 | 3-strangest-ways-animals-sleep | ranking | 24s | approved | yes | other | written by hand to start the round on time. Vouched: sea otters resting on their backs wrapped in kelp is well documented, the checker's article only covers pups; the hook is an opinion |
+| 2026-12-28 | 3-food-questions-that-feel-wrong | quiz | 27s | approved | yes | other | written by hand: the app can make this format but not write it yet |
+| 2026-12-28 | the-group-trip-one-hour-in | captions | 13s | approved | yes | other | written by hand: the app can make this format but not write it yet |
+| 2026-12-28 | every-monday-meeting | captions | 14s | approved | yes | other | written by hand: the app can make this format but not write it yet |
+| 2026-12-28 | the-gym-in-early-january | documentary | 26s | approved | yes | other | written by hand: the app can make this format but not write it yet |
+| 2026-12-28 | worst-substitute-teachers-ranked | joke_ranking | 14s | approved | yes | joke | the app's writer wasn't used: its drafts still need most jokes replaced, and the round needed these in time |
+| 2026-12-28 | animals-running-airport-security | joke_ranking | 16s | approved | yes | joke | the app's writer wasn't used: its drafts still need most jokes replaced, and the round needed these in time |
+| 2026-12-28 | my-wedding-dj-was-a-rooster | joke_ranking | 16s | approved | yes | joke | the app's writer wasn't used: its drafts still need most jokes replaced, and the round needed these in time |
 | 2026-12-28 | 3-animals-deadlier-than-sharks | ranking | 29s | approved | yes | other | written by hand: the app's own rewrite was dull and off the subject. Wikipedia says 4.3 shark deaths a year, a handful; about 500 for hippos is the usual estimate; the years follow from the two figures |
 | 2026-12-28 | 3-animal-questions-each-harder | quiz | 26s | approved | yes | other | written by hand: the app can make this format but not write it yet. Wombats do make cube-shaped droppings; a published study explains it, the checker just found no quote |
 | 2026-12-28 | everyone-at-the-family-reunion | captions | 14s | approved | yes | other | written by hand: the app can make this format but not write it yet |
