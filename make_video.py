@@ -23,7 +23,7 @@ from studio.clips import make_clip_video
 from studio.config import StudioError
 from studio.footage import PexelsFootage
 from studio.pipeline import make_video, past_titles
-from studio.script import Script, load_script, write_script
+from studio.script import FACTUAL, Script, load_script, write_script
 from studio.voice import EdgeVoice
 
 
@@ -71,11 +71,11 @@ def main() -> int:
         else:
             script = write_script(args.topic, args.count, past_titles())
             save_draft(script)  # so a failed fact check doesn't lose it
-        if script.format == "ranking" and not args.demo:
+        if script.format in FACTUAL and not args.demo:
             facts.check_and_repair(script, rounds=0 if args.script else 2)  # never reword a person's script
         print(f"\n{script.title}\n  {script.hook}")
         for item in script.items:
-            print(f"  #{item.rank} {item.name}: {item.narration}" if item.rank else f"  {item.narration}")
+            print(f"  #{item.rank} {item.name}: {item.narration}" if item.rank else f"  {item.narration} {item.reveal}")
         print(f"  {script.outro}\n" if script.outro else "")
 
         doubts = facts.unproven(script.facts)

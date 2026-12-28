@@ -60,13 +60,16 @@ def _comments(posted: list[dict]) -> list[str]:
 
 
 def _verdict(result: str) -> str:
-    return {"a": "A wins", "b": "B wins", "tie": "Tie", "not enough reach": "Not enough reach"}[result]
+    return {"a": "A wins", "b": "B wins", "tie": "Tie", "not enough reach": "Not enough reach", "ranked": "Ranked"}[result]
 
 
 def _status(channel: Channel, name: str) -> str:
     outcome = compare(channel, name)
     if outcome["result"] == "running":
         done, left = outcome["posted"], outcome["to_post"]
+        after = channel.plan["experiments"][name].get("after")
+        if after and not done and not channel.plan["experiments"][after].get("decided"):
+            return f"Ready, waits for {after}"
         return f"{done} of {done + left} posted" + (", waiting for YouTube's stats" if done and not left else "")
     return _verdict(outcome["result"]) + (", needs a decision" if needs_decision(channel, name) else "")
 
@@ -74,6 +77,13 @@ def _status(channel: Channel, name: str) -> str:
 def _result(outcome: dict) -> str:
     if outcome["result"] == "running":
         return "Not yet. YouTube's numbers come 5 days or more after the last video."
+    if outcome["result"] == "ranked":
+        return "\n".join(["Best first, by how much of the video the average view holds (stayed x watched). A few videos "
+                          "each only show big differences.", "", *_table(
+                              ["Side", "Held", "Stayed", "Watched", "Seconds watched", "Median views", "Subs", "Videos counted"],
+                              [[r["side"].upper(), *([_percent(r["held"]), _percent(r["stayed"]), f"{r['watched']:.0f}%",
+                                                      f"{r['seconds']:.0f}"] if "stayed" in r else ["too few views", "", "", ""]),
+                                f"{r['views']:.0f}", r.get("subs", ""), r["counted"]] for r in outcome["table"]])])
     if outcome["result"] == "not enough reach":
         counted = outcome["counted"]
         return (f"**Not enough reach.** Videos with {MIN_VIEWS}+ views: {counted['a']} of A, {counted['b']} of B. "
@@ -90,6 +100,8 @@ def _result(outcome: dict) -> str:
 def _shared(channel: Channel, name: str) -> list[str]:
     """What it's judged on, and how it does within each side of a test sharing its videos."""
     details = channel.plan["experiments"][name]
+    if "sides" in details:
+        return [f"**Judged on:** the share who stay x the share they watch, over {details['each']} videos of each", ""]
     judged = details.get("measure", "stayed")
     lines = ["**Judged on:** " + ("the share who stay past the first seconds" if judged == "stayed"
                                   else "the average percentage watched"), ""]
@@ -145,14 +157,15 @@ def experiment_page(channel: Channel, name: str) -> str:
              for e in channel.queue() if autopilot.side(e, name)]
     lines = [f"# {name}: {details['question']}", "", f"{BUILT} [All experiments](../LOG.md)", "",
              f"**Status:** {_status(channel, name)}", "", f"**Serves goal {details['goal']}:** {autopilot.goals()[details['goal']]}" if "goal" in details else "", "",
-             f"- **A:** {details['a']}", f"- **B:** {details['b']}", "",
+             *(f"- **{letter.upper()}:** {what}" for letter, what in autopilot.sides(details).items()), "",
              *_shared(channel, name), "## Prediction", ""]
     if guess:
         late = guess["already_posted"]
         lines += [guess["what"], "",
                   f"Written {guess['on']}, " + (f"**after {late} of its videos were already up.**" if late
                                                 else "before its first video."), "",
-                  f"- **If A wins:** {guess['a']}", f"- **If B wins:** {guess['b']}", f"- **If it's a tie:** {guess['tie']}", ""]
+                  *([f"- **Then:** {guess['then']}"] if "then" in guess else [
+                      f"- **If A wins:** {guess['a']}", f"- **If B wins:** {guess['b']}", f"- **If it's a tie:** {guess['tie']}"]), ""]
     else:
         lines += ["None written.", ""]
     lines += ["## Videos", "", *_table(
@@ -285,11 +298,11 @@ def status(channel: Channel) -> dict:
                   for p in posted],
         "queue": [{k: e.get(k, "") for k in ("title", "experiment", "arm")} for e in queue],
         "experiments": [{
-            "id": name, "question": d["question"], "a": d["a"], "b": d["b"],
+            "id": name, "question": d["question"], "sides": autopilot.sides(d),
             "goal": autopilot.goals().get(d.get("goal"), ""), "status": _status(channel, name),
             "posted": sum(bool(autopilot.side(p, name)) for p in posted),
             "to_post": max(sum(bool(autopilot.side(e, name)) for e in queue),
-                           2 * A_SIDE - sum(bool(autopilot.side(p, name)) for p in posted)),
+                           len(autopilot.sides(d)) * autopilot.a_side(d) - sum(bool(autopilot.side(p, name)) for p in posted)),
             "prediction": d.get("predicted", {}).get("what", ""),
             "learned": d.get("decided", {}).get("learned", "")} for name, d in channel.plan["experiments"].items()],
         "ideas": [{k: i[k] for k in ("question", "score", "why")} for i in autopilot.ideas(channel)

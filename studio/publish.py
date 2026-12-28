@@ -15,6 +15,7 @@ from pathlib import Path
 
 from . import config
 from .config import StudioError
+from .script import FACTUAL
 
 log = logging.getLogger(__name__)
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
@@ -22,7 +23,7 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
 PROTECTED = "oshostudios"  # the owner's own channel: nothing here may act on it
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
 CHANNEL_URL = "https://www.googleapis.com/youtube/v3/channels"
-CATEGORIES = {"ranking": "27"}  # Education; everything else is Comedy
+CATEGORIES = {"ranking": "27", "quiz": "27"}  # Education; everything else is Comedy
 COMEDY = "23"
 WAITING, APPROVED, REJECTED, UPLOADED = "waiting", "approved", "rejected", "uploaded"
 
@@ -72,7 +73,7 @@ class Finished:
     def doubts(self) -> list[str]:
         """What the tool couldn't confirm, which a person can settle."""
         found = [f"the footage may not show {name}" for name in self.manifest.get("footage_doubts", [])]
-        if self.manifest.get("format", "ranking") == "ranking":
+        if self.manifest.get("format", "ranking") in FACTUAL:
             facts = self.manifest.get("facts", [])
             if not facts:
                 found.append("the facts haven't been checked")

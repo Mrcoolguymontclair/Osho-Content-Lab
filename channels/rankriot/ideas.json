@@ -71,6 +71,15 @@
       "days": 12.0,
       "why": "Fewer, better videos would look less mass-produced. It needs a week of each",
       "on": "2026-12-28"
+    },
+    {
+      "question": "Which kind of video holds people best?",
+      "goal": 5,
+      "gain": 5,
+      "chance": 60,
+      "days": 10.0,
+      "why": "Both formats so far are deadpan animal jokes. A better kind of video could multiply views; titles and endings only add to one, so this goes before them",
+      "on": "2026-12-28"
     }
   ]
 }

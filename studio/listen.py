@@ -61,6 +61,8 @@ def transcribe(video: Path) -> str:
 
 
 def problems(video: Path, script: Script) -> list[str]:
+    if not spoken(script).strip():  # captions only
+        return []
     heard = transcribe(video)
     score = match(spoken(script), heard)
     return [] if score >= ENOUGH else [f"only {score:.0%} of the script can be heard. Heard: {heard[:200]}"]

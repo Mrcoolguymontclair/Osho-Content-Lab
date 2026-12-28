@@ -86,7 +86,7 @@ function draw(d){
     <b>${p.views_now==null?"–":num(p.views_now)}</b>${curve(p)||`<div class="bar"><i style="width:${(p.views_now||0)/most*100}%"></i></div>`}</div>`}).join("")||"<p>Nothing posted yet.</p>";
   document.querySelectorAll(".vid img").forEach(i=>i.onerror=()=>{const n=document.createElement("span");n.className="no";i.replaceWith(n)});
   $("tests").innerHTML=d.experiments.slice().reverse().sort((a,b)=>(b.posted>0&&b.to_post>0)-(a.posted>0&&a.to_post>0)).map(e=>`<div class="test"><h3>${esc(e.question)}</h3>
-    <p class="soft">A: ${esc(e.a)}<br>B: ${esc(e.b)}${e.goal?`<br>Goal: ${esc(e.goal)}`:""}</p>
+    <p class="soft">${Object.entries(e.sides||{a:e.a,b:e.b}).map(([k,v])=>esc(k.toUpperCase()+": "+v)).join("<br>")}${e.goal?`<br>Goal: ${esc(e.goal)}`:""}</p>
     <div class="dots" aria-hidden="true">${Array.from({length:e.posted+e.to_post},(_,i)=>`<i class="${i<e.posted?"on":""}"></i>`).join("")}</div>
     <p><b>${esc(e.status)}</b></p>${e.learned?`<p>${esc(e.learned)}</p>`:e.prediction?`<p class="soft">My guess: ${esc(e.prediction)}</p>`:""}</div>`).join("");
   $("queue").innerHTML=d.queue.slice(0,8).map((q,i)=>`<li class="${i?"":"next"}">${esc(q.title)}</li>`).join("")+(d.queue.length>8?`<li class="soft">and ${d.queue.length-8} more</li>`:"");

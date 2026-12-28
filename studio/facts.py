@@ -39,6 +39,9 @@ def _json(prompt: str, model: str = "") -> dict:
 
 def _parts(script: Script) -> dict[str, str]:
     """Everything spoken, by where it is: "hook", or an item's rank."""
+    if script.format == "quiz":
+        return {str(n): f"{i.name}: the question is \"{i.narration}\" The options are {', '.join(i.options)}. The right answer is "
+                        f"{i.name}. {i.reveal}" for n, i in enumerate(script.items, 1)}
     return {"hook": script.hook, **{str(i.rank): f"{i.name}: {i.narration}" for i in script.items}}
 
 

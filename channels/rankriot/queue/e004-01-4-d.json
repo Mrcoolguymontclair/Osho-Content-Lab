@@ -1,0 +1,116 @@
+{
+  "title": "3 Animal Questions, Each Harder",
+  "description": "3 Animal Questions, Each Harder\n\nClips: JUN HO LEE, Entdecker Fuchs, Uğur  KAHRAMAN, Jim Calder, Joolsmagools  ®️, Petra Nesti\n\nSources:\nhttps://en.wikipedia.org/wiki/Octopus\nhttps://en.wikipedia.org/wiki/Flamingo",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "d",
+  "follows": "",
+  "script": {
+    "title": "3 Animal Questions, Each Harder",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "Octopus",
+        "narration": "Which of these animals has three hearts?",
+        "queries": [],
+        "clip_ids": [
+          39501366,
+          17836505
+        ],
+        "options": [
+          "Dolphin",
+          "Octopus",
+          "Shark"
+        ],
+        "reveal": "The octopus. And its blood is blue."
+      },
+      {
+        "rank": null,
+        "name": "A Flamboyance",
+        "narration": "What do you call a group of flamingos?",
+        "queries": [],
+        "clip_ids": [
+          39599824,
+          39675271
+        ],
+        "options": [
+          "A Parade",
+          "A Blush",
+          "A Flamboyance"
+        ],
+        "reveal": "A flamboyance. That is the real word."
+      },
+      {
+        "rank": null,
+        "name": "Wombat",
+        "narration": "Which animal's poop comes out in cubes?",
+        "queries": [],
+        "clip_ids": [
+          37206983,
+          20616586
+        ],
+        "options": [
+          "Wombat",
+          "Koala",
+          "Kangaroo"
+        ],
+        "reveal": "The wombat. Scientists have studied how."
+      }
+    ],
+    "format": "quiz",
+    "outro": "How many did you get?"
+  },
+  "facts": [
+    {
+      "part": "1",
+      "claim": "Octopus has three hearts.",
+      "article": "Octopus",
+      "verdict": "supported",
+      "quote": "Octopuses have a closed circulatory system, in which the blood remains inside blood vessels. They have three hearts; a systemic or main heart that circulates blood around the body and two branchial or gill hearts that pump it through the two gills.",
+      "url": "https://en.wikipedia.org/wiki/Octopus"
+    },
+    {
+      "part": "1",
+      "claim": "Octopus blood is blue.",
+      "article": "Octopus",
+      "verdict": "supported",
+      "quote": "The haemocyanin is dissolved in the blood plasma instead of carried within blood cells and gives the blood a bluish colour.",
+      "url": "https://en.wikipedia.org/wiki/Octopus"
+    },
+    {
+      "part": "2",
+      "claim": "A group of flamingos is called a flamboyance.",
+      "article": "Flamingo",
+      "verdict": "supported",
+      "quote": "In English venery, a group of flamingos is called a \"flamboyance\", or a \"stand\".",
+      "url": "https://en.wikipedia.org/wiki/Flamingo"
+    },
+    {
+      "part": "2",
+      "claim": "Flamboyance is a real word.",
+      "article": "Flamboyance",
+      "verdict": "supported",
+      "quote": "In English venery, a group of flamingos is called a \"flamboyance\", or a \"stand\".",
+      "url": "https://en.wikipedia.org/wiki/Flamingo"
+    },
+    {
+      "part": "3",
+      "claim": "Wombat poop comes out in cubes.",
+      "article": "Wombat",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "3",
+      "claim": "Scientists have studied how wombat poop comes out in cubes.",
+      "article": "Wombat",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    }
+  ],
+  "vouched": true
+}

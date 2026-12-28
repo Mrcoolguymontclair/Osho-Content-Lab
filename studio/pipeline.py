@@ -21,10 +21,11 @@ import numpy as np
 from . import audio, captions, check, config, media
 from .config import FPS, HEIGHT, SAMPLE_RATE, WIDTH, StudioError
 from .footage import Clip
-from .script import Item, Script
+from .script import FACTUAL, Item, Script
 from .voice import Word, count_intro_words
 
 log = logging.getLogger(__name__)
+MOODS = {"ranking": "tense", "quiz": "tense", "documentary": "calm"}  # the rest are "funny"
 
 
 @dataclass
@@ -36,6 +37,7 @@ class Segment:
     intro_words: int = 0
     first_frame: int = 0
     clips: list[Clip] = field(default_factory=list)
+    think: tuple[float, float] | None = None  # when a quiz waits for the viewer
 
     @property
     def start(self) -> float:
@@ -66,33 +68,62 @@ class Shot:
     whole: bool = False  # show the full frame over a blurred copy, not cropped to fill
 
 
+def reading_time(text: str) -> float:
+    """Long enough to read a caption and look at the clip."""
+    return 1.4 + 0.32 * len(text.split())
+
+
+def _trim(speech) -> tuple[np.ndarray, list[Word], float]:
+    """A recording without its silent ends, its words timed from the new start, and its length."""
+    if not speech.words:
+        raise StudioError("The voice returned no word timings")
+    samples = media.read_audio(speech.path)[:, 0]
+    cut = max(0.0, speech.words[0].start - 0.04)
+    stop = min(len(samples) / SAMPLE_RATE, speech.words[-1].end + 0.12)
+    return (samples[int(cut * SAMPLE_RATE): int(stop * SAMPLE_RATE)],
+            [Word(w.text, w.start - cut, w.end - cut) for w in speech.words], stop - cut)
+
+
 def record(script: Script, voice, work: Path) -> list[Segment]:
     """Narrate each part, trim its silence, and lay the parts end to end."""
     parts: list[tuple[Item | None, str]] = [(None, script.hook)] if script.hook else []
     parts += [(item, script.spoken(item)) for item in script.items]
     if script.outro:
         parts.append((None, script.outro))
-    gap = config.SEGMENT_GAP if script.format == "ranking" else config.JOKE_GAP
+    gap = config.SEGMENT_GAP if script.format in FACTUAL else config.JOKE_GAP
+    # A quiz question and its answer are two recordings with a pause between; a caption has none
+    texts = [[item.narration, item.reveal] if item and script.format == "quiz" else [text] if text else []
+             for item, text in parts]
     segments: list[Segment] = []
     frame = 0
+    flat = [text for group in texts for text in group]
     with ThreadPoolExecutor(3) as pool:  # mostly waiting on the voice service
-        speeches = list(pool.map(voice.speak, [text for _, text in parts],
-                                 [work / f"voice_{i}.mp3" for i in range(len(parts))]))
-    for (item, _), speech in zip(parts, speeches):
-        if not speech.words:
-            raise StudioError("The voice returned no word timings")
-        samples = media.read_audio(speech.path)[:, 0]
-        cut = max(0.0, speech.words[0].start - 0.04)
-        stop = min(len(samples) / SAMPLE_RATE, speech.words[-1].end + 0.12)
-        frames = math.ceil((stop - cut + gap) * FPS)
-        shift = frame / FPS - cut
+        speeches = iter(list(pool.map(lambda job: voice.speak(job[1], work / f"voice_{job[0]}.mp3"), enumerate(flat))))
+    for (item, _), group in zip(parts, texts):
+        sounds = [_trim(next(speeches)) for _ in group]
+        start, think = frame / FPS, None
+        if not sounds:
+            sound, words, seconds = np.zeros(0), [], reading_time(item.narration)
+        else:
+            sound, words, seconds = sounds[0]
+        if len(sounds) == 2:
+            answer, more, extra = sounds[1]
+            # whole frames, so the picture can change exactly when the answer comes
+            asked = math.ceil(seconds * FPS) / FPS
+            told = asked + round(config.THINK_SECONDS * FPS) / FPS
+            joined = np.zeros(round(told * SAMPLE_RATE) + len(answer))
+            joined[: len(sound)], joined[len(joined) - len(answer):] = sound, answer
+            words = words + [Word(w.text, w.start + told, w.end + told) for w in more]
+            sound, seconds, think = joined, told + extra, (start + asked, start + told)
+        frames = math.ceil((seconds + (gap if sounds else 0)) * FPS)
         segments.append(Segment(
             item=item,
-            audio=samples[int(cut * SAMPLE_RATE): int(stop * SAMPLE_RATE)],
-            words=[Word(w.text, w.start + shift, w.end + shift) for w in speech.words],
+            audio=sound,
+            words=[Word(w.text, w.start + start, w.end + start) for w in words],
             frames=frames,
-            intro_words=count_intro_words(speech.words, script.intro(item)) if item and script.intro(item) else 0,
+            intro_words=count_intro_words(words, script.intro(item)) if item and script.intro(item) else 0,
             first_frame=frame,
+            think=think,
         ))
         frame += frames
     if frame / FPS > config.MAX_SECONDS:
@@ -172,6 +203,11 @@ def choose_footage(segments: list[Segment], footage, shot_seconds: float = confi
     for segment in items:
         log.info("Footage: %s", segment.item.name or segment.item.narration)
         lengths = split_frames(segment.frames, shot_seconds)
+        if segment.think:  # the first clip asks, the second shows the answer
+            asking = round(segment.think[1] * FPS) - segment.first_frame
+            lengths = [asking, segment.frames - asking]
+        elif not segment.words:  # one caption, one clip, no cuts
+            lengths = [segment.frames]
         segment.clips = footage.clips(segment.item, len(lengths))
         planned[id(segment)] = plan_shots(segment.clips, lengths)
     spread([shot for segment in items for shot in planned[id(segment)]])
@@ -269,7 +305,7 @@ def make_video(script: Script, voice, footage, out_dir: Path | None = None, look
     Returns the video path; raises StudioError if it isn't good."""
     started = time.monotonic()
     folder = new_folder(script.title, out_dir)
-    funny = script.format != "ranking"
+    funny = script.format in ("joke_ranking", "monologue")  # one animal a line, so a model can check it
     (folder / "script.json").write_text(
         json.dumps(script.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8"
     )
@@ -279,7 +315,7 @@ def make_video(script: Script, voice, footage, out_dir: Path | None = None, look
         segments = record(script, voice, work)
         total = segments[-1].end
         shots = choose_footage(
-            segments, footage, config.JOKE_SHOT_SECONDS if funny else config.SHOT_SECONDS)
+            segments, footage, config.SHOT_SECONDS if script.format == "ranking" else config.JOKE_SHOT_SECONDS)
         doubts = list(getattr(footage, "doubts", []))
         if look and funny:
             log.info("Looking at the clips")
@@ -287,9 +323,9 @@ def make_video(script: Script, voice, footage, out_dir: Path | None = None, look
             for doubt in doubts:
                 log.warning("  the footage may not show %s", doubt)
         (work / "overlay.ass").write_text(
-            captions.build(script.title, segments, total), encoding="utf-8")
+            captions.build(script.title, segments, total, script.format), encoding="utf-8")
         music = audio.mix(segments, total, work / "sound.wav", seed=len(script.title),
-                          mood="funny" if funny else "tense")
+                          mood=MOODS.get(script.format, "funny"))
         log.info("Rendering %.1fs from %d shots", total, len(shots))
         problems = assemble(shots, work / "overlay.ass", work / "sound.wav", total, work,
                             folder / "video.mp4")

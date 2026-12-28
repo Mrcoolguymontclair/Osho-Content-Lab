@@ -18,7 +18,11 @@ log = logging.getLogger(__name__)
 MAX_HOOK_WORDS = 18
 MAX_NAME_CHARS = 26
 # format -> allowed narration length in words
-FORMATS = {"ranking": (10, 32), "joke_ranking": (4, 15), "monologue": (3, 18)}
+FORMATS = {"ranking": (10, 32), "joke_ranking": (4, 15), "monologue": (3, 18), "documentary": (4, 24),
+           "quiz": (4, 18), "captions": (3, 16)}
+COUNTDOWNS = ("ranking", "joke_ranking")
+FACTUAL = ("ranking", "quiz")  # nothing in these is shown to anyone before its facts are checked
+MAX_OPTION_CHARS = 20
 
 
 VERBS = set("""ate bit bought brought built came caught did does drove fell flew forgot found gave got had has held
@@ -41,6 +45,8 @@ class Item:
     narration: str
     queries: list[str] = field(default_factory=list)
     clip_ids: list[int] = field(default_factory=list)  # exact Pexels clips, tried first
+    options: list[str] = field(default_factory=list)  # a quiz question's choices; `name` is the right one
+    reveal: str = ""  # said after a quiz question's pause
 
 
 @dataclass
@@ -67,6 +73,10 @@ class Script:
         first" doesn't. Lines that don't start with a verb keep the comma: "The penguin, it's
         his first flight".
         """
+        if self.format == "captions":  # read, not heard
+            return ""
+        if self.format == "quiz":
+            return f"{item.narration} {item.reveal}"
         intro, line = self.intro(item), item.narration
         if self.format == "joke_ranking" and intro and _starts_with_verb(line):
             return f"{intro.rstrip(',')} {line[0].lower()}{line[1:]}"
@@ -84,7 +94,7 @@ def parse_script(data: dict, count: int | None = None) -> Script:
     kind = data.get("format") or "ranking"
     if kind not in FORMATS:
         raise ValueError(f"unknown format '{kind}'; use one of {', '.join(FORMATS)}")
-    ranked = kind != "monologue"
+    ranked, quiz = kind in COUNTDOWNS, kind == "quiz"
 
     def text(source: dict, key: str, where: str, required: bool = True) -> str:
         value = source.get(key)
@@ -121,7 +131,7 @@ def parse_script(data: dict, count: int | None = None) -> Script:
             except (TypeError, ValueError):
                 problems.append(f"{where} has no numeric 'rank'")
                 continue
-        name = text(raw, "name", where, required=ranked)
+        name = text(raw, "name", where, required=ranked or quiz)
         narration = text(raw, "narration", where)
         queries = raw.get("queries") if isinstance(raw.get("queries"), list) else []
         queries = [q.strip() for q in queries if isinstance(q, str) and q.strip()]
@@ -133,7 +143,17 @@ def parse_script(data: dict, count: int | None = None) -> Script:
             problems.append(f"{where} name is longer than {MAX_NAME_CHARS} characters")
         if not low <= len(narration.split()) <= high:
             problems.append(f"{where} narration must be {low}-{high} words, not {len(narration.split())}")
-        items.append(Item(rank, name, narration, queries, clip_ids))
+        item = Item(rank, name, narration, queries, clip_ids)
+        if quiz:
+            options = raw.get("options") if isinstance(raw.get("options"), list) else []
+            item.options, item.reveal = [str(o).strip() for o in options], text(raw, "reveal", where)
+            if not 2 <= len(set(item.options)) == len(item.options) <= 3 or item.options.count(name) != 1:
+                problems.append(f"{where} needs 2 or 3 different options, and one must be its name, the right answer")
+            if any(not 0 < len(o) <= MAX_OPTION_CHARS for o in item.options):
+                problems.append(f"{where} options must be 1-{MAX_OPTION_CHARS} characters")
+            if len(item.reveal.split()) > MAX_HOOK_WORDS:
+                problems.append(f"{where} reveal is longer than {MAX_HOOK_WORDS} words")
+        items.append(item)
 
     if ranked:
         items.sort(key=lambda item: -item.rank)

@@ -1,0 +1,61 @@
+{
+  "title": "The Office Worker, In The Wild",
+  "description": "The Office Worker, In The Wild\n\nClips: ash  iraq, SHVETS production, Gül Işık, Max Medyk",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "c",
+  "follows": "",
+  "script": {
+    "title": "The Office Worker, In The Wild",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Dawn. The office worker approaches the machine. It is not yet safe to speak to it.",
+        "queries": [],
+        "clip_ids": [
+          17422066
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Fed, it begins its work. It has opened eleven tabs. It will read none of them.",
+        "queries": [],
+        "clip_ids": [
+          7546674
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "At five o'clock, the entire herd leaves. Nobody gave a signal.",
+        "queries": [],
+        "clip_ids": [
+          36673526
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "One stayed late to impress the boss. The boss left at three.",
+        "queries": [],
+        "clip_ids": [
+          18514374
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "documentary",
+    "outro": ""
+  }
+}

@@ -263,6 +263,12 @@
       "experiment": "e003",
       "change": "Ideas are scored, and two tests can share the same videos",
       "why": "Asked if the choice of tests was optimal: 0 of 2 had been compared with other ideas, and tests ran one at a time. Test 3 adds no posts: 12 of test 2's 24 videos got a looping ending"
+    },
+    {
+      "on": "2026-12-28",
+      "experiment": "e004",
+      "change": "Added three kinds of video (mock documentary, timed quiz, captions with no voice), let fact-checked countdowns into the queue, and added rounds that compare several kinds at once",
+      "why": "The first test compares two alike formats and the next two were about details. The owner asked why formats weren't tested first. That was a fair catch: no idea on the list was a new kind of video"
     }
   ]
 }

@@ -16,6 +16,8 @@ RANK_COLOURS = {1: "&H0000D7FF", 2: "&H00E0E0E0", 3: "&H00327FE0"}  # gold, silv
 
 TITLE_Y, LIST_Y, LIST_X = 130, 450, 60
 REVEAL_Y, CAPTION_Y = 1070, 1240
+QUESTION_Y, OPTIONS_Y, OPTION_STEP, BAR_Y = 420, 850, 150, 1330
+GREEN = "&H005FDC3C"
 CLIP_TEXT_Y = 420
 TITLE_SIZE, LIST_SIZE, CAPTION_SIZE = 128, 86, 124
 TEXT_WIDTH = 880
@@ -113,21 +115,43 @@ def _title(title: str, total: float) -> str:
                  rf"{{\pos({config.WIDTH // 2},{TITLE_Y})\fs{size}}}" + r"\N".join(lines))
 
 
-def build_clips(title: str, lines: list[tuple[float, float, str]], total: float) -> str:
-    """Overlay for a clip video: each (start, end, text) joke sits under the title."""
+def build_clips(title: str, lines: list[tuple[float, float, str]], total: float, top: int = CLIP_TEXT_Y) -> str:
+    """Overlay for a clip video: each (start, end, text) joke sits under the title, or lower at `top`."""
     events = [_title(title, total)]
     for start, end, text in lines:
         if text:
             size, wrapped = shrink(_clean(text), "Montserrat-Black.ttf", 84, 3, TEXT_WIDTH)
             pop = r"\fscx85\fscy85\t(0,120,\fscx100\fscy100)"
             events.append(_line(start, end, "Caption",
-                                rf"{{\an8\pos({config.WIDTH // 2},{CLIP_TEXT_Y})\fs{size}{pop}}}"
+                                rf"{{\an8\pos({config.WIDTH // 2},{top})\fs{size}{pop}}}"
                                 + r"\N".join(wrapped), 3))
     return HEADER + "\n".join(events) + "\n"
 
 
-def build(title: str, segments: list, total: float) -> str:
+def _quiz(segment) -> list[str]:
+    """The question, its options and a bar that runs out; then only the right one stays lit."""
+    item, middle, (asked, told) = segment.item, config.WIDTH // 2, segment.think
+    size, lines = shrink(_clean(item.narration), "Montserrat-Black.ttf", 92, 4, 920)
+    events = [_line(segment.start, segment.end, "Caption",
+                    rf"{{\an8\pos({middle},{QUESTION_Y})\fs{size}}}" + r"\N".join(lines), 3)]
+    size = min(fit(f"{o}  B", "Anton-Regular.ttf", 130, 820) for o in item.options)
+    for n, option in enumerate(item.options):
+        at = rf"\pos({middle},{OPTIONS_Y + n * OPTION_STEP})\fs{size}"
+        text = rf"{{\c{YELLOW}}}{'ABC'[n]}  {{\c%s}}{_clean(option).upper()}"
+        events.append(_line(segment.start, told, "Reveal", rf"{{{at}}}" + text % WHITE, 3))
+        right = rf"{at}\t(0,150,\fscx115\fscy115)" if option == item.name else rf"{at}\alpha&HA0&"
+        events.append(_line(told, segment.end, "Reveal",
+                            rf"{{{right}}}" + text % (GREEN if option == item.name else GREY), 3))
+    events.append(_line(asked, told, "Caption", rf"{{\an7\pos(140,{BAR_Y})\bord4\c{YELLOW}"
+                        rf"\t(0,{round((told - asked) * 1000)},\fscx0)\p1}}m 0 0 l 800 0 800 34 0 34{{\p0}}", 3))
+    return events
+
+
+def build(title: str, segments: list, total: float, kind: str = "ranking") -> str:
     """`segments` are pipeline.Segment objects with absolute times."""
+    if kind == "captions":
+        return build_clips(title, [(s.start, s.end, s.item.narration) for s in segments if s.item], total,
+                           CAPTION_Y - 80)  # animals fill the middle, so keep off their faces
     events: list[str] = [_title(title, total)]
 
     def add(start: float, end: float, style: str, text: str, layer: int = 1) -> None:
@@ -160,6 +184,9 @@ def build(title: str, segments: list, total: float) -> str:
 
     # Word-by-word captions with the spoken word highlighted
     for segment in segments:
+        if segment.think:
+            events += _quiz(segment)
+            continue
         groups = group_words(segment.caption_words)
         for g, group in enumerate(groups):
             group_end = min(group[-1].end + 0.35, segment.end)

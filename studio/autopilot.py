@@ -26,7 +26,7 @@ import requests
 from . import config, publish
 from .config import StudioError
 from .pipeline import make_video
-from .script import parse_script
+from .script import FACTUAL, parse_script
 
 log = logging.getLogger(__name__)
 POSTS_A_DAY = 4
@@ -48,6 +48,7 @@ A_SIDE = 12                       # videos on each side of an experiment
 MIN_VIEWS, MIN_VIDEOS = 50, 8
 SHUFFLES = 20_000                 # checking every split of 12 and 12 would take 2.7 million
 MIN_GAIN, MAX_LUCK = 1.10, 0.10
+ROUND_SIDE = 8                    # fewer in a round: it only looks for big differences
 MEASURES = ("stayed", "watched")  # past the first seconds, and average percentage watched
 VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos"
 PLAYLIST_URL = "https://www.googleapis.com/youtube/v3/playlistItems"
@@ -97,7 +98,10 @@ class Channel:
                    for path in sorted((self.folder / "queue").glob("*.json")) if path.stem not in done]
         recent = self.log["posted"][-(HIT_SHARE - 1):]
         chase = not any(p.get("follows") for p in recent)
-        return sorted(entries, key=lambda e: (0 if chase else 3) if e.get("follows") else 1 if e.get("experiment") else 2)
+        known = self.plan.get("experiments", {})
+        waits = {n for n, d in known.items() if d.get("after") and not known[d["after"]].get("decided")}
+        return sorted(entries, key=lambda e: (0 if chase else 4) if e.get("follows") else
+                      3 if e.get("experiment") in waits else 1 if e.get("experiment") else 2)
 
     # ---- signing in ----
 
@@ -144,6 +148,15 @@ def side(video: dict, experiment: str) -> str:
     if video.get("experiment") == experiment:
         return video.get("arm", "")
     return video.get("also", {}).get(experiment, "")
+
+
+def sides(details: dict) -> dict[str, str]:
+    """An experiment's sides by letter: A and B, or more in a round."""
+    return details.get("sides") or {"a": details["a"], "b": details["b"]}
+
+
+def a_side(details: dict) -> int:
+    return details.get("each", A_SIDE)
 
 
 def second_side(name: str) -> str:
@@ -204,10 +217,11 @@ def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "", fol
     others = [e for e in channel.queue() if e["id"] != replaces]
     if not all(i.clip_ids for i in script.items):
         raise StudioError("This script doesn't name its exact clips, so it could come out different")
-    if script.format == "ranking":
-        raise StudioError("Countdowns can't be queued yet: their fact check isn't carried along")
-    if experiment and (experiment not in channel.plan["experiments"] or arm not in ("a", "b")):
-        raise StudioError("Name an experiment from plan.json, and arm a or b")
+    if script.format in FACTUAL and not item.manifest.get("facts"):
+        raise StudioError("Its facts haven't been checked")
+    if experiment and (experiment not in channel.plan["experiments"]
+                       or arm not in sides(channel.plan["experiments"][experiment])):
+        raise StudioError("Name an experiment from plan.json, and one of its sides as the arm")
     if experiment and not channel.plan["experiments"][experiment].get("predicted"):
         raise StudioError(f"Say what you expect from {experiment} first, with `experiment {experiment}`")
     if experiment and channel.plan["experiments"][experiment].get("app"):
@@ -246,14 +260,17 @@ def add(channel: Channel, folder: Path, experiment: str = "", arm: str = "", fol
     if replaces:
         name = replaces
     elif experiment:  # a b, b a, a b, ... so neither side always gets the same time of day
-        first = "a" if number % 2 else "b"
-        name = f"{prefix}{number:02d}-{1 if arm == first else 2}-{arm}"
+        letters = list(sides(channel.plan["experiments"][experiment]))
+        place = (letters.index(arm) - number + 1) % len(letters) + 1
+        name = f"{prefix}{number:02d}-{place}-{arm}"
     else:
         name = f"{prefix}{number:03d}"
     data = script.to_dict()
     data.pop("facts")
     second = partner(channel, experiment) if experiment else ""
     extra = {"also": {second: second_side(name)}} if second else {}
+    if script.format in FACTUAL:  # what was proven, for the exact words queued here
+        extra["facts"], extra["vouched"] = item.manifest["facts"], item.review.vouched
     if before.get("cover"):
         extra["cover"] = before["cover"]
     publish._write(queue / f"{name}.json", {
@@ -338,6 +355,38 @@ def experiment(channel: Channel, name: str, predict: str, if_a: str, if_b: str, 
     entry["predicted"] = {"what": predict, "a": if_a, "b": if_b, "tie": if_tie,
                           "on": now().date().isoformat(), "already_posted": posted}
     channel.plan["experiments"][name] = entry
+    channel.save_plan()
+
+
+def format_round(channel: Channel, name: str, question: str, kinds: list[str], goal: int, predict: str, then: str,
+                 each: int = 0) -> None:
+    """Start a round: several quite different kinds of video at once, a few of each.
+
+    It ranks them and proves nothing small. The best two should then meet in a normal experiment."""
+    if not re.fullmatch(r"e\d{3}", name):
+        raise StudioError("Name experiments e001, e002, ...")
+    if any(side(p, name) for p in channel.log["posted"]):
+        raise StudioError(f"{name} already has videos up, so it can't be changed")
+    if name in channel.plan["experiments"] and "sides" not in channel.plan["experiments"][name]:
+        raise StudioError(f"{name} is already an A against B experiment")
+    if not 3 <= len(kinds) <= 8 or goal not in goals() or not predict or not then:
+        raise StudioError("A round needs 3 to 8 --sides, --goal, --predict and --then (what happens to the best)")
+    if question not in {i["question"] for i in ideas(channel)}:
+        raise StudioError("Score it against the other ideas first, with `idea \"<the same question>\"`")
+    channel.plan["experiments"][name] = {
+        "question": question, "goal": goal, "sides": dict(zip("abcdefgh", kinds)), "each": each or ROUND_SIDE,
+        "predicted": {"what": predict, "then": then, "on": now().date().isoformat(), "already_posted": 0}}
+    channel.save_plan()
+
+
+def wait(channel: Channel, name: str, first: str) -> None:
+    """Hold an experiment's videos back until another one is decided. The reserve goes before them."""
+    known = channel.plan["experiments"]
+    if name not in known or first not in known or name == first or known[first].get("after"):
+        raise StudioError("Name two experiments that exist; the first can't itself be waiting")
+    if any(side(p, name) for p in channel.log["posted"]):
+        raise StudioError(f"{name} has already started")
+    known[name]["after"] = first
     channel.save_plan()
 
 
@@ -443,6 +492,7 @@ def render(entry: dict, voice=None, footage=None) -> publish.Finished:
     from .voice import EdgeVoice
 
     script = parse_script(entry["script"])
+    script.facts = entry.get("facts", [])
     voice = voice or EdgeVoice(*config.FORMAT_VOICES.get(script.format, ("", "")))
     return publish.load(make_video(script, voice, footage or PexelsFootage()).parent)
 
@@ -492,6 +542,7 @@ def post_next(channel: Channel, google, voice=None, footage=None) -> str:
         item = render(entry, voice, footage)
         for key in ("title", "description", "made_for_kids", "synthetic"):
             setattr(item.review, key, entry[key])
+        item.review.vouched = entry.get("vouched", False)
         publish.decide(item, publish.APPROVED)
         publish.upload(item, google, privacy="public", most_a_day=POSTS_A_DAY)
         video_id = publish.load(item.folder).review.video_id
@@ -700,13 +751,35 @@ def luck(a: list[float], b: list[float]) -> float:
     return sum(abs(sum(left) / size - (whole - sum(left)) / rest) >= gap - 1e-9 for left in splits) / len(splits)
 
 
+def rank(posts: list[dict], experiment: str, letters: list[str]) -> dict:
+    """A round's sides, best first, by how much of the video the average view holds: the share who stay
+    times the share they watch. Seconds and views are shown too: longer videos are harder to finish."""
+    table = []
+    for letter in letters:
+        seen = [p["stats"] for p in posts if side(p, experiment) == letter]
+        fair = [s for s in seen if s["views"] >= MIN_VIEWS]
+        row = {"side": letter, "counted": len(fair), "views": statistics.median(s["views"] for s in seen), "held": 0}
+        if len(fair) > len(seen) / 2:
+            stayed = statistics.median(s["engagedViews"] / s["views"] for s in fair)
+            watched = statistics.median(s.get("averageViewPercentage", 0) for s in fair)
+            row |= {"stayed": stayed, "watched": watched, "held": stayed * watched / 100,
+                    "seconds": statistics.median(s.get("averageViewDuration", 0) for s in fair),
+                    "subs": sum(s.get("subscribersGained", 0) for s in seen)}
+        table.append(row)
+    return {"result": "ranked", "table": sorted(table, key=lambda r: (-r["held"], -r["views"]))}
+
+
 def compare(channel: Channel, experiment: str) -> dict:
     """Decide an experiment by the rule fixed in the README."""
     posts = [p for p in channel.log["posted"] if side(p, experiment)]
     waiting = sum(bool(side(e, experiment)) for e in channel.queue())
-    short = any(sum(side(p, experiment) == arm for p in posts) < A_SIDE for arm in "ab")
+    details = channel.plan["experiments"][experiment]
+    letters, each = list(sides(details)), a_side(details)
+    short = any(sum(side(p, experiment) == arm for p in posts) < each for arm in letters)
     if short or waiting or any("stats" not in p for p in posts):
-        return {"result": "running", "posted": len(posts), "to_post": max(waiting, 2 * A_SIDE - len(posts))}
+        return {"result": "running", "posted": len(posts), "to_post": max(waiting, len(letters) * each - len(posts))}
+    if "sides" in details:
+        return rank(posts, experiment, letters)
     stay, watched = {"a": [], "b": []}, {"a": [], "b": []}
     for post in posts:
         stats = post["stats"]

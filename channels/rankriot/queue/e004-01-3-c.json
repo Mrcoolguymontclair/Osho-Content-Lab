@@ -1,0 +1,61 @@
+{
+  "title": "The Male Discovers A Barbecue",
+  "description": "The Male Discovers A Barbecue\n\nClips: 夕云 简, Kuiyibo Campos, Алан, HisArt Studios",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "c",
+  "follows": "",
+  "script": {
+    "title": "The Male Discovers A Barbecue",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Summer. And somewhere near you, a male has discovered fire.",
+        "queries": [],
+        "clip_ids": [
+          40137835
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He turns the burger. It did not need turning. He turns it again.",
+        "queries": [],
+        "clip_ids": [
+          27730864
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Beside him, a dog. It has learned to wait. Something always falls.",
+        "queries": [],
+        "clip_ids": [
+          38607610
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "He can no longer see. He will not be accepting help.",
+        "queries": [],
+        "clip_ids": [
+          41768891
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "documentary",
+    "outro": ""
+  }
+}

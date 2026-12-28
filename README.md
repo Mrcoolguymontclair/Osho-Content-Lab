@@ -51,6 +51,11 @@ An existing `.streamlit/secrets.toml` works too.
 | Animal monologue | `python make_video.py --format monologue goose` |
 | Funny clips with music | `python make_video.py --format clips "Animals With No Plan"` |
 | Factual countdown | `python make_video.py "deadliest roads in the world"` |
+| Mock nature documentary, timed quiz, captions with no voice | `python make_video.py --script my-script.json` |
+
+The last three have no writer yet: the app makes them from a script you write. Their `"format"` is `documentary`,
+`quiz` or `captions`; `tests/test_formats.py` has an example of each. A quiz's facts are checked like a countdown's.
+A writer gets built for the ones that do well.
 
 Leave out the premise or the animal and the comedy formats pick their own.
 
@@ -165,7 +170,7 @@ countdowns a day (100 requests per model).
 3. Formats, in this order:
    - ~~Animal joke rankings, animal monologues, funny clip library~~ built
    - ~~Factual countdowns, with facts checked against Wikipedia~~ built
-   - Maybe later: fake nature documentaries, quizzes with on-screen timers
+   - ~~Mock nature documentaries, timed quizzes, captions over clips~~ built, but not their writers
 4. Publishing: RankRiot's timer uploads for real. The dashboard's private uploads are only tested
    against a stand-in for YouTube
 5. Run RankRiot: experiments and daily app improvements. running since 25 December 2026
@@ -285,6 +290,15 @@ what it taught, the app change and the next question. Until then no new experime
 --chance --days --why`. Score = how much it could help (1-5) x the chance that it helps (%) / the days it adds. The
 best score goes next, or the session says why not. The list is on the dashboard and in `LOG.md`. The numbers are
 guesses, written down so they can be compared, and checked against results later.
+
+**Kinds of video before details:** a different kind of video could multiply views, while a title or an ending
+adds to one. So while the best kind isn't known, tests of details wait: `wait e002 --experiment e004` holds
+e002's videos back until e004 is decided. The reserve posts before them.
+
+**Rounds** compare several kinds at once: `round e004 --sides "..." "..." "..."`, 8 videos of each, taking turns.
+Sides are ranked by the share who stay x the share they watch; a side where half the videos or more have under 50 views
+isn't scored. 8 each only shows big differences, so a round proves nothing alone: its best two meet in a
+normal test. Longer videos are harder to finish, so seconds watched and views are shown beside the score.
 
 **Two tests on the same videos:** `pair e003 --experiment e002` tests a second question on videos the first
 one already needs. It is only allowed when the two are judged on different numbers (`--measure stayed` or

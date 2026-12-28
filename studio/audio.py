@@ -111,6 +111,47 @@ def funny_bed(seconds: float, seed: int = 0) -> np.ndarray:
     return track / (np.abs(track).max() or 1)
 
 
+def calm_bed(seconds: float, seed: int = 0) -> np.ndarray:
+    """Slow, warm chords with a sparse harp over them, mono: a nature documentary."""
+    rng = np.random.default_rng(seed)
+    root, bar = rng.choice([48, 50, 53]), 4.0
+    track = np.zeros(int(seconds * SR) + 1)
+    chords = [(0, 7, 12, 16), (-3, 4, 12, 16), (5, 9, 12, 17), (-5, 7, 11, 14)]
+
+    def freq(step: float) -> float:
+        return 440 * 2 ** ((root + step - 69) / 12)
+    for number in range(int(seconds / bar) + 1):
+        chord = chords[number % 4]
+        t = np.arange(int((bar + 1.5) * SR)) / SR  # each chord melts into the next
+        shape = np.minimum(1, np.minimum((t + 0.4) / 1.5, (t[-1] - t) / 1.5))
+        pad = sum(np.sin(2 * np.pi * freq(c) * d * k * t) / k**2.2
+                  for c in chord for d in (0.998, 1.002) for k in (1, 2, 3))
+        _add(track, 0.10 * pad * shape, number * bar)
+        for beat in range(4):
+            tone = np.arange(int(1.2 * SR)) / SR
+            pluck = sum(np.sin(2 * np.pi * freq(12 + chord[(beat * 2 + number) % 4]) * k * tone) / k**2 for k in (1, 2, 3))
+            _add(track, 0.22 * pluck * _env(len(tone), 0.35) * np.minimum(1, tone / 0.005), number * bar + beat)
+    return track / (np.abs(track).max() or 1)
+
+
+BEDS = {"funny": funny_bed, "calm": calm_bed, "tense": synth_bed}
+
+
+def tick() -> np.ndarray:
+    t = np.arange(int(0.05 * SR)) / SR
+    return np.sin(2 * np.pi * 1500 * t) * _env(len(t), 0.01)
+
+
+def ding() -> np.ndarray:
+    """Two rising bell notes: the answer."""
+    t = np.arange(int(0.7 * SR)) / SR
+    bell = sum(np.sin(2 * np.pi * 988 * k * t) / k**2 for k in (1, 2, 3)) * _env(len(t), 0.16)
+    sound = np.zeros(int(0.8 * SR))
+    _add(sound, bell, 0)
+    _add(sound, np.interp(np.arange(len(t)) * 1.335, np.arange(len(t)), bell, right=0), 0.09)
+    return sound
+
+
 def boing() -> np.ndarray:
     """A springy pop. It starts 0.25 s in, to line up like `reveal_hit`."""
     t = np.arange(int(0.4 * SR)) / SR
@@ -175,7 +216,7 @@ def _music(total: float, mood: str, seed: int) -> tuple[np.ndarray, str, str]:
         music = media.read_audio(path)[:, 0].astype(float)
         music, name = np.tile(music, samples // len(music) + 1), path.name
     else:
-        music = (funny_bed if mood == "funny" else synth_bed)(total, seed)
+        music = BEDS[mood](total, seed)
         name, credit = "original (synthesised)", ""
     music = music[:samples]
     music *= 0.075 / (np.sqrt(np.mean(music**2)) or 1)
@@ -221,5 +262,12 @@ def mix(segments: list, total: float, out: Path, seed: int = 0, mood: str = "ten
         if segment.item and segment.item.rank:
             hit = 0.16 * boing() if mood == "funny" else 0.3 * reveal_hit(segment.item.rank == 1)
             _add(effects, hit, max(0, segment.start - 0.25))
+        elif segment.item and not segment.words and segment.start:  # a caption nobody reads out
+            _add(effects, 0.16 * boing(), segment.start - 0.25)
+        if segment.think:
+            start, end = segment.think
+            for beat in range(int((end - start) * 2)):
+                _add(effects, 0.10 * tick(), start + beat / 2)
+            _add(effects, 0.10 * ding(), end)
     _write(out, voice + music + effects)
     return name, credit

@@ -638,3 +638,70 @@ def test_a_second_test_cannot_join_once_videos_are_up(channel, monkeypatch):
                               "at": START.isoformat()}]
     with pytest.raises(StudioError, match="before either"):
         autopilot.pair(channel, "e003", "e1")
+
+
+def a_round(channel, each=2):
+    scored(channel, "Which kind?")
+    autopilot.format_round(channel, "e004", "Which kind?", ["jokes", "quiz", "captions"], 5, "quiz", "best two meet", each)
+
+
+def test_a_round_takes_turns_and_ranks_its_sides(channel, posting, clock, monkeypatch):
+    monkeypatch.setattr(listen, "problems", lambda *a: [])
+    a_round(channel)
+    names = [autopilot.add(channel, approved(f"{arm}{n} video"), "e004", arm) for n in range(2) for arm in "abc"]
+    # each number holds one of every kind, and the kind that goes first moves along
+    assert sorted(names) == ["e004-01-1-a", "e004-01-2-b", "e004-01-3-c", "e004-02-1-b", "e004-02-2-c", "e004-02-3-a"]
+    assert autopilot.compare(channel, "e004") == {"result": "running", "posted": 0, "to_post": 6}
+    with pytest.raises(StudioError, match="one of its sides"):
+        autopilot.add(channel, approved("d video"), "e004", "d")
+    stay = {"a": 0.5, "b": 0.8, "c": 0.9}
+    channel.log["posted"] = [{"id": n, "title": n, "video_id": n, "experiment": "e004", "arm": n[-1], "at": START.isoformat(),
+                              "stats": stats(stay[n[-1]], watched=40 if n[-1] == "c" else 80)} for n in names]
+    outcome = autopilot.compare(channel, "e004")
+    assert [r["side"] for r in outcome["table"]] == ["b", "a", "c"]  # c keeps most at first, then loses them
+    assert autopilot.needs_decision(channel, "e004")
+    page = pages.experiment_page(channel, "e004")
+    assert "| B | 64% | 80% | 80% |" in page and "**C:** captions" in page and "best two meet" in page
+    assert pages.status(channel)["experiments"][-1]["sides"]["c"] == "captions"
+
+
+def test_a_side_nobody_saw_is_not_ranked_on_its_stats(channel):
+    a_round(channel, 1)
+    channel.log["posted"] = [{"id": s, "title": s, "video_id": s, "experiment": "e004", "arm": s, "at": START.isoformat(),
+                              "stats": stats(0.9 if s == "a" else 0.5, views=10 if s == "a" else 100)} for s in "abc"]
+    last = autopilot.compare(channel, "e004")["table"][-1]
+    assert last["side"] == "a" and last["counted"] == 0
+    assert "too few views" in pages.experiment_page(channel, "e004")
+
+
+def test_a_waiting_experiment_posts_after_the_reserve_until_the_other_is_decided(channel):
+    a_round(channel)
+    autopilot.wait(channel, "e1", "e004")
+    for name, experiment, arm in (("e1-01-1-a", "e1", "a"), ("e004-01-1-a", "e004", "a"), ("reserve-001", "", "")):
+        queued(channel, name, experiment, arm)
+    assert [e["id"] for e in channel.queue()] == ["e004-01-1-a", "reserve-001", "e1-01-1-a"]
+    assert "waits for e004" in pages.logbook(channel)
+    channel.plan["experiments"]["e004"]["decided"] = {"learned": "quiz"}
+    assert channel.queue()[-1]["id"] == "reserve-001"
+
+
+def test_a_countdown_carries_its_fact_check_into_the_queue(channel, posting, monkeypatch):
+    from studio import demo
+    monkeypatch.setattr(listen, "problems", lambda *a: [])
+    folder = approved("Superpowers")
+    script = demo.demo_script().to_dict()
+    for number, item in enumerate(script["items"]):
+        item["clip_ids"] = [900 + number]
+    (folder / "script.json").write_text(json.dumps(script))
+    manifest = json.loads((folder / "manifest.json").read_text())
+    (folder / "manifest.json").write_text(json.dumps({**manifest, "format": "ranking"}))
+    with pytest.raises(StudioError, match="haven't been checked"):
+        autopilot.add(channel, folder)
+    proof = [{"part": "1", "claim": "It thaws.", "verdict": "supported", "quote": "it thaws", "url": "https://w"}]
+    (folder / "manifest.json").write_text(json.dumps({**manifest, "format": "ranking", "facts": proof}))
+    autopilot.add(channel, folder)
+    seen = []
+    make = autopilot.make_video
+    monkeypatch.setattr(autopilot, "make_video", lambda script, *a: seen.append(script.facts) or make(script, *a))
+    autopilot.render(channel.queue()[0], voice=1, footage=1)
+    assert seen == [proof]

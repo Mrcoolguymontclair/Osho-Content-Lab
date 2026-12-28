@@ -1,0 +1,61 @@
+{
+  "title": "Everyone At The Family Reunion",
+  "description": "Everyone At The Family Reunion\n\nClips: Papy Nounn, Joolsmagools  ®️, Ali  Alcántara, Samson Katt",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "e",
+  "follows": "",
+  "script": {
+    "title": "Everyone At The Family Reunion",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the uncle who read something on Facebook",
+        "queries": [],
+        "clip_ids": [
+          36177845
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the aunt who heard about your breakup",
+        "queries": [],
+        "clip_ids": [
+          34200463
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the cousin who still owes you $40",
+        "queries": [],
+        "clip_ids": [
+          17029770
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "me, eleven minutes in",
+        "queries": [],
+        "clip_ids": [
+          5229584
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "captions",
+    "outro": ""
+  }
+}

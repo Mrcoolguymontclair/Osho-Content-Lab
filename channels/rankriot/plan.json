@@ -1,7 +1,7 @@
 {
   "name": "RankRiot",
   "status": "running",
-  "last_session": "2026-12-28T08:12:42+00:00",
+  "last_session": "2026-12-28T11:21:18+00:00",
   "experiments": {
     "e001": {
       "question": "Do joke rankings or animal monologues keep people watching?",
@@ -29,7 +29,8 @@
         "on": "2026-12-26",
         "already_posted": 0
       },
-      "goal": 1
+      "goal": 1,
+      "after": "e004"
     },
     "e003": {
       "question": "Do endings that loop into the first line keep people watching longer than endings that stop?",
@@ -45,7 +46,26 @@
         "on": "2026-12-28",
         "already_posted": 0
       },
-      "with": "e002"
+      "with": "e002",
+      "after": "e004"
+    },
+    "e004": {
+      "question": "Which kind of video holds people best?",
+      "goal": 5,
+      "sides": {
+        "a": "Joke ranking: three animals ranked at a human job",
+        "b": "Factual countdown: three true facts, checked against Wikipedia",
+        "c": "Mock nature documentary about people",
+        "d": "Timed quiz: three questions, three seconds each",
+        "e": "Captions over animal clips, with music and no voice"
+      },
+      "each": 8,
+      "predicted": {
+        "what": "The quiz, because a question makes you wait for its answer. The captions could surprise: they are the shortest and the closest to what people share. The factual countdown is the likeliest to lose, because the subject is well worn",
+        "then": "The best two meet in a normal test, 12 each. If none clearly beats the joke rankings, the animal idea itself is in question",
+        "on": "2026-12-28",
+        "already_posted": 0
+      }
     }
   },
   "resumed_at": "2026-12-25T17:43:19+00:00",

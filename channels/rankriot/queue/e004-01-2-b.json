@@ -1,0 +1,120 @@
+{
+  "title": "3 Animals Deadlier Than Sharks",
+  "description": "3 Animals Deadlier Than Sharks\n\nClips: celal keser, Gabriele Brancati, Joolsmagools  ®️, Thanzeena Husain, MC G'Zay\n\nSources:\nhttps://en.wikipedia.org/wiki/Hippopotamus\nhttps://en.wikipedia.org/wiki/Rabies\nhttps://en.wikipedia.org/wiki/Snakebite",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "b",
+  "follows": "",
+  "script": {
+    "title": "3 Animals Deadlier Than Sharks",
+    "hook": "Sharks kill a handful of people a year. These three kill far more.",
+    "items": [
+      {
+        "rank": 3,
+        "name": "Hippo",
+        "narration": "It mostly eats grass. It still kills around five hundred people a year in Africa.",
+        "queries": [],
+        "clip_ids": [
+          35472256,
+          34833521
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "Dog",
+        "narration": "Rabies kills about fifty nine thousand people a year, and nearly all of them caught it from a dog.",
+        "queries": [],
+        "clip_ids": [
+          35419113,
+          37123135
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "Snake",
+        "narration": "Snakebites kill around a hundred thousand people a year. At a handful a year, sharks would need thousands of years.",
+        "queries": [],
+        "clip_ids": [
+          35786469,
+          31702138
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "ranking",
+    "outro": ""
+  },
+  "facts": [
+    {
+      "part": "hook",
+      "claim": "Sharks kill a handful of people a year.",
+      "article": "Shark",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "hook",
+      "claim": "These three animals kill far more people a year than sharks.",
+      "article": "Shark",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "3",
+      "claim": "Hippos mostly eat grass.",
+      "article": "Hippopotamus",
+      "verdict": "supported",
+      "quote": "Like most herbivores, hippos will consume a variety of plants if presented with them in captivity, but their diet in nature consists almost entirely of grass, with only minimal consumption of aquatic plants.",
+      "url": "https://en.wikipedia.org/wiki/Hippopotamus"
+    },
+    {
+      "part": "3",
+      "claim": "Hippos kill around five hundred people a year in Africa.",
+      "article": "Hippopotamus",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "2",
+      "claim": "Rabies kills about fifty nine thousand people a year.",
+      "article": "Rabies",
+      "verdict": "supported",
+      "quote": "Rabies causes about 59,000 human deaths worldwide per year.",
+      "url": "https://en.wikipedia.org/wiki/Rabies"
+    },
+    {
+      "part": "2",
+      "claim": "Nearly all of the people who die from rabies are infected by dogs.",
+      "article": "Rabies",
+      "verdict": "supported",
+      "quote": "Worldwide, however, about 99% of human rabies cases come from dogs.",
+      "url": "https://en.wikipedia.org/wiki/Rabies"
+    },
+    {
+      "part": "1",
+      "claim": "Snakebites kill around a hundred thousand people a year.",
+      "article": "Snakebite",
+      "verdict": "supported",
+      "quote": "The WHO also estimates that between 4.5 and 5.4 million people are bitten each year, and of those figures, 40–50% develop some kind of clinical illness as a result. Furthermore, the death toll from such an injury could range between 80,000 and 130,000 people per year.",
+      "url": "https://en.wikipedia.org/wiki/Snakebite"
+    },
+    {
+      "part": "1",
+      "claim": "If sharks killed as many people as snakes, it would take thousands of years to match the number of snakebite deaths.",
+      "article": "Shark",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    }
+  ],
+  "vouched": true
+}

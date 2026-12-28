@@ -24,6 +24,7 @@ SEGMENT_GAP = 0.28        # breath between narration segments
 JOKE_SHOT_SECONDS = 4.0   # a joke needs time to look at the animal
 JOKE_GAP = 0.65  # a bit longer than the voice's own pause inside a joke, so jokes don't run together
 CLIPS_TARGET_SECONDS = 28.0
+THINK_SECONDS = 3.0       # how long a quiz waits for the viewer
 
 MAX_UPLOADS_PER_DAY = 1
 
@@ -39,7 +40,9 @@ VOICE_RATE = "+12%"
 # Comedy reads better drier, with room for pauses; an animal gets a different voice from the narrator
 FORMAT_VOICES = {
     "joke_ranking": ("en-US-ChristopherNeural", "+14%"),
-    "monologue": ("en-GB-RyanNeural", "+6%"),
+    # The service also calls this voice Ryan and Thomas, but only lists it as Oliver now
+    "monologue": ("en-GB-OliverNeural", "+6%"),
+    "documentary": ("en-GB-OliverNeural", "-4%"),
 }
 
 
