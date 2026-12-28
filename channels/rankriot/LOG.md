@@ -6,24 +6,24 @@ Built by the timer from the JSON files. Don't edit it by hand.
 
 | Measure | Number |
 |---|---|
-| Posted | 9 |
-| Views so far | 5931 |
+| Posted | 10 |
+| Views so far | 7310 |
 | Subscribers | 12 |
-| Waiting to post | 44 |
+| Waiting to post | 43 |
 | In reserve | 12 |
 | Videos reviewed | 125 |
 | Approved | 104 |
 | Approved without edits | 0 |
 | Rejected | 21 |
 | Rejected after passing every check | 5 of 41 (counted from 2026-12-26) |
-| Work per posted video | 18 minutes (141 minutes, 8 videos) |
+| Work per posted video | 16 minutes (141 minutes, 9 videos) |
 | Median render time | 58s |
 
 ## Experiments
 
 | Test | Question | Goal it serves | Status | Learned | App change |
 |---|---|---|---|---|---|
-| [e001](experiments/e001.md) | Do joke rankings or animal monologues keep people watching? | 5. Learn from results | 9 of 24 posted |  |  |
+| [e001](experiments/e001.md) | Do joke rankings or animal monologues keep people watching? | 5. Learn from results | 10 of 24 posted |  |  |
 | [e002](experiments/e002.md) | Do story titles or list titles keep people watching? | 1. Make good videos alone | Ready, waits for e004 |  |  |
 | [e003](experiments/e003.md) | Do endings that loop into the first line keep people watching longer than endings that stop? | 6. Grow a channel | Ready, waits for e004 |  |  |
 | [e004](experiments/e004.md) | Which kind of video holds people best? | 5. Learn from results | 0 of 40 posted |  |  |
