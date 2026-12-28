@@ -11,12 +11,12 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Subscribers | 12 |
 | Waiting to post | 39 |
 | In reserve | 12 |
-| Videos reviewed | 108 |
-| Approved | 87 |
+| Videos reviewed | 120 |
+| Approved | 99 |
 | Approved without edits | 0 |
 | Rejected | 21 |
-| Rejected after passing every check | 5 of 24 (counted from 2026-12-26) |
-| Work per posted video | 11 minutes (86 minutes, 8 videos) |
+| Rejected after passing every check | 5 of 36 (counted from 2026-12-26) |
+| Work per posted video | 14 minutes (111 minutes, 8 videos) |
 | Median render time | 58s |
 
 ## Experiments
@@ -25,6 +25,26 @@ Built by the timer from the JSON files. Don't edit it by hand.
 |---|---|---|---|---|---|
 | [e001](experiments/e001.md) | Do joke rankings or animal monologues keep people watching? | 5. Learn from results | 9 of 24 posted |  |  |
 | [e002](experiments/e002.md) | Do story titles or list titles keep people watching? | 1. Make good videos alone | 0 of 24 posted |  |  |
+| [e003](experiments/e003.md) | Do endings that loop into the first line keep people watching longer than endings that stop? | 6. Grow a channel | 0 of 24 posted |  |  |
+
+## What to test next
+
+Score = how much it could help x its chance / the days it adds. The numbers are guesses, made before the test.
+
+| Score | Question | Goal | Could help (1-5) | Chance | Days | Why | Status |
+|---|---|---|---|---|---|---|---|
+| 120 | Do endings that loop into the first line keep people watching longer than endings that stop? | 6 | 3 | 40% | 1 | Shorts repeat by themselves, so a line that runs into the start could win a second watch. It shares test 2's videos, so it adds about a day of work | [e003](experiments/e003.md) |
+| 28 | Does a better joke writer beat the old one with no edits by a person? | 1 | 5 | 45% | 8 | The biggest gap: no video has been good enough without edits. The writer has to get better first, so 2 days of work and 6 of posts | waiting |
+| 23 | Do animals that did well once do well again? | 2 | 4 | 35% | 6 | If they do, the app can choose its own subjects from its results | waiting |
+| 20 | Are 11-second videos watched better than 17-second ones? | 6 | 3 | 40% | 6 | Two animals instead of three. Shorter ones are easier to finish, but have fewer jokes | waiting |
+| 15 | Does the animal's real sound in the first second make people stay? | 6 | 3 | 35% | 7 | Sound is part of the first impression. It needs licensed sounds, so a day more | waiting |
+| 12 | Does a different dry voice keep people better? | 6 | 3 | 25% | 6 | One voice reads everything. The owner likes this one | waiting |
+| 10 | Do rankings people can argue with get more comments? | 6 | 2 | 30% | 6 | 0 comments so far. Comments may help reach, but that is not proven | waiting |
+| 6 | Do 2 posts a day reach as many people as 4? | 8 | 3 | 25% | 12 | Fewer, better videos would look less mass-produced. It needs a week of each | waiting |
+
+## Are the tests big enough?
+
+Not known yet: it needs stats on at least 4 videos of one side.
 
 ## What viewers said
 
@@ -38,12 +58,14 @@ Every edited or rejected video, by its main fault.
 |---|---|
 | not recorded | 84 |
 | joke | 19 |
+| ending | 12 |
 | clip | 5 |
 
 ## Work sessions
 
 | When (UTC) | Minutes | Done |
 |---|---|---|
+| 2026-12-28 08:12 | 25 | Scored 8 ideas, paired test 3 with test 2, made 12 looping endings |
 | 2026-12-27 19:40 | 19 | Filled test 2, made the joke judge better (51% to 61%), sent the weekly report |
 | 2026-12-27 07:02 | 30 | Doubled tests to 12 a side, filled test 1, tied tests to goals, added app-against-app tests, built comment reading |
 | 2026-12-27 06:49 | 12 | Audited the setup: added a failure alarm, proved the stats on YouTube, recorded subscribers, blocked night posts, listed 5 open risks |
@@ -54,6 +76,7 @@ Every edited or rejected video, by its main fault.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-28 | e003 | Ideas are scored, and two tests can share the same videos | Asked if the choice of tests was optimal: 0 of 2 had been compared with other ideas, and tests ran one at a time. Test 3 adds no posts: 12 of test 2's 24 videos got a looping ending |
 | 2026-12-27 |  | The joke judge sees rejected lines and grades twice | On 119 fresh jokes marked blind it put the better one first 61% of the time, 51% before; 50% is guessing. Its final three picks were no better than chance yet, so jokes still need a person |
 | 2026-12-27 | e002 | Test 2 has all 24 videos | 6 more a side, 3 of them re-rendered because an animal was hard to see. Both tests now hold 41 unposted videos, about 10 days at 4 a day; the reserve is 12 of 28 |
 | 2026-12-27 | e001 | Test 1 has all 24 videos | 6 new rankings and 6 monologues moved from the reserve, which is down to 12 of 28. Test 2 still needs 12 more |
@@ -102,6 +125,18 @@ Every edited or rejected video, by its main fault.
 
 | Date | Video | Format | Length | Verdict | Edited | Fault | Notes |
 |---|---|---|---|---|---|---|---|
+| 2026-12-28 | i-shared-a-hotel-room-with-an-owl | joke_ranking | 15s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
+| 2026-12-28 | i-did-karaoke-with-a-rooster | joke_ranking | 18s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
+| 2026-12-28 | worst-librarians-ranked | joke_ranking | 16s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
+| 2026-12-28 | worst-museum-guards-ranked | joke_ranking | 17s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
+| 2026-12-28 | i-told-a-parrot-my-secret | joke_ranking | 16s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
+| 2026-12-28 | my-plumber-is-a-duck | joke_ranking | 18s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
+| 2026-12-28 | worst-detectives-ranked | joke_ranking | 17s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
+| 2026-12-28 | worst-barbers-ranked | joke_ranking | 16s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
+| 2026-12-28 | i-let-a-seagull-take-my-order | joke_ranking | 18s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
+| 2026-12-28 | i-let-a-goat-be-my-doctor | joke_ranking | 17s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
+| 2026-12-28 | worst-tour-guides-ranked | joke_ranking | 16s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
+| 2026-12-28 | worst-gym-partners-ranked | joke_ranking | 16s | approved | yes | ending | looping ending written by hand, the app cannot write one yet |
 | 2026-12-27 | worst-flight-attendants-ranked | joke_ranking | 18s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
 | 2026-12-27 | i-shared-a-hotel-room-with-an-owl | joke_ranking | 16s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
 | 2026-12-27 | worst-car-salesmen-ranked | joke_ranking | 18s | approved | yes | joke | premise and jokes written by hand, the writer is too weak |
