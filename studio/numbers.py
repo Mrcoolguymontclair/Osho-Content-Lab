@@ -115,6 +115,17 @@ def deepen(folder: Path, posted: list[dict], google, at: datetime, ready: date |
     return f"Took {taken} deep readings"
 
 
+def prove(google, video: str, start: date, end: date) -> str:
+    """Try every deep request on an old video, so one YouTube won't answer shows up before it's needed."""
+    said = []
+    for name, (dimensions, metrics) in {"days": ("day", DAILY[0]), "minutes": ("day", DAILY[1]), **VIDEO}.items():
+        try:
+            said.append(f"{name} {len(report(google, start, end, metrics, dimensions, video))} rows")
+        except StudioError as error:
+            said.append(f"{name} REFUSED: {error}")
+    return "Deep readings on an old video: " + ", ".join(said)
+
+
 def who_watches(folder: Path, google, at: datetime, ready: date | None) -> str:
     path = folder / "numbers" / "channel.json"
     kept = publish._read(path)

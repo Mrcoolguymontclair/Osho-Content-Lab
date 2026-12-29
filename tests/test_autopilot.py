@@ -655,7 +655,8 @@ def test_a_check_proves_the_stats_can_be_read(channel, monkeypatch):
     with pytest.raises(StudioError, match="without views, engagedViews"):
         autopilot.tick(channel, post=False, read=False)
     google.stats["old"] = stats(.5)
-    assert "50.0 past the first seconds" in " ".join(autopilot.tick(channel, post=False, read=False))
+    said = " ".join(autopilot.tick(channel, post=False, read=False))
+    assert "50.0 past the first seconds" in said and "leaving 1 rows" in said and "REFUSED" not in said
 
 
 def test_nothing_posts_in_the_middle_of_the_us_night(channel):

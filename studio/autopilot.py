@@ -738,7 +738,7 @@ def prove_stats(channel: Channel, google) -> str:
     if missing:
         raise StudioError(f"YouTube's stats came back without {', '.join(missing)}")
     return (f"Stats work: an old video has {found['views']} views, {found['engagedViews']} past the first seconds, "
-            f"{found['averageViewPercentage']:.0f}% watched")
+            f"{found['averageViewPercentage']:.0f}% watched. {numbers.prove(google, old['video_id'], start, end)}")
 
 
 def measure(channel: Channel, google, ready: date | None) -> int:
