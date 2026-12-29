@@ -115,6 +115,20 @@ def deepen(folder: Path, posted: list[dict], google, at: datetime, ready: date |
     return f"Took {taken} deep readings"
 
 
+def leaving(folder: Path, post: dict) -> list[int]:
+    """The share still watching at each hundredth of a video, from its newest deep reading. It can
+    pass 100% early on, because Shorts loop."""
+    readings = publish._read(folder / "numbers" / "videos" / f"{post['id']}.json").get("readings", {})
+    rows = list(readings.values())[-1]["leaving"] if readings else []
+    return [round(r["audienceWatchRatio"] * 100) for r in sorted(rows, key=lambda r: r["elapsedVideoTimeRatio"])]
+
+
+def who(folder: Path) -> dict:
+    """The newest monthly look at who watches the channel."""
+    kept = publish._read(folder / "numbers" / "channel.json")
+    return kept[max(kept)] if kept else {}
+
+
 def prove(google, video: str, start: date, end: date) -> str:
     """Try every deep request on an old video, so one YouTube won't answer shows up before it's needed."""
     said = []

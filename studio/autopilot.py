@@ -595,12 +595,12 @@ def health(channel: Channel, google) -> None:
         video = found.get(post["video_id"])
         status = video["status"] if video else {}
         if video:
-            post["views_now"] = int(video.get("statistics", {}).get("viewCount", 0))
+            counts = [int(video.get("statistics", {}).get(n, 0)) for n in ("viewCount", "likeCount", "commentCount")]
+            post["views_now"], post["likes_now"], post["comments_now"] = counts
             age, readings = now() - datetime.fromisoformat(post["at"]), post.setdefault("views", {})
             if age <= HOURLY_VIEWS or not any(t.startswith(now().date().isoformat()) for t in readings):
                 readings[now().isoformat(timespec="minutes")] = post["views_now"]
-                read[post["id"]] = [int(video.get("statistics", {}).get(n, 0))
-                                    for n in ("viewCount", "likeCount", "commentCount")]
+                read[post["id"]] = counts
             if age >= timedelta(days=1):
                 post.setdefault("views_day_one", post["views_now"])
         if not video or status.get("uploadStatus") in ("rejected", "failed", "deleted"):

@@ -11,7 +11,7 @@ import statistics
 from collections import Counter
 from datetime import datetime, timedelta
 
-from . import autopilot, config, publish
+from . import autopilot, config, numbers, publish
 from .autopilot import (A_SIDE, MAX_LUCK, MIN_GAIN, MIN_VIDEOS, MIN_VIEWS, Channel, compare, hits, needs_decision)
 
 MARKS = (("1 hour", 1, 0.5, 3), ("1 day", 24, 18, 30), ("2 days", 48, 42, 54))  # aim, earliest, latest
@@ -284,18 +284,33 @@ def logbook(channel: Channel) -> str:
     return "\n".join(lines)
 
 
+def _seconds(channel: Channel, post: dict, reviews: dict) -> float | None:
+    """How long a video is. Posts from before 29 December 2026 didn't record it, but their reviews did."""
+    if post.get("made", {}).get("seconds"):
+        return post["made"]["seconds"]
+    entry = publish._read(channel.folder / "queue" / f"{post['id']}.json")
+    return reviews.get(entry.get("review", ""), {}).get("seconds")
+
+
 def status(channel: Channel) -> dict:
     """Everything docs/index.html shows. It is public, like the rest of the repository."""
     posted, queue = channel.log["posted"], channel.queue()
     changes = publish._read(channel.folder / "changes.json").get("changes", [])
     soonest = autopilot.next_post(channel) if queue else None
+    reviews = {r["video"]: r for r in publish._read(channel.folder / "reviews.json").get("reviews", [])}
+    curves = {p["id"]: numbers.leaving(channel.folder, p) for p in posted}
+    full = [c for c in curves.values() if len(c) == 100]
     return {
         "name": channel.plan["name"], "status": channel.plan["status"], "problem": channel.problem,
         "last_error": channel.log.get("last_error", ""), "last_run": channel.log.get("last_run", ""),
         "said": channel.log.get("said", []), "first_hour": autopilot.FIRST_HOUR,
         "subscribers": channel.log.get("subscribers", {}), "posts_a_day": autopilot.POSTS_A_DAY, "next_post": soonest.isoformat(timespec="minutes") if soonest else "",
-        "posts": [{k: p.get(k) for k in ("title", "video_id", "experiment", "arm", "also", "at", "views_now", "views", "stats")}
-                  for p in posted],
+        "posts": [{**{k: p.get(k) for k in ("id", "title", "video_id", "experiment", "arm", "also", "at", "views_now",
+                                            "likes_now", "comments_now", "views", "stats")},
+                   "seconds": _seconds(channel, p, reviews), "end": curves[p["id"]][-1] if curves[p["id"]] else None,
+                   "deep": (channel.folder / "numbers" / "videos" / f"{p['id']}.json").exists()} for p in posted],
+        "leaving": {"videos": len(full), "curve": [round(sum(at) / len(at)) for at in zip(*full)]},
+        "who": numbers.who(channel.folder),
         "queue": [{k: e.get(k, "") for k in ("title", "experiment", "arm")} for e in queue],
         "experiments": [{
             "id": name, "question": d["question"], "sides": autopilot.sides(d),

@@ -275,6 +275,19 @@ def test_deep_readings_are_taken_as_a_video_ages_and_all_kept(channel, clock):
     assert kept["3"]["leaving"] and kept["3"]["sources"] and kept["3"]["countries"]
 
 
+def test_the_dashboard_gets_likes_length_and_where_people_leave(channel):
+    channel.log["posted"] = [{"id": n, "video_id": n, "title": n, "at": START.isoformat(), "likes_now": 4,
+                              "made": {"seconds": 18.5}} for n in ("a", "b", "c")]
+    for name, end in (("a", 20), ("b", 40)):
+        rows = [{"elapsedVideoTimeRatio": n / 100, "audienceWatchRatio": (100 - n) / 100 if n < 100 else end / 100}
+                for n in range(100, 0, -1)]
+        numbers._save(channel.folder / "numbers" / "videos" / f"{name}.json", {"readings": {"3": {"leaving": rows}}})
+    shown = pages.status(channel)
+    assert [p["end"] for p in shown["posts"]] == [20, 40, None] and [p["deep"] for p in shown["posts"]] == [True, True, False]
+    assert shown["posts"][0]["likes_now"] == 4 and shown["posts"][0]["seconds"] == 18.5
+    assert shown["leaving"]["videos"] == 2 and (shown["leaving"]["curve"][0], shown["leaving"]["curve"][-1]) == (99, 30)
+
+
 def test_cover_numbers_are_asked_for_once_then_kept(channel):
     google = Google()
     assert "Asked" in numbers.reach(channel.folder, google) and len(google.jobs) == 1
