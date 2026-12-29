@@ -42,7 +42,7 @@ li.next{color:var(--gold);font-weight:700}footer{color:var(--soft);font-size:14p
 <section><h2>What changed in the app</h2><ul id="changes"></ul></section></div>
 <div class="two"><section><h2>What viewers said</h2><ul id="comments"></ul></section>
 <section><h2>Last run</h2><ul id="said"></ul></section></div>
-<footer>Views are read by the timer about once an hour while it posts. This page checks for new numbers every 5 minutes, or when you press Refresh, which also asks YouTube for the views once you add a key.
+<footer>Views are read by the timer about once an hour while it posts. This page looks for new numbers when you open it, every 5 minutes and when you press Refresh. Once you add a key, it asks YouTube for the views too.
 <a href="https://github.com/mrcoolguymontclair/osho-content-lab/blob/main/channels/rankriot/LOG.md">Full log</a></footer>
 </main>
 <script>{
@@ -140,5 +140,7 @@ async function refresh(){
 }
 $("refresh").onclick=refresh;
 $("connect").onsubmit=e=>{e.preventDefault();localStorage.setItem(KEY,$("key").value.trim());$("key").value="";refresh()};
-load();setInterval(()=>load(),3e5);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+// Checks YouTube too if there's a key and someone is looking, but not again within a minute
+const auto=()=>$("refresh").disabled?0:localStorage.getItem(KEY)&&!document.hidden&&!(live&&Date.now()-live.at<6e4)?refresh():load();
+auto();setInterval(auto,3e5);document.addEventListener("visibilitychange",()=>{if(!document.hidden)auto()});
 }</script></body></html>

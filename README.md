@@ -194,7 +194,7 @@ at least 2h45m apart. `clock.yml` starts it: a job that waits an hour, starts th
 autopilot, then starts its own next hour. The wait is a 60 minute timer on the repository's `clock`
 environment (Settings → Environments). GitHub's own schedule, often hours late, is only the backup.
 **Run workflow** on the Autopilot page of Actions does the same by hand.
-The dashboard's Refresh button also reads the views from YouTube, with a key saved in your browser. The page is public, so never
+The dashboard also reads the views from YouTube when you open it or press Refresh, with a key saved in your browser. The page is public, so never
 put a key in the file.
 
 ```bash
