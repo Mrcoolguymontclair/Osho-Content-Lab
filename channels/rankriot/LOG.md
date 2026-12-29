@@ -16,7 +16,7 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Approved without edits | 0 |
 | Rejected | 21 |
 | Rejected after passing every check | 5 of 51 (counted from 2026-12-26) |
-| Work per posted video | 15 minutes (167 minutes, 11 videos) |
+| Work per posted video | 17 minutes (192 minutes, 11 videos) |
 | Median render time | 56s |
 
 ## Experiments
@@ -68,6 +68,7 @@ Every edited or rejected video, by its main fault.
 
 | When (UTC) | Minutes | Done |
 |---|---|---|
+| 2026-12-29 08:31 | 25 | Independent review of the data system, then fixed it: finished stats only, Pacific days, every video read, all numbers kept |
 | 2026-12-28 19:48 | 26 | Made 10 videos for the format round (15 of 40 now), fixed how quiz facts are checked, pointed 4 covers at a clearer animal |
 | 2026-12-28 11:21 | 30 | Put kinds of video before details: built three new kinds and rounds, let checked countdowns into the queue, and queued the first 5 of 40 videos |
 | 2026-12-28 08:12 | 25 | Scored 8 ideas, paired test 3 with test 2, made 12 looping endings |
