@@ -13,8 +13,7 @@ a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:3px solid var(
 header{background:var(--gold);color:#0e0e10}header>div{padding-block:26px;display:flex;flex-wrap:wrap;gap:10px 40px;align-items:end;justify-content:space-between}
 #state{font-weight:700;max-width:44ch}#state.bad{background:#0e0e10;color:var(--gold);padding:10px 14px}
 header button{font:700 16px Montserrat,system-ui,sans-serif;min-width:148px;min-height:44px;padding:0 18px;border:0;background:#0e0e10;color:var(--gold);cursor:pointer}
-header button:hover{background:#2b2b30}header button:focus-visible,header a:focus-visible,#key:focus-visible{outline:3px solid #0e0e10;outline-offset:3px}header button:disabled{cursor:default;opacity:.75}
-#connect{flex-basis:100%;display:grid;gap:10px;max-width:62ch}#connect[hidden]{display:none}#connect div{display:flex;flex-wrap:wrap;gap:10px}
+header button:hover{background:#2b2b30}header button:focus-visible,header a:focus-visible,#key:focus-visible{outline:3px solid #0e0e10;outline-offset:3px}#connect{flex-basis:100%;display:grid;gap:10px;max-width:62ch}#connect[hidden]{display:none}#connect div{display:flex;flex-wrap:wrap;gap:10px}
 #key{font:inherit;flex:1 1 220px;min-height:44px;padding:0 12px;border:2px solid #0e0e10;background:#fff;color:#0e0e10}
 main{padding-block:32px 56px;display:grid;gap:44px}
 .top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
@@ -30,7 +29,7 @@ ol,ul{margin:0;padding:0;list-style:none}li{padding:10px 0;border-top:1px solid 
 li.next{color:var(--gold);font-weight:700}footer{color:var(--soft);font-size:14px}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<header><div><h1>RankRiot</h1><p id="state" role="status">Loading the latest numbers…</p><button id="refresh" type="button">Refresh</button>
+<header><div><h1>RankRiot</h1><p id="state" role="status">Loading the latest numbers…</p>
 <form id="connect" hidden><label for="key"><b id="why">To check YouTube from here, paste your YouTube key once.</b> It's saved only in this browser and sent only to Google.
 <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Find it under API keys, "Show key"</a>.</label>
 <div><input id="key" type="password" autocomplete="off" required><button>Save key</button></div></form></div></header>
@@ -42,7 +41,7 @@ li.next{color:var(--gold);font-weight:700}footer{color:var(--soft);font-size:14p
 <section><h2>What changed in the app</h2><ul id="changes"></ul></section></div>
 <div class="two"><section><h2>What viewers said</h2><ul id="comments"></ul></section>
 <section><h2>Last run</h2><ul id="said"></ul></section></div>
-<footer>Views are read by the timer about once an hour while it posts. This page looks for new numbers when you open it, every 5 minutes and when you press Refresh. Once you add a key, it asks YouTube for the views too.
+<footer>Views are read by the timer about once an hour while it posts. This page looks for new numbers when you open it and every 5 minutes. Once you add a key, it asks YouTube for the views too.
 <a href="https://github.com/mrcoolguymontclair/osho-content-lab/blob/main/channels/rankriot/LOG.md">Full log</a></footer>
 </main>
 <script>{
@@ -52,7 +51,7 @@ const KEY="youtube-key";let live=null; // {at, views} from YouTube since the tim
 const $=id=>document.getElementById(id), num=n=>Number(n||0).toLocaleString();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const hours=(a,b=Date.now())=>(b-new Date(a))/36e5;
-const ago=t=>{const h=hours(t);return h<1?Math.max(0,Math.round(h*60))+" min ago":h<48?Math.round(h)+"h ago":Math.round(h/24)+" days ago"};
+const ago=t=>{const h=hours(t);return h<1/60?"just now":h<1?Math.round(h*60)+" min ago":h<48?Math.round(h)+"h ago":Math.round(h/24)+" days ago"};
 const clock=t=>new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 const day=t=>new Date(t).toDateString()===new Date().toDateString()?"":new Date(t).toLocaleDateString([],{weekday:"short"})+" ";
 const byUtcDay=t=>new Date(t).toISOString().slice(0,10);
@@ -107,17 +106,15 @@ function draw(d){
   $("page").hidden=false;
 }
 let last=null;
-// GitHub's file link can be 5 minutes old. Its API is always current but allows 60 reads an hour, so only the button uses it
-async function read(fresh){
-  if(fresh)try{const r=await fetch(API,{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});if(r.ok)return await r.json()}
-    catch(e){console.warn("GitHub's API didn't answer, using the file link",e)}
-  const r=await fetch(URL_+"?t="+Math.floor(Date.now()/(fresh?1:3e5)));if(!r.ok)throw Error(r.status);return r.json();
+// GitHub's file link can be 5 minutes old. Its API is always current but allows 60 reads an hour, so the link is the fallback
+async function read(){
+  try{const r=await fetch(API,{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});if(r.ok)return await r.json()}
+  catch(e){console.warn("GitHub's API didn't answer, using the file link",e)}
+  const r=await fetch(URL_+"?t="+Date.now());if(!r.ok)throw Error(r.status);return r.json();
 }
-async function load(fresh){ // "New numbers", "Up to date" or "Didn't work"
-  try{const d=await read(fresh),before=last&&last.last_run;
-    if(!last||new Date(d.last_run)>=new Date(before))last=d;
-    draw(last);return last.last_run===before?"Up to date":"New numbers"}
-  catch(e){if(last)draw(last);$("state").textContent="Couldn't get new numbers from GitHub. "+(last?"These are from "+ago(last.last_run)+".":"Try again in a few minutes.");$("state").className="bad";return"Didn't work"}
+async function load(){
+  try{const d=await read();if(!last||new Date(d.last_run)>=new Date(last.last_run))last=d;draw(last)}
+  catch(e){if(last)draw(last);$("state").textContent="Couldn't get new numbers from GitHub. "+(last?"These are from "+ago(last.last_run)+".":"Try again in a few minutes.");$("state").className="bad"}
 }
 // Reads the views from YouTube itself, with a key kept in this browser. This page is public, so never put a key in it
 async function youtube(key){
@@ -130,17 +127,17 @@ async function youtube(key){
   }
   live={at:Date.now(),views};draw(last);
 }
-async function refresh(){
-  const b=$("refresh"),key=localStorage.getItem(KEY);b.disabled=true;b.textContent="Checking…";
-  let said=await load(true);
+let busy=false,checked=0;
+async function check(){ // YouTube too, if there's a key and someone is looking
+  if(busy||Date.now()-checked<6e4)return;
+  busy=true;checked=Date.now();
+  const key=localStorage.getItem(KEY);
+  await load();
   if(!key)$("connect").hidden=false;
-  else if(last)try{await youtube(key);said="Views updated";$("connect").hidden=true}
-    catch(e){said="Didn't work";$("why").textContent="YouTube didn't answer: "+e.message.replace(/<[^>]*>/g,"")+" Try again, or paste the key again.";$("connect").hidden=false}
-  b.textContent=said;setTimeout(()=>{b.textContent="Refresh";b.disabled=false},2000);
+  else if(last&&!document.hidden)try{await youtube(key);$("connect").hidden=true}
+    catch(e){$("why").textContent="YouTube didn't answer: "+e.message.replace(/<[^>]*>/g,"")+" It tries again every 5 minutes, or paste the key again.";$("connect").hidden=false}
+  busy=false;
 }
-$("refresh").onclick=refresh;
-$("connect").onsubmit=e=>{e.preventDefault();localStorage.setItem(KEY,$("key").value.trim());$("key").value="";refresh()};
-// Checks YouTube too if there's a key and someone is looking, but not again within a minute
-const auto=()=>$("refresh").disabled?0:localStorage.getItem(KEY)&&!document.hidden&&!(live&&Date.now()-live.at<6e4)?refresh():load();
-auto();setInterval(auto,3e5);document.addEventListener("visibilitychange",()=>{if(!document.hidden)auto()});
+$("connect").onsubmit=e=>{e.preventDefault();localStorage.setItem(KEY,$("key").value.trim());$("key").value="";checked=0;check()};
+check();setInterval(check,3e5);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
 }</script></body></html>
