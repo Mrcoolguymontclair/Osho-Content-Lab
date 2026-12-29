@@ -281,6 +281,12 @@
       "experiment": "",
       "change": "Stats wait until YouTube has finished counting, use its Pacific days, and every number it gives is kept in numbers",
       "why": "An independent review found that half-finished stats could be saved for good, one of 12 videos would have lost its first evening, only the newest 50 videos were watched, and hourly likes and comments were thrown away. Changed before any stats were read"
+    },
+    {
+      "on": "2026-12-29",
+      "experiment": "e004",
+      "change": "The picture check works on hand-written scripts that name their clips, and knows 'The Pelican' is a pelican",
+      "why": "Both joke rankings written this way failed: first a crash, then 6 false clip warnings that blocked approval. After the fix, 0 warnings on the same 2 videos"
     }
   ]
 }
