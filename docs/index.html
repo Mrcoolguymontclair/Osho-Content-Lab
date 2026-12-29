@@ -24,6 +24,17 @@ main{padding-block:32px 56px;display:grid;gap:44px}
 .vid b{font-size:20px}.bar{grid-column:2/4;height:10px;background:var(--panel)}.bar i{display:block;height:100%;background:var(--gold)}
 .vid svg{grid-column:2/4;width:100%;height:54px}
 .test{background:var(--panel);padding:18px;margin-bottom:14px}.test h3{margin:0 0 6px;font-size:17px;line-height:1.35}
+#since{font-weight:700;font-size:20px;line-height:1.35}
+.plot{display:flex;height:150px;border-bottom:1px solid var(--line);position:relative;margin-top:26px}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.plot>div{flex:1;display:flex;align-items:end;justify-content:center;position:relative;max-width:120px}.line>div{max-width:none}
+.plot i{display:block;width:min(24px,calc(100% - 2px));background:var(--gold);border-radius:4px 4px 0 0}.plot .part{opacity:.5}
+.plot span{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#0e0e10;font-size:14px;padding:3px 9px;white-space:nowrap;z-index:1}
+.plot>div:nth-child(-n+2) span{left:0;transform:none}.plot>div:nth-last-child(-n+2) span{left:auto;right:0;transform:none}
+.plot>div:hover span,.plot>div:focus span{display:block}.plot>div:focus{outline:2px solid var(--gold);outline-offset:-2px}
+.ends{display:flex;justify-content:space-between}.bars .ends{max-width:calc(120px*var(--n))}details{margin-top:8px}summary{cursor:pointer}td,th{text-align:left;padding:3px 24px 3px 0;font-weight:500}
+.side{margin:12px 0}.side p{display:flex;justify-content:space-between;gap:14px}.meter{display:grid;grid-template-columns:52px minmax(0,1fr) 42px;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.meter u{height:10px;background:var(--line);text-decoration:none}.meter u i{display:block;height:100%;background:var(--gold);border-radius:0 4px 4px 0}.meter b{color:var(--ink);text-align:right}
 .dots{display:flex;gap:4px;margin:12px 0}.dots i{flex:1;height:10px;background:var(--line)}.dots .on{background:var(--gold)}
 ol,ul{margin:0;padding:0;list-style:none}li{padding:10px 0;border-top:1px solid var(--line)}
 li.next{color:var(--gold);font-weight:700}footer{color:var(--soft);font-size:14px}
@@ -34,7 +45,9 @@ li.next{color:var(--gold);font-weight:700}footer{color:var(--soft);font-size:14p
 <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Find it under API keys, "Show key"</a>.</label>
 <div><input id="key" type="password" autocomplete="off" required><button>Save key</button></div></form></div></header>
 <main id="page" hidden>
+<p id="since" role="status" hidden></p>
 <section class="top" id="top"></section>
+<div class="two" id="growth"></div>
 <div class="two"><section><h2>Videos</h2><div id="videos"></div></section>
 <section><h2>Tests</h2><div id="tests"></div></section></div>
 <div class="two"><section><h2>Up next</h2><ol id="queue"></ol><h2 style="margin-top:48px">What to test next</h2><ul id="ideas"></ul></section>
@@ -74,6 +87,53 @@ function curve(p){ // views by age, once there are enough readings to show a sha
 }
 function subs(d){const n=Object.values(d.subscribers||{});if(!n.length)return"";
   const up=n.at(-1)-n[0];return` · ${num(n.at(-1))} subscribers${n.length>1?` (${up<0?"":"+"}${num(up)})`:""}`}
+// Views gained each UTC day, from the readings the timer keeps, and subscribers at the end of each day
+function viewsByDay(d){
+  const at=t=>new Date(t).toISOString().slice(0,10),reads=d.posts.map(p=>Object.entries(p.views||{}).map(([t,v])=>[at(t),v]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]));
+  if(live&&live.at>new Date(d.last_run))d.posts.forEach((p,i)=>{if(p.video_id in live.views)reads[i].push([at(live.at),live.views[p.video_id]])});
+  const first=reads.flat().map(q=>q[0]).sort()[0];if(!first)return[];
+  const total=day=>reads.reduce((s,q)=>s+(q.filter(x=>x[0]<=day).at(-1)?.[1]||0),0);
+  const rows=[];for(let t=Date.parse(first),before=0;t<=Date.now();t+=864e5){const k=at(t),n=total(k);rows.push([k,Math.max(0,n-before)]);before=n}
+  return rows.slice(-28);
+}
+const short=k=>new Date(k+"T12:00Z").toLocaleDateString([],{month:"short",day:"numeric",timeZone:"UTC"});
+function chart(title,rows,unit,line){
+  if(rows.length<2)return`<section><h2>${title}</h2><p class="soft">Starts once there are two days of numbers.</p></section>`;
+  const v=rows.map(q=>q[1]),top=Math.max(1,...v),low=line?Math.max(0,Math.min(...v)-Math.max(1,(top-Math.min(...v))*.25)):0;
+  const y=n=>(n-low)/(top-low)*100,today=byUtcDay(Date.now()),name=q=>short(q[0])+(q[0]===today&&!line?" so far":"");
+  const pts=rows.map((q,i)=>`${(i/(rows.length-1)*100).toFixed(2)},${(100-y(q[1])).toFixed(2)}`).join(" ");
+  return`<section><h2>${title}</h2><div class="${line?"":"bars"}" style="--n:${rows.length}"><div class="plot ${line?"line":""}" role="group" aria-label="${title}">${rows.map(q=>`<div tabindex="0" role="img" aria-label="${name(q)}: ${num(q[1])} ${unit}">${line?"":`<i class="${q[0]===today?"part":""}" style="height:${y(q[1])}%"></i>`}<span>${name(q)}: ${num(q[1])}</span></div>`).join("")}
+  ${line?`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#ffd60a" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts}"/></svg>`:""}</div>
+  <p class="soft ends"><span>${name(rows[0])}: ${num(v[0])}</span><span>${name(rows.at(-1))}: ${num(v.at(-1))}</span></p></div>
+  <details><summary class="soft">Show as a table</summary><table>${rows.map(q=>`<tr><th scope="row">${name(q)}</th><td>${num(q[1])}</td></tr>`).join("")}</table></details></section>`;
+}
+// The same middle values the app decides by, and like the app it skips videos too few people saw
+const MIN_VIEWS=50,middle=a=>{a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+function score(d,e){
+  const mine=d.posts.map(p=>[p.experiment===e.id?p.arm:(p.also||{})[e.id],p]).filter(q=>q[0]),done=mine.filter(q=>q[1].stats);
+  const sides=Object.entries(e.sides||{a:e.a,b:e.b});
+  const over=!e.to_post&&done.length===mine.length; // the status line has the verdict by then
+  const wait=mine.filter(q=>!q[1].stats).map(q=>Date.parse(q[1].at)).sort((a,b)=>a-b)[0]+5*864e5;
+  const note=!mine.length||over?"":done.length?`Too early to say: ${done.length} of ${mine.length+e.to_post} videos measured, and small gaps are often luck.`
+    :`Nobody is ahead yet. YouTube's first watch numbers are due ${wait>Date.now()?"around "+short(byUtcDay(wait)):"any time now"}.`;
+  return sides.map(([k,v])=>{
+    const s=done.filter(q=>q[0]===k).map(q=>q[1].stats).filter(x=>x.views>=MIN_VIEWS);
+    const row=(l,n)=>`<div class="meter">${l}<u><i style="width:${Math.min(100,n)}%"></i></u><b>${Math.round(n)}%</b></div>`;
+    return`<div class="side"><p><span>${esc(k.toUpperCase()+": "+v)}</span>${s.length?`<span class="soft">${s.length} video${s.length>1?"s":""}</span>`:""}</p>${s.length?row("Stay",middle(s.map(x=>x.engagedViews/x.views*100)))+row("Watch",middle(s.map(x=>x.averageViewPercentage||0))):""}</div>`}).join("")+(note?`<p class="soft">${note}</p>`:"");
+}
+// What changed since the last visit. A visit ends after half an hour away
+function since(d){
+  const count=Object.values(d.subscribers||{}).at(-1)||0,ids=d.posts.map(p=>p.video_id);
+  const total=d.posts.reduce((s,p)=>s+Math.max(p.views_now||0,live?.views[p.video_id]||0),0);
+  const kept=JSON.parse(localStorage.getItem("visits")||"{}"),here={at:Date.now(),views:total,subs:count,videos:ids.length};
+  if(kept.seen&&Date.now()-kept.seen.at>18e5)kept.since=kept.seen;
+  kept.seen=here;localStorage.setItem("visits",JSON.stringify(kept));
+  const b=kept.since;$("since").hidden=!b;if(!b)return;
+  const say=(n,one,many)=>n>0?[`${num(n)} ${n===1?one:many}`]:[];
+  const news=[...say(total-b.views,"new view","new views"),...say(here.videos-b.videos,"new video","new videos"),...say(count-b.subs,"new subscriber","new subscribers"),...say(b.subs-count,"fewer subscriber","fewer subscribers")];
+  const when=hours(b.at)<144?(day(b.at)||"")+clock(b.at):new Date(b.at).toLocaleDateString([],{month:"long",day:"numeric"});
+  $("since").textContent=(news.length>1?news.slice(0,-1).join(", ")+" and "+news.at(-1):news[0]||"Nothing new")+` since you last looked (${when})`;
+}
 function draw(d){
   if(live&&live.at>new Date(d.last_run))d={...d,posts:d.posts.map(p=>p.video_id in live.views?{...p,views_now:live.views[p.video_id]}:p)};
   const [bad,text]=state(d);$("state").textContent=text;$("state").className=bad?"bad":"";
@@ -86,6 +146,9 @@ function draw(d){
     [!d.next_post?"None":soon?day(d.next_post)+clock(d.next_post):"Any time","next post, your time. Up to an hour later"],
     [d.queue.length,`videos ready: ${tests} for tests, ${d.queue.length-tests} spare`]
   ].map(([n,l])=>`<div><p class="big">${esc(n)}</p><p class="soft">${esc(l)}</p></div>`).join("");
+  const open=[...document.querySelectorAll("#growth details")].map(x=>x.open);
+  $("growth").innerHTML=chart("New views each day",viewsByDay(d),"new views")+chart("Subscribers",Object.entries(d.subscribers||{}).sort().slice(-90),"subscribers",true);
+  document.querySelectorAll("#growth details").forEach((x,i)=>x.open=!!open[i]);
   const most=Math.max(1,...d.posts.map(p=>p.views_now||0));
   $("videos").innerHTML=d.posts.slice().reverse().slice(0,12).map(p=>{
     const s=p.stats,id=encodeURIComponent(p.video_id);
@@ -95,7 +158,7 @@ function draw(d){
     <b>${p.views_now==null?"–":num(p.views_now)}</b>${curve(p)||`<div class="bar"><i style="width:${(p.views_now||0)/most*100}%"></i></div>`}</div>`}).join("")||"<p>Nothing posted yet.</p>";
   document.querySelectorAll(".vid img").forEach(i=>i.onerror=()=>{const n=document.createElement("span");n.className="no";i.replaceWith(n)});
   $("tests").innerHTML=d.experiments.slice().reverse().sort((a,b)=>(b.posted>0&&b.to_post>0)-(a.posted>0&&a.to_post>0)).map(e=>`<div class="test"><h3>${esc(e.question)}</h3>
-    <p class="soft">${Object.entries(e.sides||{a:e.a,b:e.b}).map(([k,v])=>esc(k.toUpperCase()+": "+v)).join("<br>")}${e.goal?`<br>Goal: ${esc(e.goal)}`:""}</p>
+    ${score(d,e)}${e.goal?`<p class="soft">Goal: ${esc(e.goal)}</p>`:""}
     <div class="dots" aria-hidden="true">${Array.from({length:e.posted+e.to_post},(_,i)=>`<i class="${i<e.posted?"on":""}"></i>`).join("")}</div>
     <p><b>${esc(e.status)}</b></p>${e.learned?`<p>${esc(e.learned)}</p>`:e.prediction?`<p class="soft">My guess: ${esc(e.prediction)}</p>`:""}</div>`).join("");
   $("queue").innerHTML=d.queue.slice(0,8).map((q,i)=>`<li class="${i?"":"next"}">${esc(q.title)}</li>`).join("")+(d.queue.length>8?`<li class="soft">and ${d.queue.length-8} more</li>`:"");
@@ -136,6 +199,7 @@ async function check(){ // YouTube too, if there's a key and someone is looking
   if(!key)$("connect").hidden=false;
   else if(last&&!document.hidden)try{await youtube(key);$("connect").hidden=true}
     catch(e){$("why").textContent="YouTube didn't answer: "+e.message.replace(/<[^>]*>/g,"")+" It tries again every 5 minutes, or paste the key again.";$("connect").hidden=false}
+  if(last&&!document.hidden)since(last);
   busy=false;
 }
 $("connect").onsubmit=e=>{e.preventDefault();localStorage.setItem(KEY,$("key").value.trim());$("key").value="";checked=0;check()};
