@@ -9,14 +9,14 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Posted | 15 |
 | Views so far | 13636 |
 | Subscribers | 15 |
-| Waiting to post | 48 |
+| Waiting to post | 58 |
 | In reserve | 12 |
-| Videos reviewed | 135 |
-| Approved | 114 |
+| Videos reviewed | 145 |
+| Approved | 124 |
 | Approved without edits | 0 |
 | Rejected | 21 |
-| Rejected after passing every check | 5 of 51 (counted from 2026-12-26) |
-| Work per posted video | 14 minutes (192 minutes, 14 videos) |
+| Rejected after passing every check | 5 of 61 (counted from 2026-12-26) |
+| Work per posted video | 15 minutes (212 minutes, 14 videos) |
 | Median render time | 56s |
 
 ## Experiments
@@ -61,15 +61,16 @@ Every edited or rejected video, by its main fault.
 | Fault | Videos |
 |---|---|
 | not recorded | 84 |
-| joke | 22 |
+| joke | 23 |
+| other | 21 |
 | ending | 12 |
-| other | 12 |
 | clip | 5 |
 
 ## Work sessions
 
 | When (UTC) | Minutes | Done |
 |---|---|---|
+| 2026-12-29 19:40 | 20 | Made and queued 10 format-test videos, two of each kind (25 of 40 now). Fixed a crash and false warnings in the picture check. The fact checker caught a wrong size for the smallest bone. |
 | 2026-12-29 08:31 | 25 | Independent review of the data system, then fixed it: finished stats only, Pacific days, every video read, all numbers kept |
 | 2026-12-28 19:48 | 26 | Made 10 videos for the format round (15 of 40 now), fixed how quiz facts are checked, pointed 4 covers at a clearer animal |
 | 2026-12-28 11:21 | 30 | Put kinds of video before details: built three new kinds and rounds, let checked countdowns into the queue, and queued the first 5 of 40 videos |
@@ -84,6 +85,7 @@ Every edited or rejected video, by its main fault.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-29 | e004 | The picture check works on hand-written scripts that name their clips, and knows 'The Pelican' is a pelican | Both joke rankings written this way failed: first a crash, then 6 false clip warnings that blocked approval. After the fix, 0 warnings on the same 2 videos |
 | 2026-12-29 |  | Stats wait until YouTube has finished counting, use its Pacific days, and every number it gives is kept in numbers | An independent review found that half-finished stats could be saved for good, one of 12 videos would have lost its first evening, only the newest 50 videos were watched, and hourly likes and comments were thrown away. Changed before any stats were read |
 | 2026-12-28 | e004 | The fact checker now splits a quiz question into real claims, joining the question to its right answer | It asked the model to label claims 'hook or rank', which a quiz doesn't have, so they were thrown away: 0 of 3 proven before, 7 of 7 after on the food quiz. It also caught a false one: no edible honey was found in Egyptian tombs |
 | 2026-12-28 | e004 | Added three kinds of video (mock documentary, timed quiz, captions with no voice), let fact-checked countdowns into the queue, and added rounds that compare several kinds at once | The first test compares two alike formats and the next two were about details. The owner asked why formats weren't tested first. That was a fair catch: no idea on the list was a new kind of video |
@@ -136,6 +138,16 @@ Every edited or rejected video, by its main fault.
 
 | Date | Video | Format | Length | Verdict | Edited | Fault | Notes |
 |---|---|---|---|---|---|---|---|
+| 2026-12-29 | 3-color-questions-that-sound-fake | quiz | 27s | approved | yes | other | Polar bear clip had the bear behind the answers, swapped. Vouched: NASA on blue Mars sunsets and dust; Wikipedia's Carrot on 10th century purple roots and 11th to 12th century yellow ones |
+| 2026-12-29 | 3-body-questions-you-should-know | quiz | 25s | approved | yes | other | Fact check caught 'the size of a grain of rice' for a 3 mm bone; line rewritten. Vouched for skin as the largest organ: Cleveland Clinic and National Geographic both say so |
+| 2026-12-29 | if-your-waiter-was-an-animal | joke_ranking | 17s | approved | yes | other | First parrot clip cut its head out of frame, swapped for one that shows it |
+| 2026-12-29 | animals-at-your-job-interview | joke_ranking | 17s | approved | yes | joke | Written by hand to fill the format test; the app's own writer was not asked |
+| 2026-12-29 | first-day-back-at-work | captions | 12s | approved | yes | other | Written by hand: the app has no writer for this kind yet |
+| 2026-12-29 | my-group-project | captions | 15s | approved | yes | other | Written by hand: the app has no writer for this kind yet |
+| 2026-12-29 | the-shopper-on-a-sunday | documentary | 21s | approved | yes | other | Said the cart was full when the clip shows two snacks in it; line rewritten to match |
+| 2026-12-29 | the-traveler-at-the-airport | documentary | 23s | approved | yes | other | Written by hand: the app has no writer for this kind yet. No faces in any clip |
+| 2026-12-29 | 3-things-invented-by-accident | ranking | 24s | approved | yes | other | Written by hand: the app has no writer for this kind yet. All 5 facts proven |
+| 2026-12-29 | 3-animal-bodies-that-make-no-sense | ranking | 24s | approved | yes | other | Written by hand: the app has no writer for this kind yet. Vouched for the giraffe's seven neck bones: Wikipedia's Giraffe article says its neck has seven vertebrae like most mammals |
 | 2026-12-28 | 3-foods-with-a-strange-past | ranking | 26s | approved | yes | other | written by hand to start the round on time. Vouched: the 1511 Mecca coffee ban under Khair Beg is in standard coffee histories; Wikipedia's Cocoa bean article has beans as currency in Mesoamerica before the Spanish |
 | 2026-12-28 | 3-geography-questions-all-traps | quiz | 27s | approved | yes | other | written by hand: the app can make this format but not write it yet. Vouched: Wikipedia's Nubian pyramids article counts about 255, more than double Egypt's; Antarctica is the largest desert by area at about 14 million square km |
 | 2026-12-28 | 3-strangest-ways-animals-sleep | ranking | 24s | approved | yes | other | written by hand to start the round on time. Vouched: sea otters resting on their backs wrapped in kelp is well documented, the checker's article only covers pups; the hook is an opinion |

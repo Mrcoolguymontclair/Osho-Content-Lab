@@ -3,13 +3,11 @@
  "status": "running",
  "problem": "",
  "last_error": "",
- "last_run": "2026-12-29T19:43:42+00:00",
+ "last_run": "2026-12-29T19:45:06+00:00",
  "said": [
   "Connected to RankRiot",
-  "Measured 0 videos",
+  "Stats work: an old video has 969 views, 224 past the first seconds, 32% watched. Deep readings on an old video: days 357 rows, minutes 357 rows, leaving 100 rows, sources 7 rows, countries 5 rows, subscribed 2 rows",
   "Took 0 deep readings",
-  "Posted I Buried Nine Hundred Nuts: https://youtube.com/shorts/Z3ZBej97sLU",
-  "Set the cover of I Buried Nine Hundred Nuts",
   "Read 1 comments on recent videos"
  ],
  "first_hour": 13,
@@ -19,7 +17,7 @@
   "2026-12-29": 15
  },
  "posts_a_day": 4,
- "next_post": "2026-12-29T22:28+00:00",
+ "next_post": "2026-12-29T22:30+00:00",
  "posts": [
   {
    "id": "e001-01-1-a",
@@ -1081,6 +1079,56 @@
    "arm": "b"
   },
   {
+   "title": "3 Body Questions You Should Know",
+   "experiment": "e004",
+   "arm": "d"
+  },
+  {
+   "title": "My Group Project",
+   "experiment": "e004",
+   "arm": "e"
+  },
+  {
+   "title": "Animals At Your Job Interview",
+   "experiment": "e004",
+   "arm": "a"
+  },
+  {
+   "title": "3 Animal Bodies That Make No Sense",
+   "experiment": "e004",
+   "arm": "b"
+  },
+  {
+   "title": "The Traveler, At The Airport",
+   "experiment": "e004",
+   "arm": "c"
+  },
+  {
+   "title": "First Day Back At Work",
+   "experiment": "e004",
+   "arm": "e"
+  },
+  {
+   "title": "If Your Waiter Was An Animal",
+   "experiment": "e004",
+   "arm": "a"
+  },
+  {
+   "title": "3 Things Invented By Accident",
+   "experiment": "e004",
+   "arm": "b"
+  },
+  {
+   "title": "The Shopper, On A Sunday",
+   "experiment": "e004",
+   "arm": "c"
+  },
+  {
+   "title": "3 Color Questions That Sound Fake",
+   "experiment": "e004",
+   "arm": "d"
+  },
+  {
    "title": "I Am On Lookout Duty",
    "experiment": "",
    "arm": ""
@@ -1360,6 +1408,12 @@
  "changes": [
   {
    "on": "2026-12-29",
+   "experiment": "e004",
+   "change": "The picture check works on hand-written scripts that name their clips, and knows 'The Pelican' is a pelican",
+   "why": "Both joke rankings written this way failed: first a crash, then 6 false clip warnings that blocked approval. After the fix, 0 warnings on the same 2 videos"
+  },
+  {
+   "on": "2026-12-29",
    "experiment": "",
    "change": "Stats wait until YouTube has finished counting, use its Pacific days, and every number it gives is kept in numbers",
    "why": "An independent review found that half-finished stats could be saved for good, one of 12 videos would have lost its first evening, only the newest 50 videos were watched, and hourly likes and comments were thrown away. Changed before any stats were read"
@@ -1387,12 +1441,6 @@
    "experiment": "",
    "change": "The joke judge sees rejected lines and grades twice",
    "why": "On 119 fresh jokes marked blind it put the better one first 61% of the time, 51% before; 50% is guessing. Its final three picks were no better than chance yet, so jokes still need a person"
-  },
-  {
-   "on": "2026-12-27",
-   "experiment": "e002",
-   "change": "Test 2 has all 24 videos",
-   "why": "6 more a side, 3 of them re-rendered because an animal was hard to see. Both tests now hold 41 unposted videos, about 10 days at 4 a day; the reserve is 12 of 28"
   }
  ]
 }
