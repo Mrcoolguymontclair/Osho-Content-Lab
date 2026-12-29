@@ -3,13 +3,11 @@
  "status": "running",
  "problem": "",
  "last_error": "",
- "last_run": "2026-12-29T13:42:31+00:00",
+ "last_run": "2026-12-29T13:59:00+00:00",
  "said": [
   "Connected to RankRiot",
   "Measured 0 videos",
   "Took 0 deep readings",
-  "Posted Worst Parking Jobs, Ranked: https://youtube.com/shorts/BCwLS8X5xFU",
-  "Set the cover of Worst Parking Jobs, Ranked",
   "Read 0 comments on recent videos"
  ],
  "first_hour": 13,
@@ -19,9 +17,10 @@
   "2026-12-29": 15
  },
  "posts_a_day": 4,
- "next_post": "2026-12-29T16:27+00:00",
+ "next_post": "2026-12-29T16:29+00:00",
  "posts": [
   {
+   "id": "e001-01-1-a",
    "title": "Animals You Don't Want On Your Flight",
    "video_id": "0XIdXNvcHlE",
    "experiment": "e001",
@@ -29,6 +28,8 @@
    "also": null,
    "at": "2026-12-25T19:52:19+00:00",
    "views_now": 1047,
+   "likes_now": 4,
+   "comments_now": 0,
    "views": {
     "2026-12-26T20:38+00:00": 807,
     "2026-12-26T20:51+00:00": 807,
@@ -64,9 +65,13 @@
     "2026-12-28T19:36+00:00": 1047,
     "2026-12-29T08:30+00:00": 1047
    },
-   "stats": null
+   "stats": null,
+   "seconds": 18.57,
+   "end": null,
+   "deep": false
   },
   {
+   "id": "e001-01-2-b",
    "title": "The Goose Who Bought A Lake",
    "video_id": "uKPEENjyCIU",
    "experiment": "e001",
@@ -74,6 +79,8 @@
    "also": null,
    "at": "2026-12-26T16:25:21+00:00",
    "views_now": 408,
+   "likes_now": 10,
+   "comments_now": 0,
    "views": {
     "2026-12-26T20:38+00:00": 188,
     "2026-12-26T20:51+00:00": 188,
@@ -120,11 +127,16 @@
     "2026-12-29T10:40+00:00": 408,
     "2026-12-29T11:40+00:00": 408,
     "2026-12-29T12:40+00:00": 408,
-    "2026-12-29T13:41+00:00": 408
+    "2026-12-29T13:41+00:00": 408,
+    "2026-12-29T13:58+00:00": 408
    },
-   "stats": null
+   "stats": null,
+   "seconds": 19.03,
+   "end": null,
+   "deep": false
   },
   {
+   "id": "e001-02-1-b",
    "title": "My Tenant Has Never Paid Rent",
    "video_id": "TSI8t5i8qsI",
    "experiment": "e001",
@@ -132,6 +144,8 @@
    "also": null,
    "at": "2026-12-26T19:25:00+00:00",
    "views_now": 1250,
+   "likes_now": 26,
+   "comments_now": 0,
    "views": {
     "2026-12-26T20:38+00:00": 224,
     "2026-12-26T20:51+00:00": 257,
@@ -178,11 +192,16 @@
     "2026-12-29T10:40+00:00": 1249,
     "2026-12-29T11:40+00:00": 1250,
     "2026-12-29T12:40+00:00": 1250,
-    "2026-12-29T13:41+00:00": 1250
+    "2026-12-29T13:41+00:00": 1250,
+    "2026-12-29T13:58+00:00": 1250
    },
-   "stats": null
+   "stats": null,
+   "seconds": 19.43,
+   "end": null,
+   "deep": false
   },
   {
+   "id": "e001-02-2-a",
    "title": "Worst Getaway Drivers, Ranked",
    "video_id": "Ue4oWBvipT4",
    "experiment": "e001",
@@ -190,6 +209,8 @@
    "also": null,
    "at": "2026-12-26T22:21:45+00:00",
    "views_now": 919,
+   "likes_now": 12,
+   "comments_now": 0,
    "views": {
     "2026-12-26T22:26+00:00": 1,
     "2026-12-26T23:26+00:00": 249,
@@ -232,18 +253,25 @@
     "2026-12-29T10:40+00:00": 919,
     "2026-12-29T11:40+00:00": 919,
     "2026-12-29T12:40+00:00": 919,
-    "2026-12-29T13:41+00:00": 919
+    "2026-12-29T13:41+00:00": 919,
+    "2026-12-29T13:58+00:00": 919
    },
-   "stats": null
+   "stats": null,
+   "seconds": 18.33,
+   "end": null,
+   "deep": false
   },
   {
+   "id": "e001-03-1-a",
    "title": "Never Invite These Animals To A Wedding",
    "video_id": "CxgNxIyy-NE",
    "experiment": "e001",
    "arm": "a",
    "also": null,
    "at": "2026-12-27T13:22:03+00:00",
-   "views_now": 1222,
+   "views_now": 1220,
+   "likes_now": 17,
+   "comments_now": 0,
    "views": {
     "2026-12-27T13:30+00:00": 0,
     "2026-12-27T14:30+00:00": 206,
@@ -281,18 +309,25 @@
     "2026-12-29T10:40+00:00": 1131,
     "2026-12-29T11:40+00:00": 1222,
     "2026-12-29T12:40+00:00": 1222,
-    "2026-12-29T13:41+00:00": 1222
+    "2026-12-29T13:41+00:00": 1222,
+    "2026-12-29T13:58+00:00": 1220
    },
-   "stats": null
+   "stats": null,
+   "seconds": 18.6,
+   "end": null,
+   "deep": false
   },
   {
+   "id": "e001-03-2-b",
    "title": "They Call Me Stubborn",
    "video_id": "B1XSWrA0Z10",
    "experiment": "e001",
    "arm": "b",
    "also": null,
    "at": "2026-12-27T16:31:27+00:00",
-   "views_now": 953,
+   "views_now": 973,
+   "likes_now": 15,
+   "comments_now": 0,
    "views": {
     "2026-12-27T17:30+00:00": 234,
     "2026-12-27T18:28+00:00": 272,
@@ -326,11 +361,16 @@
     "2026-12-29T10:40+00:00": 934,
     "2026-12-29T11:40+00:00": 948,
     "2026-12-29T12:40+00:00": 953,
-    "2026-12-29T13:41+00:00": 953
+    "2026-12-29T13:41+00:00": 953,
+    "2026-12-29T13:58+00:00": 973
    },
-   "stats": null
+   "stats": null,
+   "seconds": 19.5,
+   "end": null,
+   "deep": false
   },
   {
+   "id": "e001-04-1-b",
    "title": "Somebody Wore The Same Suit",
    "video_id": "brBmla3Ixrg",
    "experiment": "e001",
@@ -338,6 +378,8 @@
    "also": null,
    "at": "2026-12-27T19:31:56+00:00",
    "views_now": 354,
+   "likes_now": 5,
+   "comments_now": 0,
    "views": {
     "2026-12-27T20:31+00:00": 203,
     "2026-12-27T21:31+00:00": 203,
@@ -366,18 +408,25 @@
     "2026-12-29T10:40+00:00": 354,
     "2026-12-29T11:40+00:00": 357,
     "2026-12-29T12:40+00:00": 354,
-    "2026-12-29T13:41+00:00": 354
+    "2026-12-29T13:41+00:00": 354,
+    "2026-12-29T13:58+00:00": 354
    },
-   "stats": null
+   "stats": null,
+   "seconds": 19.07,
+   "end": null,
+   "deep": false
   },
   {
+   "id": "e001-04-2-a",
    "title": "I Hired A Goat As My Lawyer",
    "video_id": "jxBSPEiq1HQ",
    "experiment": "e001",
    "arm": "a",
    "also": null,
    "at": "2026-12-27T22:32:28+00:00",
-   "views_now": 1111,
+   "views_now": 1186,
+   "likes_now": 13,
+   "comments_now": 0,
    "views": {
     "2026-12-27T22:52+00:00": 113,
     "2026-12-27T23:32+00:00": 271,
@@ -403,18 +452,25 @@
     "2026-12-29T10:40+00:00": 1135,
     "2026-12-29T11:40+00:00": 1185,
     "2026-12-29T12:40+00:00": 1111,
-    "2026-12-29T13:41+00:00": 1111
+    "2026-12-29T13:41+00:00": 1111,
+    "2026-12-29T13:58+00:00": 1186
    },
-   "stats": null
+   "stats": null,
+   "seconds": 18.23,
+   "end": null,
+   "deep": false
   },
   {
+   "id": "e001-05-1-a",
    "title": "Living With Animals, Ranked",
    "video_id": "1cm8IAe3p3s",
    "experiment": "e001",
    "arm": "a",
    "also": null,
    "at": "2026-12-28T02:58:01+00:00",
-   "views_now": 1096,
+   "views_now": 1097,
+   "likes_now": 8,
+   "comments_now": 0,
    "views": {
     "2026-12-28T13:21+00:00": 784,
     "2026-12-28T13:35+00:00": 784,
@@ -437,11 +493,16 @@
     "2026-12-29T10:40+00:00": 848,
     "2026-12-29T11:40+00:00": 992,
     "2026-12-29T12:40+00:00": 1096,
-    "2026-12-29T13:41+00:00": 1096
+    "2026-12-29T13:41+00:00": 1096,
+    "2026-12-29T13:58+00:00": 1097
    },
-   "stats": null
+   "stats": null,
+   "seconds": 18.87,
+   "end": null,
+   "deep": false
   },
   {
+   "id": "e001-05-2-b",
    "title": "He Asked Me For A Ride",
    "video_id": "B2wT_Tnw7ng",
    "experiment": "e001",
@@ -449,6 +510,8 @@
    "also": {},
    "at": "2026-12-28T13:21:59+00:00",
    "views_now": 668,
+   "likes_now": 5,
+   "comments_now": 0,
    "views": {
     "2026-12-28T13:35+00:00": 92,
     "2026-12-28T14:35+00:00": 222,
@@ -470,18 +533,25 @@
     "2026-12-29T10:40+00:00": 662,
     "2026-12-29T11:40+00:00": 668,
     "2026-12-29T12:40+00:00": 668,
-    "2026-12-29T13:41+00:00": 668
+    "2026-12-29T13:41+00:00": 668,
+    "2026-12-29T13:58+00:00": 668
    },
-   "stats": null
+   "stats": null,
+   "seconds": 19.4,
+   "end": null,
+   "deep": false
   },
   {
+   "id": "e001-06-1-b",
    "title": "My Neighbor Is A Woodpecker",
    "video_id": "yuFVxH9N5XA",
    "experiment": "e001",
    "arm": "b",
    "also": {},
    "at": "2026-12-28T16:36:30+00:00",
-   "views_now": 625,
+   "views_now": 638,
+   "likes_now": 20,
+   "comments_now": 0,
    "views": {
     "2026-12-28T17:35+00:00": 228,
     "2026-12-28T18:36+00:00": 257,
@@ -499,18 +569,25 @@
     "2026-12-29T10:40+00:00": 584,
     "2026-12-29T11:40+00:00": 584,
     "2026-12-29T12:40+00:00": 620,
-    "2026-12-29T13:41+00:00": 625
+    "2026-12-29T13:41+00:00": 625,
+    "2026-12-29T13:58+00:00": 638
    },
-   "stats": null
+   "stats": null,
+   "seconds": 20.2,
+   "end": null,
+   "deep": false
   },
   {
+   "id": "e001-06-2-a",
    "title": "If Your Boss Was An Animal",
    "video_id": "6L7QPfSm7o0",
    "experiment": "e001",
    "arm": "a",
    "also": {},
    "at": "2026-12-28T19:37:15+00:00",
-   "views_now": 1610,
+   "views_now": 1624,
+   "likes_now": 22,
+   "comments_now": 0,
    "views": {
     "2026-12-28T20:37+00:00": 404,
     "2026-12-28T21:37+00:00": 850,
@@ -525,22 +602,256 @@
     "2026-12-29T10:40+00:00": 1596,
     "2026-12-29T11:40+00:00": 1619,
     "2026-12-29T12:40+00:00": 1610,
-    "2026-12-29T13:41+00:00": 1610
+    "2026-12-29T13:41+00:00": 1610,
+    "2026-12-29T13:58+00:00": 1624
    },
-   "stats": null
+   "stats": null,
+   "seconds": 17.03,
+   "end": null,
+   "deep": false
   },
   {
+   "id": "e001-07-1-a",
    "title": "Worst Parking Jobs, Ranked",
    "video_id": "BCwLS8X5xFU",
    "experiment": "e001",
    "arm": "a",
    "also": {},
    "at": "2026-12-29T13:41:56+00:00",
-   "views_now": null,
-   "views": null,
-   "stats": null
+   "views_now": 91,
+   "likes_now": 1,
+   "comments_now": 0,
+   "views": {
+    "2026-12-29T13:58+00:00": 91
+   },
+   "stats": null,
+   "seconds": 17.07,
+   "end": null,
+   "deep": false
   }
  ],
+ "leaving": {
+  "videos": 0,
+  "curve": []
+ },
+ "who": {
+  "read": "2026-12-29T08:30+00:00",
+  "from": "2026-09-28",
+  "to": "2026-12-26",
+  "ages": [
+   {
+    "ageGroup": "age13-17",
+    "gender": "female",
+    "viewerPercentage": 6.1
+   },
+   {
+    "ageGroup": "age13-17",
+    "gender": "male",
+    "viewerPercentage": 11.2
+   },
+   {
+    "ageGroup": "age18-24",
+    "gender": "female",
+    "viewerPercentage": 2.8
+   },
+   {
+    "ageGroup": "age18-24",
+    "gender": "male",
+    "viewerPercentage": 4
+   },
+   {
+    "ageGroup": "age25-34",
+    "gender": "female",
+    "viewerPercentage": 8.4
+   },
+   {
+    "ageGroup": "age25-34",
+    "gender": "male",
+    "viewerPercentage": 14.4
+   },
+   {
+    "ageGroup": "age35-44",
+    "gender": "female",
+    "viewerPercentage": 8.8
+   },
+   {
+    "ageGroup": "age35-44",
+    "gender": "male",
+    "viewerPercentage": 13.5
+   },
+   {
+    "ageGroup": "age45-54",
+    "gender": "female",
+    "viewerPercentage": 5.4
+   },
+   {
+    "ageGroup": "age45-54",
+    "gender": "male",
+    "viewerPercentage": 7.5
+   },
+   {
+    "ageGroup": "age55-64",
+    "gender": "female",
+    "viewerPercentage": 2
+   },
+   {
+    "ageGroup": "age55-64",
+    "gender": "male",
+    "viewerPercentage": 4.7
+   },
+   {
+    "ageGroup": "age65-",
+    "gender": "female",
+    "viewerPercentage": 6.1
+   },
+   {
+    "ageGroup": "age65-",
+    "gender": "male",
+    "viewerPercentage": 5
+   }
+  ],
+  "devices": [
+   {
+    "deviceType": "DESKTOP",
+    "views": 169,
+    "estimatedMinutesWatched": 20
+   },
+   {
+    "deviceType": "TV",
+    "views": 375,
+    "estimatedMinutesWatched": 67
+   },
+   {
+    "deviceType": "MOBILE",
+    "views": 2096,
+    "estimatedMinutesWatched": 211
+   },
+   {
+    "deviceType": "TABLET",
+    "views": 439,
+    "estimatedMinutesWatched": 45
+   }
+  ],
+  "countries": [
+   {
+    "country": "AU",
+    "views": 32,
+    "estimatedMinutesWatched": 4
+   },
+   {
+    "country": "BD",
+    "views": 0,
+    "estimatedMinutesWatched": 0
+   },
+   {
+    "country": "CA",
+    "views": 26,
+    "estimatedMinutesWatched": 3
+   },
+   {
+    "country": "DE",
+    "views": 33,
+    "estimatedMinutesWatched": 2
+   },
+   {
+    "country": "GB",
+    "views": 84,
+    "estimatedMinutesWatched": 11
+   },
+   {
+    "country": "ID",
+    "views": 70,
+    "estimatedMinutesWatched": 2
+   },
+   {
+    "country": "IN",
+    "views": 50,
+    "estimatedMinutesWatched": 5
+   },
+   {
+    "country": "MM",
+    "views": 0,
+    "estimatedMinutesWatched": 0
+   },
+   {
+    "country": "MX",
+    "views": 0,
+    "estimatedMinutesWatched": 0
+   },
+   {
+    "country": "MY",
+    "views": 0,
+    "estimatedMinutesWatched": 0
+   },
+   {
+    "country": "NL",
+    "views": 24,
+    "estimatedMinutesWatched": 2
+   },
+   {
+    "country": "PH",
+    "views": 46,
+    "estimatedMinutesWatched": 4
+   },
+   {
+    "country": "RO",
+    "views": 38,
+    "estimatedMinutesWatched": 4
+   },
+   {
+    "country": "SE",
+    "views": 21,
+    "estimatedMinutesWatched": 3
+   },
+   {
+    "country": "US",
+    "views": 1959,
+    "estimatedMinutesWatched": 236
+   },
+   {
+    "country": "ZA",
+    "views": 28,
+    "estimatedMinutesWatched": 2
+   }
+  ],
+  "sources": [
+   {
+    "insightTrafficSourceType": "NO_LINK_OTHER",
+    "views": 0,
+    "estimatedMinutesWatched": 0
+   },
+   {
+    "insightTrafficSourceType": "YT_CHANNEL",
+    "views": 13,
+    "estimatedMinutesWatched": 2
+   },
+   {
+    "insightTrafficSourceType": "YT_SEARCH",
+    "views": 76,
+    "estimatedMinutesWatched": 6
+   },
+   {
+    "insightTrafficSourceType": "YT_OTHER_PAGE",
+    "views": 39,
+    "estimatedMinutesWatched": 5
+   },
+   {
+    "insightTrafficSourceType": "EXT_URL",
+    "views": 2,
+    "estimatedMinutesWatched": 0
+   },
+   {
+    "insightTrafficSourceType": "SHORTS",
+    "views": 2933,
+    "estimatedMinutesWatched": 330
+   },
+   {
+    "insightTrafficSourceType": "SOUND_PAGE",
+    "views": 19,
+    "estimatedMinutesWatched": 0
+   }
+  ]
+ },
  "queue": [
   {
    "title": "I Only Repeat What I Hear",
