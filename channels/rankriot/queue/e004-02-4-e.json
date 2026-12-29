@@ -6,6 +6,7 @@
   "experiment": "e004",
   "arm": "e",
   "follows": "",
+  "review": "20261228-192914-every-monday-meeting",
   "script": {
     "title": "Every Monday Meeting",
     "hook": "",

@@ -1,9 +1,9 @@
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
-from studio import autopilot, config, listen, pages, publish
+from studio import autopilot, config, listen, numbers, pages, publish
 from studio.config import StudioError
 from studio.script import parse_script
 
@@ -26,6 +26,16 @@ class Google:
         self.branding, self.banner_status = [], 200
         self.covers, self.cover_status = [], 200
         self.comments, self.comment_status = [], 200
+        self.asked, self.ready, self.jobs = [], None, []
+
+    def reach(self, method, url, sent):
+        if method == "POST":
+            self.jobs.append({"id": "j", **sent["json"]})
+            return Reply(200, {})
+        if url.endswith("/reports"):
+            return Reply(200, {"reports": [{"id": "r1", "startTime": "2027-01-04T08:00:00Z",
+                                            "createTime": "2027-01-06T08:00:00Z", "downloadUrl": "https://file"}]})
+        return Reply(200, {"jobs": self.jobs})
 
     def request(self, method, url, timeout, params=None, **sent):
         if url == autopilot.BANNER_URL:
@@ -49,14 +59,27 @@ class Google:
                 "authorDisplayName": "@someone", "authorChannelId": {"value": who}}}}}
                 for text, likes, who in self.comments], "error": {"message": "no permission"}})
         if url == autopilot.PLAYLIST_URL:
-            return Reply(200, {"items": [{"snippet": {"title": t, "resourceId": {"videoId": v}}}
+            return Reply(200, {"items": [{"snippet": {"title": t, "publishedAt": "2027-01-04T10:00:00Z", "resourceId": {"videoId": v}}}
                                          for v, t in self.titles.items()]})
         if url == autopilot.VIDEOS_URL:
             return Reply(200, {"items": [{"id": v, **self.videos[v]} for v in params["id"].split(",")
                                          if v in self.videos]})
-        assert url == autopilot.REPORTS_URL
-        row = self.stats.get(params["filters"].split("==")[1])
+        if url.startswith(numbers.JOBS_URL):
+            return self.reach(method, url, sent)
+        if url == "https://file":
+            return Reply(200, "date,video_id\n20270104,v\n")
+        assert url == numbers.REPORTS_URL
         names = params["metrics"].split(",")
+        self.asked.append(params)
+        if "dimensions" in params:
+            first, last = (date.fromisoformat(params[k]) for k in ("startDate", "endDate"))
+            days = [first + timedelta(days=n) for n in range((last - first).days + 1)]
+            labels = ([d.isoformat() for d in days if self.ready and d <= self.ready]
+                      if params["dimensions"] == "day" else ["x"])
+            return Reply(200, {"columnHeaders": [{"name": n} for n in [params["dimensions"], *names]],
+                               "rows": [[label, *[1] * len(names)] for label in labels]})
+        row = self.stats.get(params["filters"].split("==")[1])
+        names = [n for n in names if not row or n in row]
         return Reply(200, {"columnHeaders": [{"name": n} for n in names],
                            "rows": [[row[n] for n in names]] if row else []})
 
@@ -147,6 +170,8 @@ def test_a_video_already_up_is_recorded_not_reposted(channel, posting):
     google.titles = {"old": "reserve-001"}
     autopilot.post_next(channel, google, voice=1, footage=1)
     assert posting == [] and channel.log["posted"][0]["video_id"] == "old"
+    post = channel.log["posted"][0]  # when it really went up, and not this run's version of the app
+    assert post["at"] == "2027-01-04T10:00:00+00:00" and post["app"] == {} and post["made"] == {"recovered": True}
 
 
 def test_posting_slows_down_when_no_session_comes(channel, clock):
@@ -184,16 +209,117 @@ def test_a_takedown_stops_posting_until_someone_resumes(channel, clock):
     assert not autopilot.posts_allowed(channel, clock["now"])
 
 
-def test_late_stats_are_asked_for_again_not_saved_as_zero(channel, clock):
+def test_stats_are_saved_only_once_youtube_has_finished_counting(channel, clock):
     channel.log["posted"] = [{"id": "a", "video_id": "v", "title": "G", "at": START.isoformat()}]
-    google = Google()
-    clock["now"] += timedelta(days=4)
-    assert autopilot.measure(channel, google) == 0
-    clock["now"] += timedelta(days=2)
-    assert autopilot.measure(channel, google) == 0 and "stats" not in channel.log["posted"][0]
+    google, post = Google(), channel.log["posted"][0]
     google.stats["v"] = stats(0.5)
-    assert autopilot.measure(channel, google) == 1
-    assert channel.log["posted"][0]["stats"]["engagedViews"] == 50
+    clock["now"] += timedelta(days=6)
+    assert autopilot.measure(channel, google, date(2027, 1, 5)) == 0  # its last day isn't published yet
+    del google.stats["v"]["averageViewPercentage"]
+    assert autopilot.measure(channel, google, date(2027, 1, 6)) == 0 and "stats" not in post  # half an answer
+    google.stats["v"] = stats(0.5)
+    assert autopilot.measure(channel, google, date(2027, 1, 6)) == 1
+    assert post["stats"]["engagedViews"] == 50 and (post["stats"]["from"], post["stats"]["to"]) == ("2027-01-04", "2027-01-06")
+
+
+def test_a_video_belongs_to_the_day_it_was_in_california(channel, clock):
+    channel.log["posted"] = [{"id": "a", "video_id": "v", "title": "G", "at": "2027-01-05T02:58:00+00:00"}]
+    google = Google()
+    google.stats["v"] = stats(0.5)
+    clock["now"] += timedelta(days=7)
+    autopilot.measure(channel, google, date(2027, 1, 9))
+    assert google.asked[0]["startDate"] == "2027-01-04"  # 6:58 pm the evening before
+
+
+def test_unknown_watch_time_is_not_zero(channel):
+    half = {k: v for k, v in stats(0.5).items() if k != "averageViewPercentage"}
+    channel.log["posted"] = [{"id": f"{arm}{i}", "experiment": "e1", "arm": arm,
+                              "stats": half if (arm, i) == ("a", 0) else stats(.5 + i / 100)}
+                             for arm in "ab" for i in range(12)]
+    assert autopilot.compare(channel, "e1")["watched"] == {"a": 80, "b": 80}
+    channel.log["posted"][1:6] = [{**p, "stats": half} for p in channel.log["posted"][1:6]]
+    assert autopilot.compare(channel, "e1")["counted"] == {"a": 6, "b": 12}
+
+
+def test_every_video_is_read_and_the_readings_are_kept(channel, clock):
+    google = Google()
+    for n in range(60):
+        google.videos[f"v{n}"] = {"status": {"privacyStatus": "public"},
+                                  "statistics": {"viewCount": str(n), "likeCount": "2", "commentCount": "1"}}
+    channel.log["posted"] = [{"id": f"p{n}", "video_id": f"v{n}", "title": "x", "at": START.isoformat()} for n in range(60)]
+    channel.totals = {"views": 9}
+    for _ in range(2):
+        autopilot.health(channel, google)
+        clock["now"] += timedelta(hours=1)
+    lines = [json.loads(x) for x in (channel.folder / "numbers" / "readings-2027-01.jsonl").read_text().splitlines()]
+    assert len(lines) == 2 and lines[0]["channel"] == {"views": 9}
+    assert len(lines[0]["videos"]) == 60 and lines[0]["videos"]["p7"] == [7, 2, 1]
+
+
+def test_deep_readings_are_taken_as_a_video_ages_and_all_kept(channel, clock):
+    google = Google()
+    google.ready = date(2027, 1, 5)
+    posted = [{"id": "a", "video_id": "v", "title": "G", "at": START.isoformat()}]
+    path = channel.folder / "numbers" / "videos" / "a.json"
+
+    def take():
+        return numbers.deepen(channel.folder, posted, google, clock["now"], google.ready)
+    assert take() == "Took 0 deep readings"  # the third day isn't finished
+    google.ready = date(2027, 1, 6)
+    assert take() == "Took 1 deep readings" and take() == "Took 0 deep readings"
+    google.ready = date(2027, 1, 20)
+    take()
+    kept = json.loads(path.read_text())["readings"]
+    assert list(kept) == ["3", "14"] and len(kept["3"]["days"]) == 3 and len(kept["14"]["days"]) == 14
+    assert {"shares", "subscribersLost", "averageViewDuration"} <= set(kept["3"]["days"][0])
+    assert kept["3"]["leaving"] and kept["3"]["sources"] and kept["3"]["countries"]
+
+
+def test_cover_numbers_are_asked_for_once_then_kept(channel):
+    google = Google()
+    assert "Asked" in numbers.reach(channel.folder, google) and len(google.jobs) == 1
+    assert numbers.reach(channel.folder, google) == "Saved 1 days of cover numbers"
+    assert numbers.reach(channel.folder, google) == ""
+    assert "20270104" in (channel.folder / "numbers" / "reach" / "2027-01-04-r1.csv").read_text()
+
+
+def test_trouble_with_the_stats_still_posts_and_then_raises_the_alarm(channel, posting, monkeypatch):
+    google = Google()
+    monkeypatch.setattr(autopilot.Channel, "google", lambda self: google)
+    monkeypatch.setattr(autopilot, "dress_posts", lambda *a, **k: [])
+    monkeypatch.setattr(autopilot, "render", lambda entry, *a: publish.load(autopilot.make_video(
+        parse_script(entry["script"]), 1, 1).parent))
+    queued(channel, "e1-01-1-a", "e1", "a")
+
+    def broken(*args):
+        raise StudioError("Couldn't read the stats")
+    monkeypatch.setattr(numbers, "finished", broken)
+    with pytest.raises(StudioError, match="read the stats"):
+        autopilot.tick(channel)
+    assert len(posting) == 1 and "read the stats" in channel.log["last_error"]
+
+
+def test_reading_never_posts(channel, posting, monkeypatch):
+    google = Google()
+    monkeypatch.setattr(autopilot.Channel, "google", lambda self: google)
+    queued(channel, "e1-01-1-a", "e1", "a")
+    autopilot.tick(channel, post=False)
+    assert not posting and not channel.log["posted"]
+
+
+def test_a_post_remembers_how_it_was_made(channel, posting):
+    queued(channel, "e1-01-1-a", "e1", "a")
+    autopilot.post_next(channel, Google(), voice=1, footage=1)
+    made = channel.log["posted"][0]["made"]
+    assert made["format"] == "monologue" and made["words"] > 20 and made["voice"][0].startswith("en-")
+
+
+def test_old_comments_are_dropped(channel, clock, monkeypatch):
+    monkeypatch.setenv("YOUTUBE_API_KEY", "k")
+    channel.log["posted"] = [{"id": "a", "video_id": "v", "title": "G", "at": START.isoformat(), "comments": [{"text": "x"}]}]
+    clock["now"] += timedelta(days=31)
+    autopilot.read_comments(channel, Google())
+    assert "comments" not in channel.log["posted"][0]
 
 
 @pytest.mark.parametrize("a,b,watched_b,views,result", [
@@ -527,9 +653,9 @@ def test_a_check_proves_the_stats_can_be_read(channel, monkeypatch):
     monkeypatch.setattr(autopilot.Channel, "google", lambda self: google)
     channel.log["hidden"] = [{"video_id": "old", "views": 9, "published": "2026-01-02T00:00:00Z"}]
     with pytest.raises(StudioError, match="without views, engagedViews"):
-        autopilot.tick(channel, post=False)
+        autopilot.tick(channel, post=False, read=False)
     google.stats["old"] = stats(.5)
-    assert "50.0 past the first seconds" in " ".join(autopilot.tick(channel, post=False))
+    assert "50.0 past the first seconds" in " ".join(autopilot.tick(channel, post=False, read=False))
 
 
 def test_nothing_posts_in_the_middle_of_the_us_night(channel):

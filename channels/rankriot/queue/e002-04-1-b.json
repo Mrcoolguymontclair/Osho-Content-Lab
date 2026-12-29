@@ -6,6 +6,7 @@
   "experiment": "e002",
   "arm": "b",
   "follows": "",
+  "review": "20261226-192713-worst-neighbors-ranked",
   "script": {
     "title": "Worst Neighbors, Ranked",
     "hook": "",

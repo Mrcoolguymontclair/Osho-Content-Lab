@@ -172,7 +172,7 @@ def experiment_page(channel: Channel, name: str) -> str:
         ["Posted (UTC)", "Arm", "Video", "App version", *(f"Views at {m[0]}" for m in MARKS), "Latest views",
          "Stayed", "Watched", "Likes", "Subs"], rows),
         "Views are the reading closest to each mark, with the video's real age then. "
-        "Stayed, watched, likes and subs cover its first 2 days.", "",
+        "Stayed, watched, likes and subs cover the day it was posted and the next 2, by YouTube's Pacific clock.", "",
         "## Result", "", _result(compare(channel, name)), "", "## Decision", ""]
     if end:
         link = f" ([see the change]({config.REPO_URL}/commit/{end['commit']}))" if end["commit"] else ""

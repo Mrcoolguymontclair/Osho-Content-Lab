@@ -23,6 +23,7 @@ The timer in .github/workflows/autopilot.yml runs these:
 
     python autopilot.py rankriot check                            # sign in, post nothing
     python autopilot.py rankriot rehearse                         # make the next video, post nothing
+    python autopilot.py rankriot read                             # read every number, post nothing
     python autopilot.py rankriot tick                             # check, measure, post one
     python autopilot.py rankriot pages                            # rebuild LOG.md and experiments/
 """
@@ -44,7 +45,7 @@ def main() -> int:
     parser.add_argument("channel")
     parser.add_argument("command", choices=(
         "look", "approve", "reject", "add", "idea", "experiment", "pair", "round", "wait", "decide", "note", "report", "session", "run", "pause", "covers",
-        "pages", "check", "rehearse", "tick"))
+        "pages", "check", "rehearse", "read", "tick"))
     parser.add_argument("folder", nargs="?", type=Path, help="a video's folder, an experiment, or the text of a note")
     parser.add_argument("--experiment", default="")
     parser.add_argument("--arm", default="", choices=tuple("abcdefgh"))
@@ -130,7 +131,7 @@ def main() -> int:
         elif args.command == "rehearse":
             print(autopilot.rehearse(channel))
         else:
-            print("\n".join(autopilot.tick(channel, post=args.command == "tick")))
+            print("\n".join(autopilot.tick(channel, post=args.command == "tick", read=args.command != "check")))
         return 0
     except StudioError as error:
         print(f"Error: {error}", file=sys.stderr)

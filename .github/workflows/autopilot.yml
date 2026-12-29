@@ -11,6 +11,10 @@ on:
         description: Fail on purpose, to see that the alarm reaches you
         type: boolean
         default: false
+      read_only:
+        description: Read the numbers and post nothing (what happens overnight in the US)
+        type: boolean
+        default: false
   push:      # a change to a plan rehearses and checks the sign-in; it never posts
     branches: [main]
     paths: ["channels/*/plan.json", ".github/workflows/autopilot.yml"]
@@ -42,14 +46,15 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - if: ${{ !inputs.read_only }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q -r requirements.txt
       - name: Rehearse the next video without posting it
         if: github.event_name == 'push'
         run: python autopilot.py rankriot rehearse
       - name: Check, measure and post
         if: always() && env.YOUTUBE_TOKEN_RANKRIOT != ''
-        run: python autopilot.py rankriot ${{ github.event_name == 'push' && 'check' || 'tick' }}
+        run: python autopilot.py rankriot ${{ github.event_name == 'push' && 'check' || inputs.read_only && 'read' || 'tick' }}
       - name: Save what happened
         if: always() && env.YOUTUBE_TOKEN_RANKRIOT != ''
         run: |
@@ -58,6 +63,7 @@ jobs:
           [ -f channels/rankriot/log.json ] || exit 0
           python autopilot.py rankriot pages || echo "::warning::Couldn't rebuild the pages"
           git add channels/rankriot/log.json channels/rankriot/LOG.md channels/rankriot/status.json channels/rankriot/experiments
+          [ ! -d channels/rankriot/numbers ] || git add channels/rankriot/numbers
           git diff --cached --quiet || git commit -m "chore: Record autopilot run"
           for try in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
           exit 1

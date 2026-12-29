@@ -27,8 +27,7 @@ jobs:
             echo "::notice::The clock is off: the clock environment has no wait timer"
             exit 0
           fi
-          # Nothing posts overnight in the US
-          if [ "$(date -u +%-H)" -ge 13 ]; then
-            gh api -X POST "$WORKFLOWS/autopilot.yml/dispatches" -f ref=main || echo "::warning::Couldn't start the autopilot"
-          fi
+          # Nothing posts overnight in the US, but YouTube only shows the views of this moment, so read them
+          [ "$(date -u +%-H)" -ge 13 ] && night=false || night=true
+          gh api -X POST "$WORKFLOWS/autopilot.yml/dispatches" -f ref=main -f "inputs[read_only]=$night" || echo "::warning::Couldn't start the autopilot"
           gh api -X POST "$WORKFLOWS/clock.yml/dispatches" -f ref=main

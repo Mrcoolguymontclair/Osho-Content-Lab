@@ -136,6 +136,7 @@ posting twice.
 | `captions.py` | Title, ranking list, reveal cards, word-by-word captions |
 | `audio.py` | Mixes voice, ducked music and reveal sounds |
 | `autopilot.py` | Runs a channel: queue, experiments, posting, stats |
+| `numbers.py` | Keeps every number YouTube gives |
 | `pages.py` | Turns a channel's records into `LOG.md` and a page per experiment |
 | `publish.py` | Approvals, Google sign-in and private uploads; `dashboard.py` is its screen |
 | `check.py` | Inspects the finished file for frozen or black picture, silence, wrong length |
@@ -184,13 +185,26 @@ stats). `reviews.json` records what the app got wrong in videos that were reject
 `changes.json` every app change with the evidence for it, and `sessions.json` the work done and
 how long it took.
 
+`numbers/` keeps everything YouTube says about the videos, for good (`studio/numbers.py`):
+
+| File | What | How often | Can YouTube give it again later? |
+|---|---|---|---|
+| `readings-<month>.jsonl` | Views, likes and comments of every video, and the channel's totals | Every hour for a video's first 3 days, then daily | No |
+| `videos/<post id>.json` | Each day's views, minutes, likes, shares, subscribers won and lost; where people leave; where they came from; countries; subscribed or not | When 3, 14, 28 and 90 days of its life are finished | Yes |
+| `channel.json` | Viewers' ages, devices, countries and sources for the whole channel | Monthly | Yes |
+| `reach/<date>-<id>.csv` | How often covers were shown and clicked, as YouTube sends it | Daily | Only for 60 days |
+
+Dates in the stats are YouTube's, which run on Pacific time. The stats that decide an experiment are saved once,
+only after YouTube has published the last day they cover, with their dates beside them. Comments are deleted 30
+days after a video goes up, and no names are ever kept.
+
 **To read it, start at [`LOG.md`](channels/rankriot/LOG.md).** It has the totals and one line per
 experiment, linking to a page for each: question, prediction, videos, result, decision, app change
 and next question. The timer rebuilds these pages from the files above on every run, so don't edit
 them. [The live dashboard](https://mrcoolguymontclair.github.io/Osho-Content-Lab/) (`docs/index.html`) shows the same data: it reads `status.json`, which the timer
 also writes on every run. `autopilot.py` works on the files, and
 `.github/workflows/autopilot.yml` tries every hour from 13:17 to 23:17 UTC and posts at most four a day,
-at least 2h45m apart. `clock.yml` starts it: a job that waits an hour, starts the
+at least 2h45m apart. Overnight it only reads the numbers. `clock.yml` starts it: a job that waits an hour, starts the
 autopilot, then starts its own next hour. The wait is a 60 minute timer on the repository's `clock`
 environment (Settings → Environments). GitHub's own schedule, often hours late, is only the backup.
 **Run workflow** on the Autopilot page of Actions does the same by hand.
