@@ -1,0 +1,62 @@
+{
+  "title": "My Group Project",
+  "description": "My Group Project\n\nClips: Albin Biju, Gaurav Budhiraja, Anna Zviahina 🇺🇦, One Trillion Views",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "e",
+  "follows": "",
+  "review": "20261229-192915-my-group-project",
+  "script": {
+    "title": "My Group Project",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the ones doing all of it",
+        "queries": [],
+        "clip_ids": [
+          11876031
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one who only made the title slide",
+        "queries": [],
+        "clip_ids": [
+          38106335
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one who came for the snacks",
+        "queries": [],
+        "clip_ids": [
+          16021474
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "me, adding my name at the end",
+        "queries": [],
+        "clip_ids": [
+          35079313
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "captions",
+    "outro": ""
+  }
+}

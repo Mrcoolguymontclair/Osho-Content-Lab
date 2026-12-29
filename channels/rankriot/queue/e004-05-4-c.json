@@ -1,0 +1,62 @@
+{
+  "title": "The Shopper, On A Sunday",
+  "description": "The Shopper, On A Sunday\n\nClips: Peggy Anke, Kuiyibo Campos, Mizuno K",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "c",
+  "follows": "",
+  "review": "20261229-193113-the-shopper-on-a-sunday",
+  "script": {
+    "title": "The Shopper, On A Sunday",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Sunday morning. This one came only for milk.",
+        "queries": [],
+        "clip_ids": [
+          4081583
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "The first snacks have gone in. There is still no milk.",
+        "queries": [],
+        "clip_ids": [
+          4334323
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Free samples. It circles back, hoping not to be recognized.",
+        "queries": [],
+        "clip_ids": [
+          41164091
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Home at last. The coffee is served black. Nobody speaks of it.",
+        "queries": [],
+        "clip_ids": [
+          13736638
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "documentary",
+    "outro": ""
+  }
+}

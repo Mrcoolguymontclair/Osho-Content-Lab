@@ -49,7 +49,7 @@ def doubts(clips: list, animals: list[str], alone: bool, moments: list[float] | 
     frames = {int(frame["n"]): frame for frame in (answer if isinstance(answer, list) else answer["frames"])}
     found = []
     for number, animal in enumerate(animals, 1):
-        frame, word = frames.get(number), animal.split()[0].lower()
+        frame, word = frames.get(number), animal.lower().removeprefix("the ").split()[0]
         if not frame:
             found.append(f"{animal} (clip {number} wasn't looked at)")
             continue

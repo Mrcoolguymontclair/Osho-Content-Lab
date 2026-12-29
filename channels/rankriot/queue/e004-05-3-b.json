@@ -1,0 +1,97 @@
+{
+  "title": "3 Things Invented By Accident",
+  "description": "3 Things Invented By Accident\n\nClips: Taryn Elliott, kaboompics, Anna Shvets, Cup of  Couple, Liliana Drew\n\nSources:\nhttps://en.wikipedia.org/wiki/Microwave_oven\nhttps://en.wikipedia.org/wiki/Post-it_note\nhttps://en.wikipedia.org/wiki/Popsicle_(brand)",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "b",
+  "follows": "",
+  "review": "20261229-193110-3-things-invented-by-accident",
+  "script": {
+    "title": "3 Things Invented By Accident",
+    "hook": "One of these was invented because a candy bar melted.",
+    "items": [
+      {
+        "rank": 3,
+        "name": "Sticky Notes",
+        "narration": "A scientist wanted a super strong glue. He made a very weak one instead.",
+        "queries": [],
+        "clip_ids": [
+          4773265,
+          7710869
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "Popsicles",
+        "narration": "An eleven year old left his drink outside on a cold night, with the stick still in it.",
+        "queries": [],
+        "clip_ids": [
+          8473927,
+          5383856
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "The Microwave",
+        "narration": "An engineer was working on radar when the candy bar in his pocket started to melt.",
+        "queries": [],
+        "clip_ids": [
+          9462920,
+          9473240
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "ranking",
+    "outro": ""
+  },
+  "facts": [
+    {
+      "part": "hook",
+      "claim": "One of the inventions mentioned in the video was invented because a candy bar melted.",
+      "article": "Microwave oven",
+      "verdict": "supported",
+      "quote": "In 1945, the heating effect of a high-power microwave beam was independently and accidentally discovered by Percy Spencer, an American self-taught engineer from Howland, Maine. While employed at Raytheon, he noticed that microwaves from an active radar set he was working on started to melt a candy bar he had in his pocket. The first food deliberately cooked by Spencer was popcorn, and the second was an egg, which exploded in the face of one of the experimenters.",
+      "url": "https://en.wikipedia.org/wiki/Microwave_oven"
+    },
+    {
+      "part": "3",
+      "claim": "A scientist wanted a super strong glue.",
+      "article": "Post-it Note",
+      "verdict": "supported",
+      "quote": "In 1968, Spencer Silver, a scientist at 3M in the United States, attempted to develop a super-strong adhesive.",
+      "url": "https://en.wikipedia.org/wiki/Post-it_note"
+    },
+    {
+      "part": "3",
+      "claim": "He made a very weak one instead.",
+      "article": "Post-it Note",
+      "verdict": "supported",
+      "quote": "Instead, he accidentally created a 'low-tack', reusable, pressure-sensitive adhesive for the aerospace industry.",
+      "url": "https://en.wikipedia.org/wiki/Post-it_note"
+    },
+    {
+      "part": "2",
+      "claim": "An eleven-year-old left his drink outside on a cold night, with the stick still in it.",
+      "article": "Popsicle",
+      "verdict": "supported",
+      "quote": "In 1905 in Oakland, California, 11-year-old Francis William \"Frank\" Epperson was mixing a powdered flavoring for soft drinks with water. He accidentally left it on the back porch overnight, with a stirring stick still in it.",
+      "url": "https://en.wikipedia.org/wiki/Popsicle_(brand)"
+    },
+    {
+      "part": "1",
+      "claim": "An engineer was working on radar when the candy bar in his pocket started to melt.",
+      "article": "Microwave oven",
+      "verdict": "supported",
+      "quote": "While employed at Raytheon, he noticed that microwaves from an active radar set he was working on started to melt a candy bar he had in his pocket.",
+      "url": "https://en.wikipedia.org/wiki/Microwave_oven"
+    }
+  ],
+  "vouched": false
+}

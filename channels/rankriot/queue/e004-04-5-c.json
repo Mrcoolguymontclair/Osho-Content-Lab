@@ -1,0 +1,62 @@
+{
+  "title": "The Traveler, At The Airport",
+  "description": "The Traveler, At The Airport\n\nClips: Ramazan Ataş, tim liao, Vlada Karpovich, Emrul Kausar Emon",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "c",
+  "follows": "",
+  "review": "20261229-192708-the-traveler-at-the-airport",
+  "script": {
+    "title": "The Traveler, At The Airport",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "The airport. Every year they return, having learned nothing.",
+        "queries": [],
+        "clip_ids": [
+          36840856
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Boarding is not for an hour. The line has already formed.",
+        "queries": [],
+        "clip_ids": [
+          35545086
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "This one is walking to the wrong gate. It walks with great confidence.",
+        "queries": [],
+        "clip_ids": [
+          8044819
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "The flight is delayed. The herd settles down. One has found the only outlet.",
+        "queries": [],
+        "clip_ids": [
+          34749816
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "documentary",
+    "outro": ""
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "title": "3 Color Questions That Sound Fake",
+  "description": "3 Color Questions That Sound Fake\n\nClips: Mike Jones, Anamika Basak, Irina Fedotova, RDNE Stock project, Cengiz Z\n\nSources:\nhttps://en.wikipedia.org/wiki/Carrot\nhttps://en.wikipedia.org/wiki/Polar_bear",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "d",
+  "follows": "",
+  "review": "20261229-193743-3-color-questions-that-sound-fake",
+  "script": {
+    "title": "3 Color Questions That Sound Fake",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "Purple",
+        "narration": "What color were the first farmed carrots?",
+        "queries": [],
+        "clip_ids": [
+          8801820,
+          39145406
+        ],
+        "options": [
+          "Orange",
+          "Purple",
+          "Green"
+        ],
+        "reveal": "Purple, and some yellow. Orange came later."
+      },
+      {
+        "rank": null,
+        "name": "Black",
+        "narration": "What color is a polar bear's skin?",
+        "queries": [],
+        "clip_ids": [
+          34580105,
+          34580105
+        ],
+        "options": [
+          "White",
+          "Pink",
+          "Black"
+        ],
+        "reveal": "Black. It's hiding under all that fur."
+      },
+      {
+        "rank": null,
+        "name": "Blue",
+        "narration": "What color is a sunset on Mars?",
+        "queries": [],
+        "clip_ids": [
+          8474682,
+          30220016
+        ],
+        "options": [
+          "Red",
+          "Blue",
+          "Orange"
+        ],
+        "reveal": "Blue. The dust there scatters light differently."
+      }
+    ],
+    "format": "quiz",
+    "outro": "How many did you get?"
+  },
+  "facts": [
+    {
+      "part": "1",
+      "claim": "The first farmed carrots were purple.",
+      "article": "Carrot",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "1",
+      "claim": "Some first farmed carrots were yellow.",
+      "article": "Carrot",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "1",
+      "claim": "Orange carrots were introduced later.",
+      "article": "Carrot",
+      "verdict": "supported",
+      "quote": "The orange carrot was created by Dutch growers. There is pictorial evidence that the orange carrot existed at least in 512 AD, but it is probable that it was not a stable variety until the Dutch bred the cultivar termed the 'Long Orange' at the start of the 18th century.",
+      "url": "https://en.wikipedia.org/wiki/Carrot"
+    },
+    {
+      "part": "2",
+      "claim": "Polar bear skin is black.",
+      "article": "Polar bear",
+      "verdict": "supported",
+      "quote": "The skin, including the nose and lips, is black and absorbs heat.",
+      "url": "https://en.wikipedia.org/wiki/Polar_bear"
+    },
+    {
+      "part": "2",
+      "claim": "Polar bear skin is hidden under fur.",
+      "article": "Polar bear",
+      "verdict": "supported",
+      "quote": "The polar bear is white or yellowish-furred with black skin and a thick layer of fat.",
+      "url": "https://en.wikipedia.org/wiki/Polar_bear"
+    },
+    {
+      "part": "3",
+      "claim": "A sunset on Mars is blue.",
+      "article": "Mars",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "3",
+      "claim": "Dust on Mars scatters light differently.",
+      "article": "Mars",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    }
+  ],
+  "vouched": true
+}

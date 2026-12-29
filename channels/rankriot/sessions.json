@@ -44,6 +44,11 @@
       "on": "2026-12-29T08:31+00:00",
       "minutes": 25,
       "did": "Independent review of the data system, then fixed it: finished stats only, Pacific days, every video read, all numbers kept"
+    },
+    {
+      "on": "2026-12-29T19:40+00:00",
+      "minutes": 20,
+      "did": "Made and queued 10 format-test videos, two of each kind (25 of 40 now). Fixed a crash and false warnings in the picture check. The fact checker caught a wrong size for the smallest bone."
     }
   ]
 }

@@ -1,0 +1,51 @@
+{
+  "title": "Animals At Your Job Interview",
+  "description": "Animals At Your Job Interview\n\nClips: Joolsmagools  ®️, Sathyaprabha Rakkimuthu",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "a",
+  "follows": "",
+  "review": "20261229-193255-animals-at-your-job-interview",
+  "script": {
+    "title": "Animals At Your Job Interview",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Pelican",
+        "narration": "Swallowed his resume. Said it was confidential.",
+        "queries": [],
+        "clip_ids": [
+          36894541
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "The Peacock",
+        "narration": "I asked for one strength. He turned around.",
+        "queries": [],
+        "clip_ids": [
+          36321268
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "The Koala",
+        "narration": "Fell asleep during the salary question. We offered more.",
+        "queries": [],
+        "clip_ids": [
+          32429867
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "He starts Monday. Probably."
+  }
+}

@@ -190,7 +190,7 @@ def look_closely(script: Script, segments: list[Segment], shots: list[Shot]) -> 
         moments[frame] = min(shot.offset + shot.frames / FPS / 2, max(0.0, shot.clip.seconds - 0.2))
         frame += shot.frames
     try:
-        return look.doubts([s.clips[0] for s in shown], [s.item.queries[0] for s in shown],
+        return look.doubts([s.clips[0] for s in shown], [(s.item.queries or [s.item.name])[0] for s in shown],
                            alone=script.format == "monologue",
                            moments=[moments[s.first_frame] for s in shown])
     except (StudioError, ValueError, KeyError, TypeError) as error:

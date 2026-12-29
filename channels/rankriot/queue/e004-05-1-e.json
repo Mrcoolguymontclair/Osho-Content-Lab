@@ -1,0 +1,62 @@
+{
+  "title": "First Day Back At Work",
+  "description": "First Day Back At Work\n\nClips: Elchino portrait, ROMAN ODINTSOV, Rohit Pixels, Samson Katt",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "e",
+  "follows": "",
+  "review": "20261229-193024-first-day-back-at-work",
+  "script": {
+    "title": "First Day Back At Work",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "me, at nine o'clock",
+        "queries": [],
+        "clip_ids": [
+          26864498
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one telling everyone about their vacation",
+        "queries": [],
+        "clip_ids": [
+          12715067
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one who forgot the password",
+        "queries": [],
+        "clip_ids": [
+          34417935
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "me, at nine fifteen",
+        "queries": [],
+        "clip_ids": [
+          5229966
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "captions",
+    "outro": ""
+  }
+}

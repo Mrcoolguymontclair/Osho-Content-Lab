@@ -10,6 +10,7 @@ from studio.footage import Clip
 @pytest.mark.parametrize("animal,answer,alone,word", [
     ("goose", {"animal": "Canada goose", "count": 1, "seen": "clear"}, True, ""),
     ("llama", {"animal": "alpaca", "count": 1, "seen": "clear"}, True, ""),
+    ("The Pelican", {"animal": "pelican", "count": 1, "seen": "clear"}, False, ""),
     ("sloth", {"animal": "sloth bear", "count": 1, "seen": "clear"}, False, "looks like"),
     ("cow", {"animal": "cow", "count": 1, "seen": "small"}, False, "small"),
     ("camel", {"animal": "camel", "count": 6, "seen": "clear"}, True, "6 of them"),
@@ -55,6 +56,16 @@ def test_the_check_looks_at_the_moment_that_is_shown(monkeypatch):
     monkeypatch.setattr(look, "doubts", lambda *a, **k: seen.update(k) or [])
     pipeline.look_closely(SimpleNamespace(format="monologue"), segments, shots)
     assert seen["moments"] == [1.0, 11.0]
+
+
+def test_a_part_without_search_words_is_checked_by_its_name(monkeypatch):
+    """Scripts that name their clips have no search words; this used to stop the video."""
+    clip = SimpleNamespace(source="a", seconds=20.0)
+    segments = [SimpleNamespace(item=SimpleNamespace(queries=[], name="The Pelican"), clips=[clip], first_frame=0)]
+    asked = []
+    monkeypatch.setattr(look, "doubts", lambda clips, animals, **k: asked.extend(animals) or [])
+    pipeline.look_closely(SimpleNamespace(format="joke_ranking"), segments, [pipeline.Shot(clip, 0.0, 60)])
+    assert asked == ["The Pelican"]
 
 
 def test_the_opening_shot_starts_on_the_movement(tmp_path):

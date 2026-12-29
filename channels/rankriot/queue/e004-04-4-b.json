@@ -1,0 +1,121 @@
+{
+  "title": "3 Animal Bodies That Make No Sense",
+  "description": "3 Animal Bodies That Make No Sense\n\nClips: Joolsmagools  ®️, Ahmet Yüksek ✪, Vladimir Srajber, Ingrid Anderson, Los Muertos Crew\n\nSources:\nhttps://en.wikipedia.org/wiki/Chameleon\nhttps://en.wikipedia.org/wiki/Cervical_vertebrae\nhttps://en.wikipedia.org/wiki/Owl",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "b",
+  "follows": "",
+  "review": "20261229-192806-3-animal-bodies-that-make-no-sense",
+  "script": {
+    "title": "3 Animal Bodies That Make No Sense",
+    "hook": "One of these animals has a tongue longer than its own body.",
+    "items": [
+      {
+        "rank": 3,
+        "name": "Giraffe",
+        "narration": "That whole neck has just seven bones in it. The same number as yours.",
+        "queries": [],
+        "clip_ids": [
+          38478994,
+          40713574
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "Owl",
+        "narration": "Its eyes can't move, so it turns its head instead. Almost all the way around.",
+        "queries": [],
+        "clip_ids": [
+          37518869,
+          36235731
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "Chameleon",
+        "narration": "Its tongue can be longer than its body, and it can hit a bug in a fraction of a second.",
+        "queries": [],
+        "clip_ids": [
+          34649798,
+          8838067
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "ranking",
+    "outro": ""
+  },
+  "facts": [
+    {
+      "part": "hook",
+      "claim": "One of these animals has a tongue longer than its own body.",
+      "article": "Chameleon",
+      "verdict": "supported",
+      "quote": "All chameleons are primarily insectivores that feed by ballistically projecting their long tongues from their mouths to capture prey located some distance away. While their tongues are typically thought to be one and a half to two times their body length (excluding the tail), smaller chameleons (both smaller species and smaller individuals of the same species) have recently been found to have proportionately larger tongue apparatuses than their larger counterparts. Thus, smaller chameleons are able to project their tongues more than two body lengths -- farther than the more frequently studied larger chameleons.",
+      "url": "https://en.wikipedia.org/wiki/Chameleon"
+    },
+    {
+      "part": "3",
+      "claim": "The giraffe's neck has just seven bones.",
+      "article": "Giraffe",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "3",
+      "claim": "The giraffe's neck has the same number of bones as the human neck.",
+      "article": "Cervical vertebrae",
+      "verdict": "supported",
+      "quote": "Most mammals have seven cervical vertebrae, with the only three known exceptions being the manatee with six, the two-toed sloth with five or six, and the three-toed sloth with nine.",
+      "url": "https://en.wikipedia.org/wiki/Cervical_vertebrae"
+    },
+    {
+      "part": "2",
+      "claim": "The owl's eyes cannot move.",
+      "article": "Owl",
+      "verdict": "supported",
+      "quote": "Owls have binocular vision, but they must rotate their entire heads to change the focus of their view because, like most birds, their eyes are fixed in their sockets.",
+      "url": "https://en.wikipedia.org/wiki/Owl"
+    },
+    {
+      "part": "2",
+      "claim": "The owl turns its head instead of moving its eyes.",
+      "article": "Owl",
+      "verdict": "supported",
+      "quote": "Instead of moving their eyes, owls swivel their heads to view their surroundings.",
+      "url": "https://en.wikipedia.org/wiki/Owl"
+    },
+    {
+      "part": "2",
+      "claim": "The owl can turn its head almost all the way around.",
+      "article": "Owl",
+      "verdict": "supported",
+      "quote": "Owls' heads are capable of swiveling through an angle of roughly 270° in either direction, easily enabling them to see behind them without relocating the torso.",
+      "url": "https://en.wikipedia.org/wiki/Owl"
+    },
+    {
+      "part": "1",
+      "claim": "The chameleon's tongue can be longer than its body.",
+      "article": "Chameleon",
+      "verdict": "supported",
+      "quote": "While their tongues are typically thought to be one and a half to two times their body length (excluding the tail), smaller chameleons (both smaller species and smaller individuals of the same species) have recently been found to have proportionately larger tongue apparatuses than their larger counterparts. Thus, smaller chameleons are able to project their tongues more than two body lengths -- farther than the more frequently studied larger chameleons.",
+      "url": "https://en.wikipedia.org/wiki/Chameleon"
+    },
+    {
+      "part": "1",
+      "claim": "The chameleon's tongue can hit a bug in a fraction of a second.",
+      "article": "Chameleon",
+      "verdict": "supported",
+      "quote": "Tongue projection occurs at extremely high performance, reaching the prey in as little as 0.07 seconds, having been launched at accelerations exceeding 41 g.",
+      "url": "https://en.wikipedia.org/wiki/Chameleon"
+    }
+  ],
+  "vouched": true
+}

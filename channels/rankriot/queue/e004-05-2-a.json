@@ -1,0 +1,51 @@
+{
+  "title": "If Your Waiter Was An Animal",
+  "description": "If Your Waiter Was An Animal\n\nClips: Taryn Elliott, Itamar zoom, Tony  Wu",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "a",
+  "follows": "",
+  "review": "20261229-193407-if-your-waiter-was-an-animal",
+  "script": {
+    "title": "If Your Waiter Was An Animal",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Penguin",
+        "narration": "Dressed perfectly. My soup took an hour to walk over.",
+        "queries": [],
+        "clip_ids": [
+          9140349
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "The Parrot",
+        "narration": "Read my order back. To the whole restaurant.",
+        "queries": [],
+        "clip_ids": [
+          41220883
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "The Monkey",
+        "narration": "Brought my banana split. There was no banana.",
+        "queries": [],
+        "clip_ids": [
+          16025652
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "I still left a tip. He ate that too."
+  }
+}

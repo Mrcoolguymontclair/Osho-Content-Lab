@@ -1,0 +1,117 @@
+{
+  "title": "3 Body Questions You Should Know",
+  "description": "3 Body Questions You Should Know\n\nClips: MART  PRODUCTION, Liliana Drew, kaboompics, ROCKETMANN TEAM, Anastasia  Shuraeva, Angela Roma\n\nSources:\nhttps://en.wikipedia.org/wiki/Human_skeleton\nhttps://en.wikipedia.org/wiki/Skin\nhttps://en.wikipedia.org/wiki/Stapes",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "d",
+  "follows": "",
+  "review": "20261229-193704-3-body-questions-you-should-know",
+  "script": {
+    "title": "3 Body Questions You Should Know",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "A baby",
+        "narration": "Who has the most bones?",
+        "queries": [],
+        "clip_ids": [
+          8471612,
+          8498392
+        ],
+        "options": [
+          "A baby",
+          "An adult",
+          "They tie"
+        ],
+        "reveal": "The baby. Some bones join together as we grow."
+      },
+      {
+        "rank": null,
+        "name": "Skin",
+        "narration": "What is your body's largest organ?",
+        "queries": [],
+        "clip_ids": [
+          8108920,
+          9465549
+        ],
+        "options": [
+          "Liver",
+          "Lungs",
+          "Skin"
+        ],
+        "reveal": "Your skin. You're wearing it."
+      },
+      {
+        "rank": null,
+        "name": "Ear",
+        "narration": "Where is your smallest bone?",
+        "queries": [],
+        "clip_ids": [
+          8510717,
+          7477554
+        ],
+        "options": [
+          "Toe",
+          "Finger",
+          "Ear"
+        ],
+        "reveal": "Your ear. It's about three millimeters long."
+      }
+    ],
+    "format": "quiz",
+    "outro": "How many did you get?"
+  },
+  "facts": [
+    {
+      "part": "1",
+      "claim": "A baby has the most bones.",
+      "article": "Human skeleton",
+      "verdict": "supported",
+      "quote": "It is composed of around 270 bones at birth – this total decreases to around 206 bones by adulthood after some bones fuse together, not counting accessory bones.",
+      "url": "https://en.wikipedia.org/wiki/Human_skeleton"
+    },
+    {
+      "part": "1",
+      "claim": "Some bones join together as we grow.",
+      "article": "Bone fusion",
+      "verdict": "supported",
+      "quote": "This total decreases to around 206 bones by adulthood after some bones fuse together, not counting accessory bones.",
+      "url": "https://en.wikipedia.org/wiki/Human_skeleton"
+    },
+    {
+      "part": "2",
+      "claim": "Skin is the body's largest organ.",
+      "article": "Skin",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "2",
+      "claim": "You are wearing skin.",
+      "article": "Skin",
+      "verdict": "supported",
+      "quote": "Skin is the layer of usually soft, flexible outer tissue covering the body of a vertebrate animal, with three main functions: protection, regulation, and sensation.",
+      "url": "https://en.wikipedia.org/wiki/Skin"
+    },
+    {
+      "part": "3",
+      "claim": "The smallest bone in the body is located in the ear.",
+      "article": "Stapes",
+      "verdict": "supported",
+      "quote": "The stapes is the smallest and lightest bone in the human body, and is so called because of its resemblance to a stirrup (Latin: stapes).",
+      "url": "https://en.wikipedia.org/wiki/Stapes"
+    },
+    {
+      "part": "3",
+      "claim": "The smallest bone is about three millimeters long.",
+      "article": "Stapes",
+      "verdict": "supported",
+      "quote": "It measures roughly 2 to 3 mm, greater along the head-base span.",
+      "url": "https://en.wikipedia.org/wiki/Stapes"
+    }
+  ],
+  "vouched": true
+}
