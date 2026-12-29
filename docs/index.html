@@ -12,8 +12,10 @@ h1{font-size:clamp(34px,6vw,52px)}h2{font-size:24px;margin-bottom:14px}p{margin:
 a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 header{background:var(--gold);color:#0e0e10}header>div{padding-block:26px;display:flex;flex-wrap:wrap;gap:10px 40px;align-items:end;justify-content:space-between}
 #state{font-weight:700;max-width:44ch}#state.bad{background:#0e0e10;color:var(--gold);padding:10px 14px}
-#refresh{font:700 16px Montserrat,system-ui,sans-serif;min-width:148px;min-height:44px;padding:0 18px;border:0;background:#0e0e10;color:var(--gold);cursor:pointer}
-#refresh:hover{background:#2b2b30}#refresh:focus-visible{outline:3px solid #0e0e10;outline-offset:3px}#refresh:disabled{cursor:default;opacity:.75}
+header button{font:700 16px Montserrat,system-ui,sans-serif;min-width:148px;min-height:44px;padding:0 18px;border:0;background:#0e0e10;color:var(--gold);cursor:pointer}
+header button:hover{background:#2b2b30}header button:focus-visible,header a:focus-visible,#key:focus-visible{outline:3px solid #0e0e10;outline-offset:3px}header button:disabled{cursor:default;opacity:.75}
+#connect{flex-basis:100%;display:grid;gap:10px;max-width:62ch}#connect[hidden]{display:none}#connect div{display:flex;flex-wrap:wrap;gap:10px}
+#key{font:inherit;flex:1 1 220px;min-height:44px;padding:0 12px;border:2px solid #0e0e10;background:#fff;color:#0e0e10}
 main{padding-block:32px 56px;display:grid;gap:44px}
 .top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .big{font-size:clamp(32px,4.6vw,50px);color:var(--gold)}.soft{color:var(--soft);font-size:14px}
@@ -28,7 +30,10 @@ ol,ul{margin:0;padding:0;list-style:none}li{padding:10px 0;border-top:1px solid 
 li.next{color:var(--gold);font-weight:700}footer{color:var(--soft);font-size:14px}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<header><div><h1>RankRiot</h1><p id="state" role="status">Loading the latest numbers…</p><button id="refresh" type="button">Refresh</button></div></header>
+<header><div><h1>RankRiot</h1><p id="state" role="status">Loading the latest numbers…</p><button id="refresh" type="button">Refresh</button>
+<form id="connect" hidden><label for="key"><b id="why">To check YouTube from here, paste your YouTube key once.</b> It's saved only in this browser and sent only to Google.
+<a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Find it under API keys, "Show key"</a>.</label>
+<div><input id="key" type="password" autocomplete="off" required><button>Save key</button></div></form></div></header>
 <main id="page" hidden>
 <section class="top" id="top"></section>
 <div class="two"><section><h2>Videos</h2><div id="videos"></div></section>
@@ -37,12 +42,13 @@ li.next{color:var(--gold);font-weight:700}footer{color:var(--soft);font-size:14p
 <section><h2>What changed in the app</h2><ul id="changes"></ul></section></div>
 <div class="two"><section><h2>What viewers said</h2><ul id="comments"></ul></section>
 <section><h2>Last run</h2><ul id="said"></ul></section></div>
-<footer>Views are read by the timer about once an hour while it posts. This page checks for new numbers every 5 minutes, or when you press Refresh.
+<footer>Views are read by the timer about once an hour while it posts. This page checks for new numbers every 5 minutes, or when you press Refresh, which also asks YouTube for the views once you add a key.
 <a href="https://github.com/mrcoolguymontclair/osho-content-lab/blob/main/channels/rankriot/LOG.md">Full log</a></footer>
 </main>
 <script>{
 const URL_="https://raw.githubusercontent.com/mrcoolguymontclair/osho-content-lab/main/channels/rankriot/status.json";
 const API="https://api.github.com/repos/mrcoolguymontclair/osho-content-lab/contents/channels/rankriot/status.json?ref=main";
+const KEY="youtube-key";let live=null; // {at, views} from YouTube since the timer last ran
 const $=id=>document.getElementById(id), num=n=>Number(n||0).toLocaleString();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const hours=(a,b=Date.now())=>(b-new Date(a))/36e5;
@@ -59,7 +65,7 @@ function state(d){
   if(d.last_error)return[1,"The last run failed: "+d.last_error];
   if(late(d))return[1,"The timer is late. It last ran "+ago(d.last_run)];
   if(!d.queue.length)return[1,"Nothing left to post"];
-  return[0,"Running normally. Checked YouTube "+ago(d.last_run)];
+  return[0,"Running normally. Checked YouTube "+ago(live&&live.at>new Date(d.last_run)?live.at:d.last_run)];
 }
 function curve(p){ // views by age, once there are enough readings to show a shape
   const pts=Object.entries(p.views||{}).map(([t,v])=>[hours(p.at,new Date(t)),v]).sort((a,b)=>a[0]-b[0]);
@@ -70,6 +76,7 @@ function curve(p){ // views by age, once there are enough readings to show a sha
 function subs(d){const n=Object.values(d.subscribers||{});if(!n.length)return"";
   const up=n.at(-1)-n[0];return` · ${num(n.at(-1))} subscribers${n.length>1?` (${up<0?"":"+"}${num(up)})`:""}`}
 function draw(d){
+  if(live&&live.at>new Date(d.last_run))d={...d,posts:d.posts.map(p=>p.video_id in live.views?{...p,views_now:live.views[p.video_id]}:p)};
   const [bad,text]=state(d);$("state").textContent=text;$("state").className=bad?"bad":"";
   const today=d.posts.filter(p=>byUtcDay(p.at)===byUtcDay(Date.now())).length;
   const soon=d.next_post&&new Date(d.next_post)>Date.now();
@@ -112,7 +119,26 @@ async function load(fresh){ // "New numbers", "Up to date" or "Didn't work"
     draw(last);return last.last_run===before?"Up to date":"New numbers"}
   catch(e){if(last)draw(last);$("state").textContent="Couldn't get new numbers from GitHub. "+(last?"These are from "+ago(last.last_run)+".":"Try again in a few minutes.");$("state").className="bad";return"Didn't work"}
 }
-$("refresh").onclick=async()=>{const b=$("refresh");b.disabled=true;b.textContent="Checking…";b.textContent=await load(true);
-  setTimeout(()=>{b.textContent="Refresh";b.disabled=false},2000)};
+// Reads the views from YouTube itself, with a key kept in this browser. This page is public, so never put a key in it
+async function youtube(key){
+  const ids=last.posts.map(p=>p.video_id),views={};
+  for(let i=0;i<ids.length;i+=50){
+    const r=await fetch("https://www.googleapis.com/youtube/v3/videos?part=statistics&maxResults=50&id="+ids.slice(i,i+50).join(","),{headers:{"x-goog-api-key":key},cache:"no-store"});
+    const d=await r.json();
+    if(!r.ok)throw Error(d.error?.message||r.status);
+    for(const v of d.items)if(v.statistics.viewCount!=null)views[v.id]=+v.statistics.viewCount;
+  }
+  live={at:Date.now(),views};draw(last);
+}
+async function refresh(){
+  const b=$("refresh"),key=localStorage.getItem(KEY);b.disabled=true;b.textContent="Checking…";
+  let said=await load(true);
+  if(!key)$("connect").hidden=false;
+  else if(last)try{await youtube(key);said="Views updated";$("connect").hidden=true}
+    catch(e){said="Didn't work";$("why").textContent="YouTube didn't answer: "+e.message.replace(/<[^>]*>/g,"")+" Try again, or paste the key again.";$("connect").hidden=false}
+  b.textContent=said;setTimeout(()=>{b.textContent="Refresh";b.disabled=false},2000);
+}
+$("refresh").onclick=refresh;
+$("connect").onsubmit=e=>{e.preventDefault();localStorage.setItem(KEY,$("key").value.trim());$("key").value="";refresh()};
 load();setInterval(()=>load(),3e5);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 }</script></body></html>
