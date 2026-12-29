@@ -7,7 +7,7 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Measure | Number |
 |---|---|
 | Posted | 14 |
-| Views so far | 12786 |
+| Views so far | 13406 |
 | Subscribers | 15 |
 | Waiting to post | 49 |
 | In reserve | 12 |
@@ -50,7 +50,9 @@ Not known yet: it needs stats on at least 4 videos of one side.
 
 ## What viewers said
 
-None yet.
+| Likes | Comment | Video |
+|---|---|---|
+| 0 | Parots don’t just repeat they learn, if you teach a parrot colors it will be able to identify those colors on things you didn’t teach it | [I Only Repeat What I Hear](https://youtube.com/shorts/ToHqWf4ZzfY) |
 
 ## What the app got wrong
 
