@@ -492,11 +492,13 @@
     }
   ],
   "channel_id": "UCyWA0sixFPP21cJ06uw3KLg",
-  "last_run": "2026-12-28T23:50:58+00:00",
+  "last_run": "2026-12-29T08:30:15+00:00",
   "said": [
     "Connected to RankRiot",
-    "Measured 0 videos",
-    "Not posting: today's 4 already posted",
+    "Stats work: an old video has 969 views, 224 past the first seconds, 32% watched",
+    "Took 0 deep readings",
+    "Saved who watches the channel this month",
+    "No cover numbers yet. HTTP 403: YouTube Reporting API has not been used in project 479898048006 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=479898048006 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
     "Read 0 comments on recent videos"
   ],
   "hidden": [
@@ -2237,6 +2239,7 @@
   },
   "subscribers": {
     "2026-12-27": 12,
-    "2026-12-28": 15
+    "2026-12-28": 15,
+    "2026-12-29": 15
   }
 }

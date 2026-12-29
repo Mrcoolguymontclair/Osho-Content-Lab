@@ -81,6 +81,7 @@ Every edited or rejected video, by its main fault.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-29 |  | Stats wait until YouTube has finished counting, use its Pacific days, and every number it gives is kept in numbers | An independent review found that half-finished stats could be saved for good, one of 12 videos would have lost its first evening, only the newest 50 videos were watched, and hourly likes and comments were thrown away. Changed before any stats were read |
 | 2026-12-28 | e004 | The fact checker now splits a quiz question into real claims, joining the question to its right answer | It asked the model to label claims 'hook or rank', which a quiz doesn't have, so they were thrown away: 0 of 3 proven before, 7 of 7 after on the food quiz. It also caught a false one: no edible honey was found in Egyptian tombs |
 | 2026-12-28 | e004 | Added three kinds of video (mock documentary, timed quiz, captions with no voice), let fact-checked countdowns into the queue, and added rounds that compare several kinds at once | The first test compares two alike formats and the next two were about details. The owner asked why formats weren't tested first. That was a fair catch: no idea on the list was a new kind of video |
 | 2026-12-28 | e003 | Ideas are scored, and two tests can share the same videos | Asked if the choice of tests was optimal: 0 of 2 had been compared with other ideas, and tests ran one at a time. Test 3 adds no posts: 12 of test 2's 24 videos got a looping ending |

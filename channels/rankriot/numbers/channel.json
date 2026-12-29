@@ -1,0 +1,56 @@
+{
+ "2026-12": {
+  "read": "2026-12-29T08:30+00:00",
+  "from": "2026-09-28",
+  "to": "2026-12-26",
+  "ages": [
+   { "ageGroup": "age13-17", "gender": "female", "viewerPercentage": 6.1 },
+   { "ageGroup": "age13-17", "gender": "male", "viewerPercentage": 11.2 },
+   { "ageGroup": "age18-24", "gender": "female", "viewerPercentage": 2.8 },
+   { "ageGroup": "age18-24", "gender": "male", "viewerPercentage": 4 },
+   { "ageGroup": "age25-34", "gender": "female", "viewerPercentage": 8.4 },
+   { "ageGroup": "age25-34", "gender": "male", "viewerPercentage": 14.4 },
+   { "ageGroup": "age35-44", "gender": "female", "viewerPercentage": 8.8 },
+   { "ageGroup": "age35-44", "gender": "male", "viewerPercentage": 13.5 },
+   { "ageGroup": "age45-54", "gender": "female", "viewerPercentage": 5.4 },
+   { "ageGroup": "age45-54", "gender": "male", "viewerPercentage": 7.5 },
+   { "ageGroup": "age55-64", "gender": "female", "viewerPercentage": 2 },
+   { "ageGroup": "age55-64", "gender": "male", "viewerPercentage": 4.7 },
+   { "ageGroup": "age65-", "gender": "female", "viewerPercentage": 6.1 },
+   { "ageGroup": "age65-", "gender": "male", "viewerPercentage": 5 }
+  ],
+  "devices": [
+   { "deviceType": "DESKTOP", "views": 169, "estimatedMinutesWatched": 20 },
+   { "deviceType": "TV", "views": 375, "estimatedMinutesWatched": 67 },
+   { "deviceType": "MOBILE", "views": 2096, "estimatedMinutesWatched": 211 },
+   { "deviceType": "TABLET", "views": 439, "estimatedMinutesWatched": 45 }
+  ],
+  "countries": [
+   { "country": "AU", "views": 32, "estimatedMinutesWatched": 4 },
+   { "country": "BD", "views": 0, "estimatedMinutesWatched": 0 },
+   { "country": "CA", "views": 26, "estimatedMinutesWatched": 3 },
+   { "country": "DE", "views": 33, "estimatedMinutesWatched": 2 },
+   { "country": "GB", "views": 84, "estimatedMinutesWatched": 11 },
+   { "country": "ID", "views": 70, "estimatedMinutesWatched": 2 },
+   { "country": "IN", "views": 50, "estimatedMinutesWatched": 5 },
+   { "country": "MM", "views": 0, "estimatedMinutesWatched": 0 },
+   { "country": "MX", "views": 0, "estimatedMinutesWatched": 0 },
+   { "country": "MY", "views": 0, "estimatedMinutesWatched": 0 },
+   { "country": "NL", "views": 24, "estimatedMinutesWatched": 2 },
+   { "country": "PH", "views": 46, "estimatedMinutesWatched": 4 },
+   { "country": "RO", "views": 38, "estimatedMinutesWatched": 4 },
+   { "country": "SE", "views": 21, "estimatedMinutesWatched": 3 },
+   { "country": "US", "views": 1959, "estimatedMinutesWatched": 236 },
+   { "country": "ZA", "views": 28, "estimatedMinutesWatched": 2 }
+  ],
+  "sources": [
+   { "insightTrafficSourceType": "NO_LINK_OTHER", "views": 0, "estimatedMinutesWatched": 0 },
+   { "insightTrafficSourceType": "YT_CHANNEL", "views": 13, "estimatedMinutesWatched": 2 },
+   { "insightTrafficSourceType": "YT_SEARCH", "views": 76, "estimatedMinutesWatched": 6 },
+   { "insightTrafficSourceType": "YT_OTHER_PAGE", "views": 39, "estimatedMinutesWatched": 5 },
+   { "insightTrafficSourceType": "EXT_URL", "views": 2, "estimatedMinutesWatched": 0 },
+   { "insightTrafficSourceType": "SHORTS", "views": 2933, "estimatedMinutesWatched": 330 },
+   { "insightTrafficSourceType": "SOUND_PAGE", "views": 19, "estimatedMinutesWatched": 0 }
+  ]
+ }
+}
