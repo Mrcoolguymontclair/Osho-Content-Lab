@@ -3,12 +3,11 @@
  "status": "running",
  "problem": "",
  "last_error": "",
- "last_run": "2026-12-30T18:49:04+00:00",
+ "last_run": "2026-12-30T19:46:25+00:00",
  "said": [
   "Connected to RankRiot",
-  "Measured 0 videos",
+  "Stats work: an old video has 969 views, 224 past the first seconds, 32% watched. Deep readings on an old video: days 358 rows, minutes REFUSED: Couldn't read the stats. HTTP 500: Internal error encountered., leaving 100 rows, sources 7 rows, countries 5 rows, subscribed 2 rows",
   "Took 0 deep readings",
-  "Not posting: the last post was too recent",
   "Read 1 comments on recent videos"
  ],
  "first_hour": 13,
@@ -19,7 +18,7 @@
   "2026-12-30": 18
  },
  "posts_a_day": 4,
- "next_post": "2026-12-30T19:49+00:00",
+ "next_post": "2026-12-30T19:46+00:00",
  "posts": [
   {
    "id": "e001-01-1-a",
@@ -1625,6 +1624,56 @@
    "arm": "d"
   },
   {
+   "title": "Worst Roommates, Ranked",
+   "experiment": "e004",
+   "arm": "a"
+  },
+  {
+   "title": "3 Animals That Sound Made Up",
+   "experiment": "e004",
+   "arm": "b"
+  },
+  {
+   "title": "The Commuter, At Rush Hour",
+   "experiment": "e004",
+   "arm": "c"
+  },
+  {
+   "title": "3 Space Questions, No Guessing",
+   "experiment": "e004",
+   "arm": "d"
+  },
+  {
+   "title": "The Family Road Trip",
+   "experiment": "e004",
+   "arm": "e"
+  },
+  {
+   "title": "3 Landmarks With A Secret",
+   "experiment": "e004",
+   "arm": "b"
+  },
+  {
+   "title": "The Camper, On Day One",
+   "experiment": "e004",
+   "arm": "c"
+  },
+  {
+   "title": "3 Cat And Dog Questions",
+   "experiment": "e004",
+   "arm": "d"
+  },
+  {
+   "title": "Everyone In The Group Chat",
+   "experiment": "e004",
+   "arm": "e"
+  },
+  {
+   "title": "Worst Realtors, Ranked",
+   "experiment": "e004",
+   "arm": "a"
+  },
+  {
    "title": "I Am On Lookout Duty",
    "experiment": "",
    "arm": ""
@@ -1868,6 +1917,11 @@
  ],
  "ideas": [
   {
+   "question": "Does opening on the funniest line, before any title or count, stop more people swiping away?",
+   "score": 33,
+   "why": "The first finished video lost 60% of people at the start, and only 43% of the rest reached the end. One video so far, so score it again when there are 12"
+  },
+  {
    "question": "Does a better joke writer beat the old one with no edits by a person?",
    "score": 28,
    "why": "The biggest gap: no video has been good enough without edits. The writer has to get better first, so 2 days of work and 6 of posts"
@@ -1886,11 +1940,6 @@
    "question": "Does the animal's real sound in the first second make people stay?",
    "score": 15,
    "why": "Sound is part of the first impression. It needs licensed sounds, so a day more"
-  },
-  {
-   "question": "Does a different dry voice keep people better?",
-   "score": 12,
-   "why": "One voice reads everything. The owner likes this one"
   }
  ],
  "comments": [
@@ -1902,6 +1951,18 @@
   }
  ],
  "changes": [
+  {
+   "on": "2026-12-30",
+   "experiment": "",
+   "change": "Covers get no more time for now",
+   "why": "YouTube's first cover files: covers were shown 339 times in 4 days, while the same videos have about 12,000 views so far, nearly all from the Shorts feed, where no cover shows"
+  },
+  {
+   "on": "2026-12-30",
+   "experiment": "e004",
+   "change": "The picture check knows a hermit crab is a crab",
+   "why": "1 of 2 joke rankings today was refused for it; made again, it passes with 0 warnings"
+  },
   {
    "on": "2026-12-29",
    "experiment": "e004",
@@ -1925,18 +1986,6 @@
    "experiment": "e004",
    "change": "Added three kinds of video (mock documentary, timed quiz, captions with no voice), let fact-checked countdowns into the queue, and added rounds that compare several kinds at once",
    "why": "The first test compares two alike formats and the next two were about details. The owner asked why formats weren't tested first. That was a fair catch: no idea on the list was a new kind of video"
-  },
-  {
-   "on": "2026-12-28",
-   "experiment": "e003",
-   "change": "Ideas are scored, and two tests can share the same videos",
-   "why": "Asked if the choice of tests was optimal: 0 of 2 had been compared with other ideas, and tests ran one at a time. Test 3 adds no posts: 12 of test 2's 24 videos got a looping ending"
-  },
-  {
-   "on": "2026-12-27",
-   "experiment": "",
-   "change": "The joke judge sees rejected lines and grades twice",
-   "why": "On 119 fresh jokes marked blind it put the better one first 61% of the time, 51% before; 50% is guessing. Its final three picks were no better than chance yet, so jokes still need a person"
   }
  ]
 }

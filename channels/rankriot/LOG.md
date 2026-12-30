@@ -9,15 +9,15 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Posted | 19 |
 | Views so far | 17981 |
 | Subscribers | 18 |
-| Waiting to post | 54 |
+| Waiting to post | 64 |
 | In reserve | 12 |
-| Videos reviewed | 145 |
-| Approved | 124 |
+| Videos reviewed | 155 |
+| Approved | 134 |
 | Approved without edits | 0 |
 | Rejected | 21 |
-| Rejected after passing every check | 5 of 61 (counted from 2026-12-26) |
-| Work per posted video | 12 minutes (212 minutes, 18 videos) |
-| Median render time | 56s |
+| Rejected after passing every check | 5 of 71 (counted from 2026-12-26) |
+| Work per posted video | 13 minutes (234 minutes, 18 videos) |
+| Median render time | 55s |
 
 ## Experiments
 
@@ -35,6 +35,7 @@ Score = how much it could help x its chance / the days it adds. The numbers are 
 | Score | Question | Goal | Could help (1-5) | Chance | Days | Why | Status |
 |---|---|---|---|---|---|---|---|
 | 120 | Do endings that loop into the first line keep people watching longer than endings that stop? | 6 | 3 | 40% | 1 | Shorts repeat by themselves, so a line that runs into the start could win a second watch. It shares test 2's videos, so it adds about a day of work | [e003](experiments/e003.md) |
+| 33 | Does opening on the funniest line, before any title or count, stop more people swiping away? | 6 | 5 | 40% | 6 | The first finished video lost 60% of people at the start, and only 43% of the rest reached the end. One video so far, so score it again when there are 12 | waiting |
 | 30 | Which kind of video holds people best? | 5 | 5 | 60% | 10 | Both formats so far are deadpan animal jokes. A better kind of video could multiply views; titles and endings only add to one, so this goes before them | [e004](experiments/e004.md) |
 | 28 | Does a better joke writer beat the old one with no edits by a person? | 1 | 5 | 45% | 8 | The biggest gap: no video has been good enough without edits. The writer has to get better first, so 2 days of work and 6 of posts | waiting |
 | 23 | Do animals that did well once do well again? | 2 | 4 | 35% | 6 | If they do, the app can choose its own subjects from its results | waiting |
@@ -61,15 +62,16 @@ Every edited or rejected video, by its main fault.
 | Fault | Videos |
 |---|---|
 | not recorded | 84 |
-| joke | 23 |
-| other | 21 |
+| other | 27 |
+| joke | 24 |
 | ending | 12 |
-| clip | 5 |
+| clip | 8 |
 
 ## Work sessions
 
 | When (UTC) | Minutes | Done |
 |---|---|---|
+| 2026-12-30 19:44 | 22 | Made and queued 10 format-test videos, two of each kind (35 of 40 now). Read the first finished video: 40% stayed past the start, 43% of those reached the end. Scored a test idea about the opening. Checked facts by hand and corrected two that were too strong. |
 | 2026-12-29 19:40 | 20 | Made and queued 10 format-test videos, two of each kind (25 of 40 now). Fixed a crash and false warnings in the picture check. The fact checker caught a wrong size for the smallest bone. |
 | 2026-12-29 08:31 | 25 | Independent review of the data system, then fixed it: finished stats only, Pacific days, every video read, all numbers kept |
 | 2026-12-28 19:48 | 26 | Made 10 videos for the format round (15 of 40 now), fixed how quiz facts are checked, pointed 4 covers at a clearer animal |
@@ -85,6 +87,8 @@ Every edited or rejected video, by its main fault.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2026-12-30 |  | Covers get no more time for now | YouTube's first cover files: covers were shown 339 times in 4 days, while the same videos have about 12,000 views so far, nearly all from the Shorts feed, where no cover shows |
+| 2026-12-30 | e004 | The picture check knows a hermit crab is a crab | 1 of 2 joke rankings today was refused for it; made again, it passes with 0 warnings |
 | 2026-12-29 | e004 | The picture check works on hand-written scripts that name their clips, and knows 'The Pelican' is a pelican | Both joke rankings written this way failed: first a crash, then 6 false clip warnings that blocked approval. After the fix, 0 warnings on the same 2 videos |
 | 2026-12-29 |  | Stats wait until YouTube has finished counting, use its Pacific days, and every number it gives is kept in numbers | An independent review found that half-finished stats could be saved for good, one of 12 videos would have lost its first evening, only the newest 50 videos were watched, and hourly likes and comments were thrown away. Changed before any stats were read |
 | 2026-12-28 | e004 | The fact checker now splits a quiz question into real claims, joining the question to its right answer | It asked the model to label claims 'hook or rank', which a quiz doesn't have, so they were thrown away: 0 of 3 proven before, 7 of 7 after on the food quiz. It also caught a false one: no edible honey was found in Egyptian tombs |
@@ -138,6 +142,16 @@ Every edited or rejected video, by its main fault.
 
 | Date | Video | Format | Length | Verdict | Edited | Fault | Notes |
 |---|---|---|---|---|---|---|---|
+| 2026-12-30 | 3-landmarks-with-a-secret | ranking | 24s | approved | yes | other | First version said the Eiffel Tower grows six inches; its own site says a few millimetres, so rewritten. Vouched: toureiffel.paris on the summer growth, the National Park Service on the statue's first color. The opening line is about Big Ben, which is proven |
+| 2026-12-30 | 3-cat-and-dog-questions | quiz | 27s | approved | yes | clip | The dog's nose was out of frame when the answer was 'nose'; swapped. 'No two are the same' softened to what the study shows. Vouched: Choi et al. 2021, Animals, on dog nose patterns |
+| 2026-12-30 | 3-animals-that-sound-made-up | ranking | 22s | approved | yes | clip | Hummingbird clips never showed the bird, only the feeder; swapped. Vouched for flying backwards: Audubon says so |
+| 2026-12-30 | everyone-in-the-group-chat | captions | 15s | approved | yes | other | Written by hand: the app has no writer for this kind yet |
+| 2026-12-30 | the-family-road-trip | captions | 14s | approved | yes | other | Written by hand: the app has no writer for this kind yet |
+| 2026-12-30 | 3-space-questions-no-guessing | quiz | 27s | approved | yes | other | Written by hand: the app has no writer for this kind yet. Vouched for 'you're seeing the past': it follows from the proven eight minutes the light takes |
+| 2026-12-30 | the-camper-on-day-one | documentary | 21s | approved | yes | other | Written by hand: the app has no writer for this kind yet. No faces in any clip |
+| 2026-12-30 | worst-realtors-ranked | joke_ranking | 17s | approved | yes | clip | The picture check refused a hermit crab because it saw a crab; the check now knows they match |
+| 2026-12-30 | the-commuter-at-rush-hour | documentary | 21s | approved | yes | other | Written by hand: the app has no writer for this kind yet. No faces in any clip |
+| 2026-12-30 | worst-roommates-ranked | joke_ranking | 16s | approved | yes | joke | Written by hand to fill the format test; the app's own writer was not asked |
 | 2026-12-29 | 3-color-questions-that-sound-fake | quiz | 27s | approved | yes | other | Polar bear clip had the bear behind the answers, swapped. Vouched: NASA on blue Mars sunsets and dust; Wikipedia's Carrot on 10th century purple roots and 11th to 12th century yellow ones |
 | 2026-12-29 | 3-body-questions-you-should-know | quiz | 25s | approved | yes | other | Fact check caught 'the size of a grain of rice' for a 3 mm bone; line rewritten. Vouched for skin as the largest organ: Cleveland Clinic and National Geographic both say so |
 | 2026-12-29 | if-your-waiter-was-an-animal | joke_ranking | 17s | approved | yes | other | First parrot clip cut its head out of frame, swapped for one that shows it |
