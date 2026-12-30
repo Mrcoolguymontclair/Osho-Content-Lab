@@ -7,7 +7,7 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Measure | Number |
 |---|---|
 | Posted | 18 |
-| Views so far | 16210 |
+| Views so far | 16816 |
 | Subscribers | 16 |
 | Waiting to post | 55 |
 | In reserve | 12 |
