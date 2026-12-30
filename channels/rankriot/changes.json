@@ -287,6 +287,18 @@
       "experiment": "e004",
       "change": "The picture check works on hand-written scripts that name their clips, and knows 'The Pelican' is a pelican",
       "why": "Both joke rankings written this way failed: first a crash, then 6 false clip warnings that blocked approval. After the fix, 0 warnings on the same 2 videos"
+    },
+    {
+      "on": "2026-12-30",
+      "experiment": "e004",
+      "change": "The picture check knows a hermit crab is a crab",
+      "why": "1 of 2 joke rankings today was refused for it; made again, it passes with 0 warnings"
+    },
+    {
+      "on": "2026-12-30",
+      "experiment": "",
+      "change": "Covers get no more time for now",
+      "why": "YouTube's first cover files: videos' covers were shown about 400 times in 4 days, against more than 9,000 views in that time, nearly all from the Shorts feed, where no cover shows"
     }
   ]
 }

@@ -1,0 +1,62 @@
+{
+  "title": "The Camper, On Day One",
+  "description": "The Camper, On Day One\n\nClips: Uriel Mont, Vanessa Garcia, Gil, Baraa Obied",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "c",
+  "follows": "",
+  "review": "20261230-192755-the-camper-on-day-one",
+  "script": {
+    "title": "The Camper, On Day One",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "The camper. It owns a bed, and has chosen the ground.",
+        "queries": [],
+        "clip_ids": [
+          6267785
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "The instructions have been thrown away. This is tradition.",
+        "queries": [],
+        "clip_ids": [
+          6317334
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "It has made fire. It will be talking about this for weeks.",
+        "queries": [],
+        "clip_ids": [
+          4902038
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Morning. It slept for eleven minutes. It says the air is wonderful.",
+        "queries": [],
+        "clip_ids": [
+          39944607
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "documentary",
+    "outro": ""
+  }
+}

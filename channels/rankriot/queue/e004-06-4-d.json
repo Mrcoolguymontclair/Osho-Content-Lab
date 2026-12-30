@@ -1,0 +1,125 @@
+{
+  "title": "3 Space Questions, No Guessing",
+  "description": "3 Space Questions, No Guessing\n\nClips: Nicola Narracci, savia, Iceberg San, Anastasiia Kasina, RDNE Stock project\n\nSources:\nhttps://en.wikipedia.org/wiki/Venus\nhttps://en.wikipedia.org/wiki/Sun\nhttps://en.wikipedia.org/wiki/Olympus_Mons",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "d",
+  "follows": "",
+  "review": "20261230-192905-3-space-questions-no-guessing",
+  "script": {
+    "title": "3 Space Questions, No Guessing",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "Venus",
+        "narration": "Which planet is the hottest?",
+        "queries": [],
+        "clip_ids": [
+          40247704,
+          39417487
+        ],
+        "options": [
+          "Mercury",
+          "Venus",
+          "Mars"
+        ],
+        "reveal": "Venus. Its thick air traps the heat."
+      },
+      {
+        "rank": null,
+        "name": "8 minutes",
+        "narration": "How long does sunlight take to reach us?",
+        "queries": [],
+        "clip_ids": [
+          37944582,
+          20349219
+        ],
+        "options": [
+          "8 seconds",
+          "8 minutes",
+          "8 hours"
+        ],
+        "reveal": "About eight minutes. You're seeing the past."
+      },
+      {
+        "rank": null,
+        "name": "Mars",
+        "narration": "Where is the tallest known volcano?",
+        "queries": [],
+        "clip_ids": [
+          39904534,
+          8474658
+        ],
+        "options": [
+          "Hawaii",
+          "Iceland",
+          "Mars"
+        ],
+        "reveal": "Mars. It's more than twice as tall as Everest."
+      }
+    ],
+    "format": "quiz",
+    "outro": "How many did you get?"
+  },
+  "facts": [
+    {
+      "part": "1",
+      "claim": "Venus is a planet.",
+      "article": "Venus",
+      "verdict": "supported",
+      "quote": "Venus is the second planet from the Sun.",
+      "url": "https://en.wikipedia.org/wiki/Venus"
+    },
+    {
+      "part": "1",
+      "claim": "Venus is the hottest planet.",
+      "article": "Venus",
+      "verdict": "supported",
+      "quote": "making it the hottest planet in the solar system.",
+      "url": "https://en.wikipedia.org/wiki/Venus"
+    },
+    {
+      "part": "1",
+      "claim": "Venus has a thick atmosphere that traps heat.",
+      "article": "Venus",
+      "verdict": "supported",
+      "quote": "its atmosphere is far thicker and denser than that of any other rocky body in the Solar System.",
+      "url": "https://en.wikipedia.org/wiki/Venus"
+    },
+    {
+      "part": "2",
+      "claim": "Sunlight takes about eight minutes to reach Earth.",
+      "article": "Sun",
+      "verdict": "supported",
+      "quote": "Its mean distance from Earth is about 1.496×108 kilometres or about 8 light-minutes.",
+      "url": "https://en.wikipedia.org/wiki/Sun"
+    },
+    {
+      "part": "2",
+      "claim": "When you look at the Sun, you are seeing the past.",
+      "article": "Sun",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "3",
+      "claim": "The tallest known volcano is on Mars.",
+      "article": "Olympus Mons",
+      "verdict": "supported",
+      "quote": "It is Mars's tallest volcano, its tallest planetary mountain, and is approximately tied with Rheasilvia on Vesta as the tallest mountain currently discovered in the Solar System.",
+      "url": "https://en.wikipedia.org/wiki/Olympus_Mons"
+    },
+    {
+      "part": "3",
+      "claim": "The tallest known volcano on Mars is more than twice as tall as Mount Everest.",
+      "article": "Olympus Mons",
+      "verdict": "supported",
+      "quote": "As measured by the Mars Orbiter Laser Altimeter (MOLA), it is 21.287 kilometres (69,840 ft) high, about 2.5 times the elevation of Mount Everest above sea level.",
+      "url": "https://en.wikipedia.org/wiki/Olympus_Mons"
+    }
+  ],
+  "vouched": true
+}

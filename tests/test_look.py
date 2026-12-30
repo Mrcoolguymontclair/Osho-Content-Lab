@@ -11,6 +11,7 @@ from studio.footage import Clip
     ("goose", {"animal": "Canada goose", "count": 1, "seen": "clear"}, True, ""),
     ("llama", {"animal": "alpaca", "count": 1, "seen": "clear"}, True, ""),
     ("The Pelican", {"animal": "pelican", "count": 1, "seen": "clear"}, False, ""),
+    ("The Hermit Crab", {"animal": "crab", "count": 1, "seen": "clear"}, False, ""),
     ("sloth", {"animal": "sloth bear", "count": 1, "seen": "clear"}, False, "looks like"),
     ("cow", {"animal": "cow", "count": 1, "seen": "small"}, False, "small"),
     ("camel", {"animal": "camel", "count": 6, "seen": "clear"}, True, "6 of them"),

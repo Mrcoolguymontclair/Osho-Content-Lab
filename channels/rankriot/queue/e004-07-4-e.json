@@ -1,0 +1,62 @@
+{
+  "title": "Everyone In The Group Chat",
+  "description": "Everyone In The Group Chat\n\nClips: Joolsmagools  ®️, Doğan Alpaslan  Demir, Marsel Sharipov, Mr Catographer",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "e",
+  "follows": "",
+  "review": "20261230-192854-everyone-in-the-group-chat",
+  "script": {
+    "title": "Everyone In The Group Chat",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one who reads it and never replies",
+        "queries": [],
+        "clip_ids": [
+          36235166
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one sending forty messages in a row",
+        "queries": [],
+        "clip_ids": [
+          34775806
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one who replies three days later",
+        "queries": [],
+        "clip_ids": [
+          14042350
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "me, muting it until Friday",
+        "queries": [],
+        "clip_ids": [
+          36560278
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "captions",
+    "outro": ""
+  }
+}

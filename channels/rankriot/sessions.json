@@ -49,6 +49,11 @@
       "on": "2026-12-29T19:40+00:00",
       "minutes": 20,
       "did": "Made and queued 10 format-test videos, two of each kind (25 of 40 now). Fixed a crash and false warnings in the picture check. The fact checker caught a wrong size for the smallest bone."
+    },
+    {
+      "on": "2026-12-30T19:44+00:00",
+      "minutes": 22,
+      "did": "Made and queued 10 format-test videos, two of each kind (35 of 40 now). Read the first finished video: 40% stayed past the start, 43% of those reached the end. Scored a test idea about the opening. Checked facts by hand and corrected two that were too strong."
     }
   ]
 }

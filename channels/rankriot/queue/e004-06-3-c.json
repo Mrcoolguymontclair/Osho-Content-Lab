@@ -1,0 +1,62 @@
+{
+  "title": "The Commuter, At Rush Hour",
+  "description": "The Commuter, At Rush Hour\n\nClips: Shruthi Pradeep, Ankit, Maurice Supple, namyoung  kim",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "c",
+  "follows": "",
+  "review": "20261230-192701-the-commuter-at-rush-hour",
+  "script": {
+    "title": "The Commuter, At Rush Hour",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Rush hour. They travel in enormous herds, and never speak.",
+        "queries": [],
+        "clip_ids": [
+          37804088
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "This one waits exactly where the door will open. It is wrong by one meter.",
+        "queries": [],
+        "clip_ids": [
+          16057778
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "On board, eye contact must be avoided at all costs.",
+        "queries": [],
+        "clip_ids": [
+          31273245
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Tomorrow, it will do all of this again. In the other direction, too.",
+        "queries": [],
+        "clip_ids": [
+          35119650
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "documentary",
+    "outro": ""
+  }
+}

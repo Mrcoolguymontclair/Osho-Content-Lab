@@ -1,0 +1,109 @@
+{
+  "title": "3 Cat And Dog Questions",
+  "description": "3 Cat And Dog Questions\n\nClips: Rin Gakusho, Bade Saba, Doğan Alpaslan  Demir, MikeGz\n\nSources:\nhttps://en.wikipedia.org/wiki/Taste\nhttps://en.wikipedia.org/wiki/Cat",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "d",
+  "follows": "",
+  "review": "20261230-194014-3-cat-and-dog-questions",
+  "script": {
+    "title": "3 Cat And Dog Questions",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "Sweet",
+        "narration": "Which taste can't a cat taste?",
+        "queries": [],
+        "clip_ids": [
+          20032542,
+          30818992
+        ],
+        "options": [
+          "Salty",
+          "Bitter",
+          "Sweet"
+        ],
+        "reveal": "Sweet. Your cake is safe."
+      },
+      {
+        "rank": null,
+        "name": "Its nose",
+        "narration": "What part of a dog works like a fingerprint?",
+        "queries": [],
+        "clip_ids": [
+          33772963,
+          29844968
+        ],
+        "options": [
+          "Its nose",
+          "Its paw",
+          "Its ear"
+        ],
+        "reveal": "The nose. Its pattern can tell one dog from another."
+      },
+      {
+        "rank": null,
+        "name": "Five",
+        "narration": "How many toes are on a cat's front paw?",
+        "queries": [],
+        "clip_ids": [
+          30588696,
+          19596980
+        ],
+        "options": [
+          "Four",
+          "Five",
+          "Six"
+        ],
+        "reveal": "Five. The back paws only have four."
+      }
+    ],
+    "format": "quiz",
+    "outro": "How many did you get?"
+  },
+  "facts": [
+    {
+      "part": "1",
+      "claim": "A cat cannot taste sweet.",
+      "article": "Taste (biology)",
+      "verdict": "supported",
+      "quote": "Not all mammals share the same tastes: some rodents can taste starch (which humans cannot), cats cannot taste sweetness, and several other carnivores, including hyenas, dolphins, and sea lions, have lost the ability to sense up to four of their ancestral five basic tastes.",
+      "url": "https://en.wikipedia.org/wiki/Taste"
+    },
+    {
+      "part": "2",
+      "claim": "A dog's nose works like a fingerprint.",
+      "article": "Canine nose",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "2",
+      "claim": "The pattern of a dog's nose can distinguish one dog from another.",
+      "article": "Canine nose",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "3",
+      "claim": "A cat has five toes on its front paw.",
+      "article": "Cat",
+      "verdict": "supported",
+      "quote": "Most cats have five claws on their front paws and four on their rear paws.",
+      "url": "https://en.wikipedia.org/wiki/Cat"
+    },
+    {
+      "part": "3",
+      "claim": "A cat has four toes on its back paws.",
+      "article": "Cat",
+      "verdict": "supported",
+      "quote": "Most cats have five claws on their front paws and four on their rear paws.",
+      "url": "https://en.wikipedia.org/wiki/Cat"
+    }
+  ],
+  "vouched": true
+}

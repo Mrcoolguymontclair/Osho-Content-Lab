@@ -1,0 +1,62 @@
+{
+  "title": "The Family Road Trip",
+  "description": "The Family Road Trip\n\nClips: IRINA, Chapialinskaya Hanna, kaboompics, Uğur Gallenkuş",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "e",
+  "follows": "",
+  "review": "20261230-192835-the-family-road-trip",
+  "script": {
+    "title": "The Family Road Trip",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one who called the window seat",
+        "queries": [],
+        "clip_ids": [
+          39478115
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the two who won't stop fighting",
+        "queries": [],
+        "clip_ids": [
+          29792902
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one asleep before the highway",
+        "queries": [],
+        "clip_ids": [
+          5994137
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "me, who said we'd be early",
+        "queries": [],
+        "clip_ids": [
+          31402327
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "captions",
+    "outro": ""
+  }
+}

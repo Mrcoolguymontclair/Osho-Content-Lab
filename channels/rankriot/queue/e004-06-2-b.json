@@ -1,0 +1,121 @@
+{
+  "title": "3 Animals That Sound Made Up",
+  "description": "3 Animals That Sound Made Up\n\nClips: Petra Nesti, Viktoria B., Tường Chopper, Hao Le\n\nSources:\nhttps://en.wikipedia.org/wiki/Butterfly\nhttps://en.wikipedia.org/wiki/Hummingbird\nhttps://en.wikipedia.org/wiki/Echidna",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "b",
+  "follows": "",
+  "review": "20261230-194135-3-animals-that-sound-made-up",
+  "script": {
+    "title": "3 Animals That Sound Made Up",
+    "hook": "One of these animals tastes things with its feet.",
+    "items": [
+      {
+        "rank": 3,
+        "name": "Hummingbird",
+        "narration": "It can hover in place, fly sideways, and even fly backwards.",
+        "queries": [],
+        "clip_ids": [
+          11850198,
+          11850197
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "Echidna",
+        "narration": "It's a mammal, just like you. It also lays eggs.",
+        "queries": [],
+        "clip_ids": [
+          20407518,
+          20407518
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "Butterfly",
+        "narration": "Its feet can taste. It lands on a leaf to find out if it's food.",
+        "queries": [],
+        "clip_ids": [
+          34697316,
+          33858168
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "ranking",
+    "outro": ""
+  },
+  "facts": [
+    {
+      "part": "hook",
+      "claim": "Butterfly tastes things with its feet.",
+      "article": "Butterfly",
+      "verdict": "supported",
+      "quote": "A butterfly's sense of taste is coordinated by chemoreceptors on the tarsi, or feet, which work only on contact, and are used to determine whether an egg-laying insect's offspring will be able to feed on a leaf before eggs are laid on it.",
+      "url": "https://en.wikipedia.org/wiki/Butterfly"
+    },
+    {
+      "part": "3",
+      "claim": "Hummingbird can hover in place.",
+      "article": "Hummingbird",
+      "verdict": "supported",
+      "quote": "They hover at rapid wing-flapping rates, which vary from around 12 beats per second in the largest species to 99 per second in small hummingbirds.",
+      "url": "https://en.wikipedia.org/wiki/Hummingbird"
+    },
+    {
+      "part": "3",
+      "claim": "Hummingbird can fly sideways.",
+      "article": "Hummingbird",
+      "verdict": "supported",
+      "quote": "Hummingbirds have compact bodies with relatively long, bladelike wings having anatomical structure enabling helicopter-like flight in any direction, including the ability to hover.",
+      "url": "https://en.wikipedia.org/wiki/Hummingbird"
+    },
+    {
+      "part": "3",
+      "claim": "Hummingbird can fly backwards.",
+      "article": "Hummingbird",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "2",
+      "claim": "Echidna is a mammal.",
+      "article": "Echidna",
+      "verdict": "supported",
+      "quote": "Echidnas (), sometimes known as spiny anteaters, are quill-covered monotremes (egg-laying mammals) belonging to the family Tachyglossidae,",
+      "url": "https://en.wikipedia.org/wiki/Echidna"
+    },
+    {
+      "part": "2",
+      "claim": "Echidna lays eggs.",
+      "article": "Echidna",
+      "verdict": "supported",
+      "quote": "The female lays a single soft-shelled, leathery egg 22 days after mating, and deposits it directly into her pouch.",
+      "url": "https://en.wikipedia.org/wiki/Echidna"
+    },
+    {
+      "part": "1",
+      "claim": "Butterfly's feet can taste.",
+      "article": "Butterfly",
+      "verdict": "supported",
+      "quote": "A butterfly's sense of taste is coordinated by chemoreceptors on the tarsi, or feet, which work only on contact, and are used to determine whether an egg-laying insect's offspring will be able to feed on a leaf before eggs are laid on it.",
+      "url": "https://en.wikipedia.org/wiki/Butterfly"
+    },
+    {
+      "part": "1",
+      "claim": "Butterfly lands on a leaf to find out if it's food.",
+      "article": "Butterfly",
+      "verdict": "supported",
+      "quote": "A butterfly's sense of taste is coordinated by chemoreceptors on the tarsi, or feet, which work only on contact, and are used to determine whether an egg-laying insect's offspring will be able to feed on a leaf before eggs are laid on it.",
+      "url": "https://en.wikipedia.org/wiki/Butterfly"
+    }
+  ],
+  "vouched": true
+}

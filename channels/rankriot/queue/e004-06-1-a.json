@@ -1,0 +1,51 @@
+{
+  "title": "Worst Roommates, Ranked",
+  "description": "Worst Roommates, Ranked\n\nClips: Amine İspir, Irina Фея, Alina Vilchenko",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "a",
+  "follows": "",
+  "review": "20261230-192633-worst-roommates-ranked",
+  "script": {
+    "title": "Worst Roommates, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Cow",
+        "narration": "Ate the lawn. Then she started on the couch.",
+        "queries": [],
+        "clip_ids": [
+          15393637
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "The Hedgehog",
+        "narration": "Popped the air mattress. Then he popped the new one.",
+        "queries": [],
+        "clip_ids": [
+          37923768
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "The Cat",
+        "narration": "Broke every glass we own. He looked at me each time.",
+        "queries": [],
+        "clip_ids": [
+          15159137
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "His name isn't even on the lease."
+  }
+}

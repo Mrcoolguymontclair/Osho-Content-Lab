@@ -1,0 +1,51 @@
+{
+  "title": "Worst Realtors, Ranked",
+  "description": "Worst Realtors, Ranked\n\nClips: Hanish D, Gedikart, Abeer H",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "a",
+  "follows": "",
+  "review": "20261230-192932-worst-realtors-ranked",
+  "script": {
+    "title": "Worst Realtors, Ranked",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Snail",
+        "narration": "The house tour took nine hours. It was one room.",
+        "queries": [],
+        "clip_ids": [
+          34399644
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "The Bee",
+        "narration": "Called the place cozy. It has forty thousand roommates.",
+        "queries": [],
+        "clip_ids": [
+          37449875
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "The Hermit Crab",
+        "narration": "Found me the perfect home. Then he moved into it.",
+        "queries": [],
+        "clip_ids": [
+          28125243
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "I'm moving back in with my parents."
+  }
+}

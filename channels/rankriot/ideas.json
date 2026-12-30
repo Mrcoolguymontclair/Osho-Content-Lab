@@ -80,6 +80,15 @@
       "days": 10.0,
       "why": "Both formats so far are deadpan animal jokes. A better kind of video could multiply views; titles and endings only add to one, so this goes before them",
       "on": "2026-12-28"
+    },
+    {
+      "question": "Does opening on the funniest line, before any title or count, stop more people swiping away?",
+      "goal": 6,
+      "gain": 5,
+      "chance": 40,
+      "days": 6.0,
+      "why": "The first finished video lost 60% of people at the start, and only 43% of the rest reached the end. One video so far, so score it again when there are 12",
+      "on": "2026-12-30"
     }
   ]
 }

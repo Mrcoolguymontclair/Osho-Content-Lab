@@ -1,0 +1,105 @@
+{
+  "title": "3 Landmarks With A Secret",
+  "description": "3 Landmarks With A Secret\n\nClips: Jose Luis Araya Picado, Stephan Leuzinger, Zsolt Bodnár, Sarowar Hussain, Amit Tandel, Nature&Travel\n\nSources:\nhttps://en.wikipedia.org/wiki/Big_Ben",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "b",
+  "follows": "",
+  "review": "20261230-194333-3-landmarks-with-a-secret",
+  "script": {
+    "title": "3 Landmarks With A Secret",
+    "hook": "One of these landmarks is named after something you can't see.",
+    "items": [
+      {
+        "rank": 3,
+        "name": "Eiffel Tower",
+        "narration": "It gets a tiny bit taller every summer. The heat makes its iron expand.",
+        "queries": [],
+        "clip_ids": [
+          40692425,
+          31513525
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "Statue of Liberty",
+        "narration": "It wasn't always green. It started out the color of a new penny.",
+        "queries": [],
+        "clip_ids": [
+          5423919,
+          35194304
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "Big Ben",
+        "narration": "The name first belonged to the huge bell inside, not to the tower itself.",
+        "queries": [],
+        "clip_ids": [
+          39282852,
+          29808462
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "ranking",
+    "outro": ""
+  },
+  "facts": [
+    {
+      "part": "hook",
+      "claim": "The Statue of Liberty, located on Liberty Island in New York Harbor, is named after something you can't see.",
+      "article": "Statue of Liberty",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "3",
+      "claim": "The Eiffel Tower, located in Paris, France, gets a tiny bit taller every summer.",
+      "article": "Eiffel Tower",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "3",
+      "claim": "The heat causes the iron of the Eiffel Tower to expand, making it taller each summer.",
+      "article": "Eiffel Tower",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "2",
+      "claim": "The Statue of Liberty, located on Liberty Island in New York Harbor, wasn't always green.",
+      "article": "Statue of Liberty",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "2",
+      "claim": "The Statue of Liberty started out the color of a new penny.",
+      "article": "Statue of Liberty",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "1",
+      "claim": "The name Big Ben first belonged to the huge bell inside the Elizabeth Tower in London, England, not to the tower itself.",
+      "article": "Big Ben",
+      "verdict": "supported",
+      "quote": "Big Ben is the nickname for the Great Bell of the Great Clock of Westminster, and, by extension, for the clock tower that stands at the north end of the Palace of Westminster in London, England.",
+      "url": "https://en.wikipedia.org/wiki/Big_Ben"
+    }
+  ],
+  "vouched": true
+}
