@@ -7,7 +7,7 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Measure | Number |
 |---|---|
 | Posted | 25 |
-| Views so far | 22721 |
+| Views so far | 22781 |
 | Subscribers | 20 |
 | Waiting to post | 63 |
 | In reserve | 12 |
@@ -47,7 +47,9 @@ Score = how much it could help x its chance / the days it adds. The numbers are 
 
 ## Are the tests big enough?
 
-Not known yet: it needs stats on at least 4 videos of one side.
+Stayed: videos on the same side vary by 21% of their average, so 12 a side would notice a real 20% gain 70% of the time and a 10% gain 28%.
+
+Watched: videos on the same side vary by 11% of their average, so 12 a side would notice a real 20% gain 96% of the time and a 10% gain 47%.
 
 ## What viewers said
 
