@@ -3,12 +3,12 @@
  "status": "running",
  "problem": "",
  "last_error": "",
- "last_run": "2026-12-31T23:56:55+00:00",
+ "last_run": "2027-01-01T00:56:36+00:00",
  "said": [
   "Connected to RankRiot",
   "Measured 0 videos",
   "Took 0 deep readings",
-  "Not posting: today's 4 already posted",
+  "Saved who watches the channel this month",
   "Read 1 comments on recent videos"
  ],
  "first_hour": 13,
@@ -17,7 +17,8 @@
   "2026-12-28": 15,
   "2026-12-29": 16,
   "2026-12-30": 18,
-  "2026-12-31": 20
+  "2026-12-31": 20,
+  "2027-01-01": 20
  },
  "posts_a_day": 4,
  "next_post": "2027-01-01T13:11+00:00",
@@ -68,7 +69,8 @@
     "2026-12-28T19:36+00:00": 1047,
     "2026-12-29T08:30+00:00": 1047,
     "2026-12-30T00:43+00:00": 1048,
-    "2026-12-31T00:49+00:00": 1048
+    "2026-12-31T00:49+00:00": 1048,
+    "2027-01-01T00:56+00:00": 1048
    },
    "stats": {
     "views": 1044,
@@ -147,7 +149,8 @@
     "2026-12-29T14:41+00:00": 408,
     "2026-12-29T15:41+00:00": 408,
     "2026-12-30T00:43+00:00": 409,
-    "2026-12-31T00:49+00:00": 410
+    "2026-12-31T00:49+00:00": 410,
+    "2027-01-01T00:56+00:00": 410
    },
    "stats": {
     "views": 409,
@@ -229,7 +232,8 @@
     "2026-12-29T17:42+00:00": 1251,
     "2026-12-29T18:42+00:00": 1251,
     "2026-12-30T00:43+00:00": 1254,
-    "2026-12-31T00:49+00:00": 1254
+    "2026-12-31T00:49+00:00": 1254,
+    "2027-01-01T00:56+00:00": 1254
    },
    "stats": {
     "views": 1250,
@@ -312,7 +316,8 @@
     "2026-12-29T21:13+00:00": 919,
     "2026-12-29T21:42+00:00": 919,
     "2026-12-30T00:43+00:00": 918,
-    "2026-12-31T00:49+00:00": 918
+    "2026-12-31T00:49+00:00": 918,
+    "2027-01-01T00:56+00:00": 918
    },
    "stats": {
     "views": 918,
@@ -405,7 +410,8 @@
     "2026-12-30T10:46+00:00": 1227,
     "2026-12-30T11:47+00:00": 1227,
     "2026-12-30T12:47+00:00": 1230,
-    "2026-12-31T00:49+00:00": 1231
+    "2026-12-31T00:49+00:00": 1231,
+    "2027-01-01T00:56+00:00": 1238
    },
    "stats": null,
    "seconds": 18.6,
@@ -487,7 +493,8 @@
     "2026-12-30T13:48+00:00": 1041,
     "2026-12-30T14:47+00:00": 1041,
     "2026-12-30T15:48+00:00": 1041,
-    "2026-12-31T00:49+00:00": 1041
+    "2026-12-31T00:49+00:00": 1041,
+    "2027-01-01T00:56+00:00": 1041
    },
    "stats": null,
    "seconds": 19.5,
@@ -567,7 +574,8 @@
     "2026-12-30T16:48+00:00": 425,
     "2026-12-30T17:48+00:00": 425,
     "2026-12-30T18:49+00:00": 425,
-    "2026-12-31T00:49+00:00": 426
+    "2026-12-31T00:49+00:00": 426,
+    "2027-01-01T00:56+00:00": 426
    },
    "stats": null,
    "seconds": 19.07,
@@ -582,7 +590,7 @@
    "arm": "a",
    "also": null,
    "at": "2026-12-27T22:32:28+00:00",
-   "views_now": 1188,
+   "views_now": 1187,
    "likes_now": 13,
    "comments_now": 0,
    "views": {
@@ -649,7 +657,8 @@
     "2026-12-30T20:47+00:00": 1188,
     "2026-12-30T20:49+00:00": 1188,
     "2026-12-30T21:49+00:00": 1191,
-    "2026-12-31T00:49+00:00": 1188
+    "2026-12-31T00:49+00:00": 1188,
+    "2027-01-01T00:56+00:00": 1187
    },
    "stats": null,
    "seconds": 18.23,
@@ -733,7 +742,8 @@
     "2026-12-31T00:49+00:00": 1105,
     "2026-12-31T01:02+00:00": 1105,
     "2026-12-31T01:50+00:00": 1105,
-    "2026-12-31T02:50+00:00": 1105
+    "2026-12-31T02:50+00:00": 1105,
+    "2027-01-01T00:56+00:00": 1105
    },
    "stats": null,
    "seconds": 18.87,
@@ -826,7 +836,8 @@
     "2026-12-31T09:52+00:00": 752,
     "2026-12-31T10:53+00:00": 752,
     "2026-12-31T11:53+00:00": 752,
-    "2026-12-31T12:53+00:00": 752
+    "2026-12-31T12:53+00:00": 752,
+    "2027-01-01T00:56+00:00": 752
    },
    "stats": null,
    "seconds": 19.4,
@@ -918,7 +929,8 @@
     "2026-12-31T12:53+00:00": 926,
     "2026-12-31T13:54+00:00": 926,
     "2026-12-31T14:54+00:00": 926,
-    "2026-12-31T15:54+00:00": 927
+    "2026-12-31T15:54+00:00": 927,
+    "2027-01-01T00:56+00:00": 928
    },
    "stats": null,
    "seconds": 20.2,
@@ -933,7 +945,7 @@
    "arm": "a",
    "also": {},
    "at": "2026-12-28T19:37:15+00:00",
-   "views_now": 1823,
+   "views_now": 1828,
    "likes_now": 22,
    "comments_now": 0,
    "views": {
@@ -1010,7 +1022,8 @@
     "2026-12-31T15:54+00:00": 1817,
     "2026-12-31T16:54+00:00": 1817,
     "2026-12-31T17:54+00:00": 1820,
-    "2026-12-31T18:55+00:00": 1821
+    "2026-12-31T18:55+00:00": 1821,
+    "2027-01-01T00:56+00:00": 1828
    },
    "stats": null,
    "seconds": 17.03,
@@ -1095,7 +1108,8 @@
     "2026-12-31T20:56+00:00": 1359,
     "2026-12-31T21:56+00:00": 1368,
     "2026-12-31T22:56+00:00": 1368,
-    "2026-12-31T23:56+00:00": 1373
+    "2026-12-31T23:56+00:00": 1373,
+    "2027-01-01T00:56+00:00": 1373
    },
    "stats": null,
    "seconds": 17.07,
@@ -1110,7 +1124,7 @@
    "arm": "b",
    "also": {},
    "at": "2026-12-29T16:42:35+00:00",
-   "views_now": 1551,
+   "views_now": 1553,
    "likes_now": 32,
    "comments_now": 1,
    "views": {
@@ -1176,7 +1190,8 @@
     "2026-12-31T20:56+00:00": 1551,
     "2026-12-31T21:56+00:00": 1551,
     "2026-12-31T22:56+00:00": 1551,
-    "2026-12-31T23:56+00:00": 1551
+    "2026-12-31T23:56+00:00": 1551,
+    "2027-01-01T00:56+00:00": 1553
    },
    "stats": null,
    "seconds": 19.13,
@@ -1191,7 +1206,7 @@
    "arm": "b",
    "also": {},
    "at": "2026-12-29T19:43:05+00:00",
-   "views_now": 272,
+   "views_now": 286,
    "likes_now": 6,
    "comments_now": 0,
    "views": {
@@ -1254,7 +1269,8 @@
     "2026-12-31T20:56+00:00": 272,
     "2026-12-31T21:56+00:00": 283,
     "2026-12-31T22:56+00:00": 272,
-    "2026-12-31T23:56+00:00": 272
+    "2026-12-31T23:56+00:00": 272,
+    "2027-01-01T00:56+00:00": 286
    },
    "stats": null,
    "seconds": 19.9,
@@ -1269,7 +1285,7 @@
    "arm": "a",
    "also": {},
    "at": "2026-12-29T22:43:49+00:00",
-   "views_now": 914,
+   "views_now": 945,
    "likes_now": 12,
    "comments_now": 0,
    "views": {
@@ -1327,7 +1343,8 @@
     "2026-12-31T20:56+00:00": 910,
     "2026-12-31T21:56+00:00": 914,
     "2026-12-31T22:56+00:00": 910,
-    "2026-12-31T23:56+00:00": 914
+    "2026-12-31T23:56+00:00": 914,
+    "2027-01-01T00:56+00:00": 945
    },
    "stats": null,
    "seconds": 17.2,
@@ -1396,7 +1413,8 @@
     "2026-12-31T20:56+00:00": 940,
     "2026-12-31T21:56+00:00": 940,
     "2026-12-31T22:56+00:00": 940,
-    "2026-12-31T23:56+00:00": 943
+    "2026-12-31T23:56+00:00": 943,
+    "2027-01-01T00:56+00:00": 943
    },
    "stats": null,
    "seconds": 16.23,
@@ -1453,7 +1471,8 @@
     "2026-12-31T20:56+00:00": 1144,
     "2026-12-31T21:56+00:00": 1144,
     "2026-12-31T22:56+00:00": 1150,
-    "2026-12-31T23:56+00:00": 1150
+    "2026-12-31T23:56+00:00": 1150,
+    "2027-01-01T00:56+00:00": 1150
    },
    "stats": null,
    "seconds": 22.67,
@@ -1468,7 +1487,7 @@
    "arm": "b",
    "also": {},
    "at": "2026-12-30T16:49:13+00:00",
-   "views_now": 795,
+   "views_now": 798,
    "likes_now": 7,
    "comments_now": 0,
    "views": {
@@ -1507,7 +1526,8 @@
     "2026-12-31T20:56+00:00": 795,
     "2026-12-31T21:56+00:00": 795,
     "2026-12-31T22:56+00:00": 795,
-    "2026-12-31T23:56+00:00": 795
+    "2026-12-31T23:56+00:00": 795,
+    "2027-01-01T00:56+00:00": 798
    },
    "stats": null,
    "seconds": 23.37,
@@ -1522,8 +1542,8 @@
    "arm": "a",
    "also": {},
    "at": "2026-12-30T19:49:40+00:00",
-   "views_now": 445,
-   "likes_now": 3,
+   "views_now": 449,
+   "likes_now": 4,
    "comments_now": 0,
    "views": {
     "2026-12-30T20:13+00:00": 157,
@@ -1558,7 +1578,8 @@
     "2026-12-31T20:56+00:00": 411,
     "2026-12-31T21:56+00:00": 411,
     "2026-12-31T22:56+00:00": 411,
-    "2026-12-31T23:56+00:00": 445
+    "2026-12-31T23:56+00:00": 445,
+    "2027-01-01T00:56+00:00": 449
    },
    "stats": null,
    "seconds": 18.47,
@@ -1601,7 +1622,8 @@
     "2026-12-31T20:56+00:00": 710,
     "2026-12-31T21:56+00:00": 729,
     "2026-12-31T22:56+00:00": 729,
-    "2026-12-31T23:56+00:00": 729
+    "2026-12-31T23:56+00:00": 729,
+    "2027-01-01T00:56+00:00": 729
    },
    "stats": null,
    "seconds": 17.13,
@@ -1631,7 +1653,8 @@
     "2026-12-31T20:56+00:00": 299,
     "2026-12-31T21:56+00:00": 347,
     "2026-12-31T22:56+00:00": 347,
-    "2026-12-31T23:56+00:00": 347
+    "2026-12-31T23:56+00:00": 347,
+    "2027-01-01T00:56+00:00": 347
    },
    "stats": null,
    "seconds": 22.93,
@@ -1646,7 +1669,7 @@
    "arm": "b",
    "also": {},
    "at": "2026-12-31T16:55:17+00:00",
-   "views_now": 550,
+   "views_now": 585,
    "likes_now": 10,
    "comments_now": 0,
    "views": {
@@ -1658,7 +1681,8 @@
     "2026-12-31T20:56+00:00": 294,
     "2026-12-31T21:56+00:00": 303,
     "2026-12-31T22:56+00:00": 420,
-    "2026-12-31T23:56+00:00": 550
+    "2026-12-31T23:56+00:00": 550,
+    "2027-01-01T00:56+00:00": 585
    },
    "stats": null,
    "seconds": 21.3,
@@ -1673,7 +1697,7 @@
    "arm": "a",
    "also": {},
    "at": "2026-12-31T19:56:13+00:00",
-   "views_now": 815,
+   "views_now": 887,
    "likes_now": 18,
    "comments_now": 0,
    "views": {
@@ -1682,7 +1706,8 @@
     "2026-12-31T20:56+00:00": 169,
     "2026-12-31T21:56+00:00": 537,
     "2026-12-31T22:56+00:00": 672,
-    "2026-12-31T23:56+00:00": 815
+    "2026-12-31T23:56+00:00": 815,
+    "2027-01-01T00:56+00:00": 887
    },
    "stats": null,
    "seconds": 15.8,
@@ -1796,19 +1821,19 @@
   ]
  },
  "who": {
-  "read": "2026-12-29T08:30+00:00",
-  "from": "2026-09-28",
-  "to": "2026-12-26",
+  "read": "2027-01-01T00:56+00:00",
+  "from": "2026-10-01",
+  "to": "2026-12-29",
   "ages": [
    {
     "ageGroup": "age13-17",
     "gender": "female",
-    "viewerPercentage": 6.1
+    "viewerPercentage": 7
    },
    {
     "ageGroup": "age13-17",
     "gender": "male",
-    "viewerPercentage": 11.2
+    "viewerPercentage": 12.6
    },
    {
     "ageGroup": "age18-24",
@@ -1818,37 +1843,37 @@
    {
     "ageGroup": "age18-24",
     "gender": "male",
-    "viewerPercentage": 4
+    "viewerPercentage": 5.1
    },
    {
     "ageGroup": "age25-34",
     "gender": "female",
-    "viewerPercentage": 8.4
+    "viewerPercentage": 10.7
    },
    {
     "ageGroup": "age25-34",
     "gender": "male",
-    "viewerPercentage": 14.4
+    "viewerPercentage": 14.9
    },
    {
     "ageGroup": "age35-44",
     "gender": "female",
-    "viewerPercentage": 8.8
+    "viewerPercentage": 11.5
    },
    {
     "ageGroup": "age35-44",
     "gender": "male",
-    "viewerPercentage": 13.5
+    "viewerPercentage": 12.5
    },
    {
     "ageGroup": "age45-54",
     "gender": "female",
-    "viewerPercentage": 5.4
+    "viewerPercentage": 5
    },
    {
     "ageGroup": "age45-54",
     "gender": "male",
-    "viewerPercentage": 7.5
+    "viewerPercentage": 6.2
    },
    {
     "ageGroup": "age55-64",
@@ -1858,46 +1883,51 @@
    {
     "ageGroup": "age55-64",
     "gender": "male",
-    "viewerPercentage": 4.7
+    "viewerPercentage": 2.8
    },
    {
     "ageGroup": "age65-",
     "gender": "female",
-    "viewerPercentage": 6.1
+    "viewerPercentage": 3.7
    },
    {
     "ageGroup": "age65-",
     "gender": "male",
-    "viewerPercentage": 5
+    "viewerPercentage": 3.2
    }
   ],
   "devices": [
    {
     "deviceType": "DESKTOP",
-    "views": 169,
-    "estimatedMinutesWatched": 20
+    "views": 855,
+    "estimatedMinutesWatched": 118
    },
    {
     "deviceType": "TV",
-    "views": 375,
-    "estimatedMinutesWatched": 67
+    "views": 2968,
+    "estimatedMinutesWatched": 692
    },
    {
     "deviceType": "MOBILE",
-    "views": 2096,
-    "estimatedMinutesWatched": 211
+    "views": 9660,
+    "estimatedMinutesWatched": 1038
    },
    {
     "deviceType": "TABLET",
-    "views": 439,
-    "estimatedMinutesWatched": 45
+    "views": 2505,
+    "estimatedMinutesWatched": 333
    }
   ],
   "countries": [
    {
+    "country": "AE",
+    "views": 19,
+    "estimatedMinutesWatched": 2
+   },
+   {
     "country": "AU",
-    "views": 32,
-    "estimatedMinutesWatched": 4
+    "views": 199,
+    "estimatedMinutesWatched": 24
    },
    {
     "country": "BD",
@@ -1905,29 +1935,49 @@
     "estimatedMinutesWatched": 0
    },
    {
-    "country": "CA",
-    "views": 26,
+    "country": "BR",
+    "views": 34,
     "estimatedMinutesWatched": 3
    },
    {
+    "country": "CA",
+    "views": 217,
+    "estimatedMinutesWatched": 25
+   },
+   {
     "country": "DE",
-    "views": 33,
-    "estimatedMinutesWatched": 2
+    "views": 181,
+    "estimatedMinutesWatched": 22
    },
    {
     "country": "GB",
-    "views": 84,
-    "estimatedMinutesWatched": 11
+    "views": 440,
+    "estimatedMinutesWatched": 52
+   },
+   {
+    "country": "GR",
+    "views": 39,
+    "estimatedMinutesWatched": 7
    },
    {
     "country": "ID",
-    "views": 70,
-    "estimatedMinutesWatched": 2
+    "views": 495,
+    "estimatedMinutesWatched": 60
    },
    {
     "country": "IN",
-    "views": 50,
-    "estimatedMinutesWatched": 5
+    "views": 429,
+    "estimatedMinutesWatched": 40
+   },
+   {
+    "country": "IQ",
+    "views": 122,
+    "estimatedMinutesWatched": 6
+   },
+   {
+    "country": "KE",
+    "views": 79,
+    "estimatedMinutesWatched": 14
    },
    {
     "country": "MM",
@@ -1936,43 +1986,58 @@
    },
    {
     "country": "MX",
-    "views": 0,
-    "estimatedMinutesWatched": 0
+    "views": 35,
+    "estimatedMinutesWatched": 2
    },
    {
     "country": "MY",
+    "views": 75,
+    "estimatedMinutesWatched": 8
+   },
+   {
+    "country": "NL",
+    "views": 56,
+    "estimatedMinutesWatched": 5
+   },
+   {
+    "country": "PH",
+    "views": 475,
+    "estimatedMinutesWatched": 87
+   },
+   {
+    "country": "PL",
     "views": 0,
     "estimatedMinutesWatched": 0
    },
    {
-    "country": "NL",
-    "views": 24,
-    "estimatedMinutesWatched": 2
-   },
-   {
-    "country": "PH",
-    "views": 46,
-    "estimatedMinutesWatched": 4
-   },
-   {
     "country": "RO",
-    "views": 38,
-    "estimatedMinutesWatched": 4
+    "views": 113,
+    "estimatedMinutesWatched": 12
    },
    {
     "country": "SE",
-    "views": 21,
-    "estimatedMinutesWatched": 3
+    "views": 89,
+    "estimatedMinutesWatched": 12
    },
    {
     "country": "US",
-    "views": 1959,
-    "estimatedMinutesWatched": 236
+    "views": 10138,
+    "estimatedMinutesWatched": 1476
+   },
+   {
+    "country": "UZ",
+    "views": 34,
+    "estimatedMinutesWatched": 2
+   },
+   {
+    "country": "VN",
+    "views": 23,
+    "estimatedMinutesWatched": 3
    },
    {
     "country": "ZA",
-    "views": 28,
-    "estimatedMinutesWatched": 2
+    "views": 152,
+    "estimatedMinutesWatched": 16
    }
   ],
   "sources": [
@@ -1982,19 +2047,29 @@
     "estimatedMinutesWatched": 0
    },
    {
+    "insightTrafficSourceType": "SUBSCRIBER",
+    "views": 1,
+    "estimatedMinutesWatched": 0
+   },
+   {
     "insightTrafficSourceType": "YT_CHANNEL",
-    "views": 13,
-    "estimatedMinutesWatched": 2
+    "views": 46,
+    "estimatedMinutesWatched": 7
    },
    {
     "insightTrafficSourceType": "YT_SEARCH",
-    "views": 76,
-    "estimatedMinutesWatched": 6
+    "views": 400,
+    "estimatedMinutesWatched": 57
+   },
+   {
+    "insightTrafficSourceType": "RELATED_VIDEO",
+    "views": 2,
+    "estimatedMinutesWatched": 0
    },
    {
     "insightTrafficSourceType": "YT_OTHER_PAGE",
-    "views": 39,
-    "estimatedMinutesWatched": 5
+    "views": 134,
+    "estimatedMinutesWatched": 18
    },
    {
     "insightTrafficSourceType": "EXT_URL",
@@ -2003,8 +2078,8 @@
    },
    {
     "insightTrafficSourceType": "SHORTS",
-    "views": 2933,
-    "estimatedMinutesWatched": 330
+    "views": 15421,
+    "estimatedMinutesWatched": 2105
    },
    {
     "insightTrafficSourceType": "SOUND_PAGE",

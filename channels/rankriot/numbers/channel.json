@@ -52,5 +52,69 @@
    { "insightTrafficSourceType": "SHORTS", "views": 2933, "estimatedMinutesWatched": 330 },
    { "insightTrafficSourceType": "SOUND_PAGE", "views": 19, "estimatedMinutesWatched": 0 }
   ]
+ },
+ "2027-01": {
+  "read": "2027-01-01T00:56+00:00",
+  "from": "2026-10-01",
+  "to": "2026-12-29",
+  "ages": [
+   { "ageGroup": "age13-17", "gender": "female", "viewerPercentage": 7 },
+   { "ageGroup": "age13-17", "gender": "male", "viewerPercentage": 12.6 },
+   { "ageGroup": "age18-24", "gender": "female", "viewerPercentage": 2.8 },
+   { "ageGroup": "age18-24", "gender": "male", "viewerPercentage": 5.1 },
+   { "ageGroup": "age25-34", "gender": "female", "viewerPercentage": 10.7 },
+   { "ageGroup": "age25-34", "gender": "male", "viewerPercentage": 14.9 },
+   { "ageGroup": "age35-44", "gender": "female", "viewerPercentage": 11.5 },
+   { "ageGroup": "age35-44", "gender": "male", "viewerPercentage": 12.5 },
+   { "ageGroup": "age45-54", "gender": "female", "viewerPercentage": 5 },
+   { "ageGroup": "age45-54", "gender": "male", "viewerPercentage": 6.2 },
+   { "ageGroup": "age55-64", "gender": "female", "viewerPercentage": 2 },
+   { "ageGroup": "age55-64", "gender": "male", "viewerPercentage": 2.8 },
+   { "ageGroup": "age65-", "gender": "female", "viewerPercentage": 3.7 },
+   { "ageGroup": "age65-", "gender": "male", "viewerPercentage": 3.2 }
+  ],
+  "devices": [
+   { "deviceType": "DESKTOP", "views": 855, "estimatedMinutesWatched": 118 },
+   { "deviceType": "TV", "views": 2968, "estimatedMinutesWatched": 692 },
+   { "deviceType": "MOBILE", "views": 9660, "estimatedMinutesWatched": 1038 },
+   { "deviceType": "TABLET", "views": 2505, "estimatedMinutesWatched": 333 }
+  ],
+  "countries": [
+   { "country": "AE", "views": 19, "estimatedMinutesWatched": 2 },
+   { "country": "AU", "views": 199, "estimatedMinutesWatched": 24 },
+   { "country": "BD", "views": 0, "estimatedMinutesWatched": 0 },
+   { "country": "BR", "views": 34, "estimatedMinutesWatched": 3 },
+   { "country": "CA", "views": 217, "estimatedMinutesWatched": 25 },
+   { "country": "DE", "views": 181, "estimatedMinutesWatched": 22 },
+   { "country": "GB", "views": 440, "estimatedMinutesWatched": 52 },
+   { "country": "GR", "views": 39, "estimatedMinutesWatched": 7 },
+   { "country": "ID", "views": 495, "estimatedMinutesWatched": 60 },
+   { "country": "IN", "views": 429, "estimatedMinutesWatched": 40 },
+   { "country": "IQ", "views": 122, "estimatedMinutesWatched": 6 },
+   { "country": "KE", "views": 79, "estimatedMinutesWatched": 14 },
+   { "country": "MM", "views": 0, "estimatedMinutesWatched": 0 },
+   { "country": "MX", "views": 35, "estimatedMinutesWatched": 2 },
+   { "country": "MY", "views": 75, "estimatedMinutesWatched": 8 },
+   { "country": "NL", "views": 56, "estimatedMinutesWatched": 5 },
+   { "country": "PH", "views": 475, "estimatedMinutesWatched": 87 },
+   { "country": "PL", "views": 0, "estimatedMinutesWatched": 0 },
+   { "country": "RO", "views": 113, "estimatedMinutesWatched": 12 },
+   { "country": "SE", "views": 89, "estimatedMinutesWatched": 12 },
+   { "country": "US", "views": 10138, "estimatedMinutesWatched": 1476 },
+   { "country": "UZ", "views": 34, "estimatedMinutesWatched": 2 },
+   { "country": "VN", "views": 23, "estimatedMinutesWatched": 3 },
+   { "country": "ZA", "views": 152, "estimatedMinutesWatched": 16 }
+  ],
+  "sources": [
+   { "insightTrafficSourceType": "NO_LINK_OTHER", "views": 0, "estimatedMinutesWatched": 0 },
+   { "insightTrafficSourceType": "SUBSCRIBER", "views": 1, "estimatedMinutesWatched": 0 },
+   { "insightTrafficSourceType": "YT_CHANNEL", "views": 46, "estimatedMinutesWatched": 7 },
+   { "insightTrafficSourceType": "YT_SEARCH", "views": 400, "estimatedMinutesWatched": 57 },
+   { "insightTrafficSourceType": "RELATED_VIDEO", "views": 2, "estimatedMinutesWatched": 0 },
+   { "insightTrafficSourceType": "YT_OTHER_PAGE", "views": 134, "estimatedMinutesWatched": 18 },
+   { "insightTrafficSourceType": "EXT_URL", "views": 2, "estimatedMinutesWatched": 0 },
+   { "insightTrafficSourceType": "SHORTS", "views": 15421, "estimatedMinutesWatched": 2105 },
+   { "insightTrafficSourceType": "SOUND_PAGE", "views": 19, "estimatedMinutesWatched": 0 }
+  ]
  }
 }
