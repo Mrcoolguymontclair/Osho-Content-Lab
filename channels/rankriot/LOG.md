@@ -90,6 +90,7 @@ Every edited or rejected video, by its main fault.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2027-01-01 |  | Short faults at Google are waited out, and the alarm email needs two failed runs in a row | 1 of the last 24 hours' runs failed on a Google error (HTTP 500) that was gone by the next run, and it sent the owner several emails about nothing they could fix |
 | 2027-01-01 | e004 | Videos with an empty picture, such as a plain wall with nothing in it, now fail the render check | 1 of today's 5 new videos showed a blank yellow screen for about 2 seconds, and only a person looking caught it. The check flags that clip and none of 60 good ones |
 | 2027-01-01 | e004 | Known fault, not fixed yet: the fact check can call a claim wrong while quoting proof of it | 1 of 9 claims in the last two fact videos: 'a cow has one stomach', against a quote saying the same. A person had to vouch. Worth fixing only if quizzes or countdowns win the round |
 | 2026-12-30 |  | Covers get no more time for now | YouTube's first cover files: covers were shown 339 times in 4 days, while the same videos have about 12,000 views so far, nearly all from the Shorts feed, where no cover shows |
