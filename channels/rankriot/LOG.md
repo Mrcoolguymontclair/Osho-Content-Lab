@@ -16,7 +16,7 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Approved without edits | 0 |
 | Rejected | 21 |
 | Rejected after passing every check | 5 of 76 (counted from 2026-12-26) |
-| Work per posted video | 10 minutes (251 minutes, 26 videos) |
+| Work per posted video | 10 minutes (269 minutes, 26 videos) |
 | Median render time | 54s |
 
 ## Experiments
@@ -73,6 +73,7 @@ Every edited or rejected video, by its main fault.
 
 | When (UTC) | Minutes | Done |
 |---|---|---|
+| 2027-01-01 19:41 | 18 | Posting healthy: 27 up, format test 3 of 40. Rebuilt the picture check, which now catches 5 of 9 known bad clips instead of 1. |
 | 2027-01-01 08:09 | 17 | Made the last 5 format-test videos, so all 40 are ready. Added a check for empty pictures and tried it on all 348 queued clips: no false alarms. Corrected two facts before queueing. |
 | 2026-12-30 19:44 | 22 | Made and queued 10 format-test videos, two of each kind (35 of 40 now). Read the first finished video: 40% stayed past the start, 43% of those reached the end. Scored a test idea about the opening. Checked facts by hand and corrected two that were too strong. |
 | 2026-12-29 19:40 | 20 | Made and queued 10 format-test videos, two of each kind (25 of 40 now). Fixed a crash and false warnings in the picture check. The fact checker caught a wrong size for the smallest bone. |
@@ -90,6 +91,7 @@ Every edited or rejected video, by its main fault.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2027-01-01 |  | The picture check looks at the start, middle and end of every shot for the animal's face, and looks twice before doubting one | Clips where the animal was cut off or walked away got 7 videos rejected by hand. On 43 real clips, 9 of them bad, the old check caught 1 and the new one 5, with 1 false alarm in 34 good ones. Same clips used to design it, so expect a little worse |
 | 2027-01-01 |  | Short faults at Google are waited out, and the alarm email needs two failed runs in a row | 1 of the last 24 hours' runs failed on a Google error (HTTP 500) that was gone by the next run, and it sent the owner several emails about nothing they could fix |
 | 2027-01-01 | e004 | Videos with an empty picture, such as a plain wall with nothing in it, now fail the render check | 1 of today's 5 new videos showed a blank yellow screen for about 2 seconds, and only a person looking caught it. The check flags that clip and none of 60 good ones |
 | 2027-01-01 | e004 | Known fault, not fixed yet: the fact check can call a claim wrong while quoting proof of it | 1 of 9 claims in the last two fact videos: 'a cow has one stomach', against a quote saying the same. A person had to vouch. Worth fixing only if quizzes or countdowns win the round |
