@@ -185,14 +185,16 @@ def look_closely(script: Script, segments: list[Segment], shots: list[Shot]) -> 
     """Ask a model that can see whether the clips show the right animal."""
     from . import look
 
-    shown, moments, frame = [s for s in segments if s.item], {}, 0
+    shown, names, frame = [], [], 0
     for shot in shots:
-        moments[frame] = min(shot.offset + shot.frames / FPS / 2, max(0.0, shot.clip.seconds - 0.2))
+        item = next(s.item for s in reversed(segments) if s.first_frame <= frame)
+        if item:
+            shown.append(shot)
+            names.append((item.queries or [item.name])[0])
         frame += shot.frames
     try:
-        return look.doubts([s.clips[0] for s in shown], [(s.item.queries or [s.item.name])[0] for s in shown],
-                           alone=script.format == "monologue",
-                           moments=[moments[s.first_frame] for s in shown])
+        return look.doubts([s.clip for s in shown], names, alone=script.format == "monologue",
+                           spans=[(s.offset, s.frames / FPS) for s in shown])
     except (StudioError, ValueError, KeyError, TypeError) as error:
         return [f"any of it (nothing could look at the clips: {error})"]
 
