@@ -1,0 +1,62 @@
+{
+  "title": "Every Friend Group Has These",
+  "description": "Every Friend Group Has These\n\nClips: Taiz Vyas, Joolsmagools  ®️, celal keser",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "e",
+  "follows": "",
+  "review": "20270101-075536-every-friend-group-has-these",
+  "script": {
+    "title": "Every Friend Group Has These",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one who keeps counting everyone",
+        "queries": [],
+        "clip_ids": [
+          14344249
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one who is always eating",
+        "queries": [],
+        "clip_ids": [
+          39729475
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "the one who left without saying goodbye",
+        "queries": [],
+        "clip_ids": [
+          33702985
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "me, distracted again",
+        "queries": [],
+        "clip_ids": [
+          35822884
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "captions",
+    "outro": ""
+  }
+}

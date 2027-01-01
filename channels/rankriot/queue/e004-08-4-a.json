@@ -1,0 +1,51 @@
+{
+  "title": "If Your Therapist Was An Animal",
+  "description": "If Your Therapist Was An Animal\n\nClips: Naveed Roy, Joolsmagools  ®️, Alexandre Henry Alves",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "a",
+  "follows": "",
+  "review": "20270101-075421-if-your-therapist-was-an-animal",
+  "script": {
+    "title": "If Your Therapist Was An Animal",
+    "hook": "",
+    "items": [
+      {
+        "rank": 3,
+        "name": "The Sheep",
+        "narration": "Agreed with everything I said. So did all her friends.",
+        "queries": [],
+        "clip_ids": [
+          36592726
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "The Llama",
+        "narration": "Listened for an hour. Then he spat on my notes.",
+        "queries": [],
+        "clip_ids": [
+          34127870
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "The Turkey",
+        "narration": "I said I felt stressed. He asked me about November.",
+        "queries": [],
+        "clip_ids": [
+          40480107
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "joke_ranking",
+    "outro": "I feel worse. He charged me double."
+  }
+}

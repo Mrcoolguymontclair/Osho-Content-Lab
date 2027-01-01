@@ -1,0 +1,97 @@
+{
+  "title": "3 Facts That Sound Like Lies",
+  "description": "3 Facts That Sound Like Lies\n\nClips: Nicola Narracci, Zenia Diamond, Share Allen, Martin Alargent, MART  PRODUCTION, Anh Nguyen\n\nSources:\nhttps://en.wikipedia.org/wiki/Flamingo",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "b",
+  "follows": "",
+  "review": "20270101-075835-3-facts-that-sound-like-lies",
+  "script": {
+    "title": "3 Facts That Sound Like Lies",
+    "hook": "One of these was once sold as medicine.",
+    "items": [
+      {
+        "rank": 3,
+        "name": "Flamingo",
+        "narration": "It isn't born pink. The color comes from the food it eats.",
+        "queries": [],
+        "clip_ids": [
+          25972468,
+          35523502
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 2,
+        "name": "Lightning",
+        "narration": "It can be about five times hotter than the surface of the sun.",
+        "queries": [],
+        "clip_ids": [
+          39130215,
+          35047933
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": 1,
+        "name": "Ketchup",
+        "narration": "In the eighteen thirties, an American doctor told people it could cure an upset stomach.",
+        "queries": [],
+        "clip_ids": [
+          8798281,
+          40355849
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "ranking",
+    "outro": ""
+  },
+  "facts": [
+    {
+      "part": "hook",
+      "claim": "One of these was once sold as medicine.",
+      "article": "Ketchup",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "3",
+      "claim": "Flamingos are not born pink.",
+      "article": "Flamingo",
+      "verdict": "supported",
+      "quote": "Young flamingos hatch with greyish-red plumage, but adults range from light pink to bright red due to aqueous bacteria and beta-carotene obtained from their food supply.",
+      "url": "https://en.wikipedia.org/wiki/Flamingo"
+    },
+    {
+      "part": "3",
+      "claim": "The color of flamingos comes from the food they eat.",
+      "article": "Flamingo",
+      "verdict": "supported",
+      "quote": "The pink or reddish colour of flamingos comes from carotenoids in their diet of animal and plant plankton.",
+      "url": "https://en.wikipedia.org/wiki/Flamingo"
+    },
+    {
+      "part": "2",
+      "claim": "Lightning can be about five times hotter than the surface of the sun.",
+      "article": "Lightning",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "1",
+      "claim": "In the 1930s, an American doctor told people that ketchup could cure an upset stomach.",
+      "article": "Ketchup",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    }
+  ],
+  "vouched": true
+}

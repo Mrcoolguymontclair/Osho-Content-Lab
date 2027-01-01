@@ -54,6 +54,11 @@
       "on": "2026-12-30T19:44+00:00",
       "minutes": 22,
       "did": "Made and queued 10 format-test videos, two of each kind (35 of 40 now). Read the first finished video: 40% stayed past the start, 43% of those reached the end. Scored a test idea about the opening. Checked facts by hand and corrected two that were too strong."
+    },
+    {
+      "on": "2027-01-01T08:09+00:00",
+      "minutes": 17,
+      "did": "Made the last 5 format-test videos, so all 40 are ready. Added a check for empty pictures and tried it on all 348 queued clips: no false alarms. Corrected two facts before queueing."
     }
   ]
 }

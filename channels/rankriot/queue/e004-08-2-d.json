@@ -1,0 +1,101 @@
+{
+  "title": "3 Trick Questions About Animals",
+  "description": "3 Trick Questions About Animals\n\nClips: C1 Superstar, Gizem Gökce, Engin Akyurt, Joolsmagools  ®️, TIVASEE .\n\nSources:\nhttps://en.wikipedia.org/wiki/Cattle\nhttps://en.wikipedia.org/wiki/Frog",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "d",
+  "follows": "",
+  "review": "20270101-075606-3-trick-questions-about-animals",
+  "script": {
+    "title": "3 Trick Questions About Animals",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "One",
+        "narration": "How many stomachs does a cow have?",
+        "queries": [],
+        "clip_ids": [
+          31524919,
+          36421194
+        ],
+        "options": [
+          "Four",
+          "Two",
+          "One"
+        ],
+        "reveal": "Just one. It has four parts."
+      },
+      {
+        "rank": null,
+        "name": "Its eye",
+        "narration": "What is bigger than an ostrich's brain?",
+        "queries": [],
+        "clip_ids": [
+          17486872,
+          30711578
+        ],
+        "options": [
+          "Its eye",
+          "Its ear",
+          "Its tongue"
+        ],
+        "reveal": "Its eye. Which explains a lot."
+      },
+      {
+        "rank": null,
+        "name": "Its skin",
+        "narration": "How does a frog drink water?",
+        "queries": [],
+        "clip_ids": [
+          32899865,
+          32899870
+        ],
+        "options": [
+          "Its tongue",
+          "Its skin",
+          "Its nose"
+        ],
+        "reveal": "Through its skin. It just sits in it."
+      }
+    ],
+    "format": "quiz",
+    "outro": "How many did you get?"
+  },
+  "facts": [
+    {
+      "part": "1",
+      "claim": "A cow has one stomach.",
+      "article": "Cow",
+      "verdict": "wrong",
+      "quote": "Cattle have one large stomach with four compartments; the rumen, reticulum, omasum, and abomasum.",
+      "url": "https://en.wikipedia.org/wiki/Cattle"
+    },
+    {
+      "part": "1",
+      "claim": "A cow has four stomach compartments.",
+      "article": "Cow",
+      "verdict": "supported",
+      "quote": "Cattle have one large stomach with four compartments; the rumen, reticulum, omasum, and abomasum.",
+      "url": "https://en.wikipedia.org/wiki/Cattle"
+    },
+    {
+      "part": "2",
+      "claim": "An ostrich's eye is bigger than its brain.",
+      "article": "Ostrich",
+      "verdict": "unsupported",
+      "quote": "",
+      "url": ""
+    },
+    {
+      "part": "3",
+      "claim": "A frog drinks water through its skin.",
+      "article": "Frog",
+      "verdict": "supported",
+      "quote": "Many frogs are able to absorb water and oxygen directly through the skin, especially around the pelvic area, but the permeability of a frog's skin can also result in water loss.",
+      "url": "https://en.wikipedia.org/wiki/Frog"
+    }
+  ],
+  "vouched": true
+}

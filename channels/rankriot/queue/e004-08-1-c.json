@@ -1,0 +1,62 @@
+{
+  "title": "The Human, Building Furniture",
+  "description": "The Human, Building Furniture\n\nClips: Zpazio .es, Daniel Maurício Bertoli, Anna Tarazevich",
+  "made_for_kids": false,
+  "synthetic": false,
+  "experiment": "e004",
+  "arm": "c",
+  "follows": "",
+  "review": "20270101-075628-the-human-building-furniture",
+  "script": {
+    "title": "The Human, Building Furniture",
+    "hook": "",
+    "items": [
+      {
+        "rank": null,
+        "name": "",
+        "narration": "The box said twenty minutes. The human has been here since noon.",
+        "queries": [],
+        "clip_ids": [
+          36227391
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "It turns to power tools. This is no longer about the furniture.",
+        "queries": [],
+        "clip_ids": [
+          29254282
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "Four parts are left over. The human decides they were extra.",
+        "queries": [],
+        "clip_ids": [
+          6424088
+        ],
+        "options": [],
+        "reveal": ""
+      },
+      {
+        "rank": null,
+        "name": "",
+        "narration": "The habitat is almost complete. It has been almost complete for hours.",
+        "queries": [],
+        "clip_ids": [
+          36227392
+        ],
+        "options": [],
+        "reveal": ""
+      }
+    ],
+    "format": "documentary",
+    "outro": ""
+  }
+}

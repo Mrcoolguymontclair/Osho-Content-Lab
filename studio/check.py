@@ -25,7 +25,13 @@ def picture(*source: object, cwd: Path | None = None) -> list[str]:
         "scale=270:-2,freezedetect=n=0.0001:d=1.5,blackdetect=d=0.4:pix_th=0.04",
         "-f", "null", "-", cwd=cwd,
     )
-    return _find(report, {
+    # Black once only edges are kept: a plain wall, say, before the subject comes in
+    edges = media.ffmpeg(
+        *source, "-an", "-vf",
+        "fps=5,scale=270:-2,edgedetect=low=0.04:high=0.08,blackdetect=d=0.8:pix_th=0.1:pic_th=0.999",
+        "-f", "null", "-", cwd=cwd,
+    )
+    return _find(edges, {"picture is empty": r"black_start:([\d.]+)"}) + _find(report, {
         "picture is frozen": r"freeze_start: ([\d.]+)",
         "picture is black": r"black_start:([\d.]+)",
     })

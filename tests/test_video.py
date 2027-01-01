@@ -27,6 +27,7 @@ def render(path, picture, sound):
 @pytest.mark.parametrize("picture, sound, problem", [
     ("smptebars=s=1080x1920:r=30", "sine=d=4", "frozen"),
     ("color=black:s=1080x1920:r=30", "sine=d=4", "black"),
+    ("color=0xd8b050:s=1080x1920:r=30", "sine=d=4", "empty"),
     ("testsrc2=s=1080x1920:r=30", "anullsrc=d=4", "sound drops out"),
     ("testsrc2=s=1080x1920:r=30", "sine=d=2", "audio is 2"),
     ("testsrc2=s=720x1280:r=30", "sine=d=4", "wrong size"),
