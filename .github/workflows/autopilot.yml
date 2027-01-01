@@ -74,6 +74,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           [ -z "$(gh issue list --state open --json number,title --jq '.[] | select(.title == "RankRiot has a problem") | .number')" ] || exit 0
+          # One failed run is usually a passing fault, and the next is an hour away. Two in a row is a problem.
+          last=$(gh run list --workflow autopilot.yml --status completed --limit 1 --json conclusion --jq '.[0].conclusion' || true)
+          [ "${{ inputs.try_alarm }}" = true ] || [ "$last" != success ] || exit 0
           why=$(python3 -c "import json;print(json.load(open('channels/rankriot/log.json')).get('last_error',''))" || true)
           [ "${{ inputs.try_alarm }}" != true ] || why="Nothing is wrong. This is a test of the alarm."
           gh issue create --title "RankRiot has a problem" --assignee "${{ github.repository_owner }}" \
@@ -86,7 +89,7 @@ jobs:
           # After a takedown runs succeed but posting stays stopped, so leave the alarm up
           python -c 'import sys; from studio.autopilot import Channel; sys.exit(bool(Channel("rankriot").problem))' || exit 0
           for number in $(gh issue list --state open --json number,title --jq '.[] | select(.title == "RankRiot has a problem") | .number'); do
-            gh issue close "$number" --comment "Working again."
+            gh issue close "$number"  # a comment would send a second email
           done
       - name: Keep the clock going
         if: always()

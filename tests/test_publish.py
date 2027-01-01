@@ -176,3 +176,19 @@ def test_wrong_looking_footage_blocks_approval_until_a_person_vouches():
         publish.decide(item, "approved")
     item.review.vouched = True
     publish.decide(item, "approved")
+
+
+def test_reading_waits_out_a_fault_at_google_but_writing_is_never_repeated(monkeypatch):
+    waits, asked = [], []
+    monkeypatch.setattr(publish.time, "sleep", waits.append)
+
+    class Shaky:
+        def request(self, method, url, **kwargs):
+            asked.append(method)
+            return Reply(500 if len(asked) < 3 else 200, {})
+
+    assert publish._call(Shaky(), "GET", "x").status_code == 200
+    assert waits == [5, 20]
+    asked.clear()
+    assert publish._call(Shaky(), "POST", "x").status_code == 500
+    assert asked == ["POST"]

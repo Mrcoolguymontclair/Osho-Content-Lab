@@ -372,7 +372,8 @@ Known risks, 27 December 2026:
 **Reports:** a weekly email with what was posted, results, app changes and problems. GitHub
 opens an issue with the numbers if Claude hasn't sent one.
 
-**When something breaks:** the run opens a GitHub issue called "RankRiot has a problem" assigned to the
+**When something breaks:** reads that hit a fault at Google are tried again for about a minute and a half. If two runs
+in a row fail, the second opens a GitHub issue called "RankRiot has a problem" assigned to the
 owner, which GitHub emails, and closes it when a run works again. **Run workflow** with "Fail on purpose"
 tests it. Every plan change also reads an old video's stats, so a broken permission shows up early.
 

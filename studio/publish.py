@@ -188,7 +188,13 @@ def _call(google, method: str, url: str, **kwargs):
     from google.auth.exceptions import GoogleAuthError, RefreshError
 
     try:
-        return google.request(method, url, timeout=300, **kwargs)
+        response = google.request(method, url, timeout=300, **kwargs)
+        for wait in (5, 20, 60):  # Google has short faults of its own. Only reading is safe to repeat.
+            if method != "GET" or response.status_code < 500:
+                break
+            time.sleep(wait)
+            response = google.request(method, url, timeout=300, **kwargs)
+        return response
     except RefreshError as error:
         raise StudioError("Your YouTube sign-in has expired. Sign out, then sign in again. If this "
                           "happens every week, set the Google app to 'In production'.") from error
