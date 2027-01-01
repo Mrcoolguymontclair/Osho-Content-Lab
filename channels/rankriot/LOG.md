@@ -9,15 +9,15 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Posted | 25 |
 | Views so far | 22721 |
 | Subscribers | 20 |
-| Waiting to post | 58 |
+| Waiting to post | 63 |
 | In reserve | 12 |
-| Videos reviewed | 155 |
-| Approved | 134 |
+| Videos reviewed | 160 |
+| Approved | 139 |
 | Approved without edits | 0 |
 | Rejected | 21 |
-| Rejected after passing every check | 5 of 71 (counted from 2026-12-26) |
-| Work per posted video | 10 minutes (234 minutes, 24 videos) |
-| Median render time | 55s |
+| Rejected after passing every check | 5 of 76 (counted from 2026-12-26) |
+| Work per posted video | 10 minutes (251 minutes, 24 videos) |
+| Median render time | 54s |
 
 ## Experiments
 
@@ -62,15 +62,16 @@ Every edited or rejected video, by its main fault.
 | Fault | Videos |
 |---|---|
 | not recorded | 84 |
-| other | 27 |
-| joke | 24 |
+| other | 30 |
+| joke | 25 |
 | ending | 12 |
-| clip | 8 |
+| clip | 9 |
 
 ## Work sessions
 
 | When (UTC) | Minutes | Done |
 |---|---|---|
+| 2027-01-01 08:09 | 17 | Made the last 5 format-test videos, so all 40 are ready. Added a check for empty pictures and tried it on all 348 queued clips: no false alarms. Corrected two facts before queueing. |
 | 2026-12-30 19:44 | 22 | Made and queued 10 format-test videos, two of each kind (35 of 40 now). Read the first finished video: 40% stayed past the start, 43% of those reached the end. Scored a test idea about the opening. Checked facts by hand and corrected two that were too strong. |
 | 2026-12-29 19:40 | 20 | Made and queued 10 format-test videos, two of each kind (25 of 40 now). Fixed a crash and false warnings in the picture check. The fact checker caught a wrong size for the smallest bone. |
 | 2026-12-29 08:31 | 25 | Independent review of the data system, then fixed it: finished stats only, Pacific days, every video read, all numbers kept |
@@ -87,6 +88,8 @@ Every edited or rejected video, by its main fault.
 
 | Date | Experiment | Change | Evidence |
 |---|---|---|---|
+| 2027-01-01 | e004 | Videos with an empty picture, such as a plain wall with nothing in it, now fail the render check | 1 of today's 5 new videos showed a blank yellow screen for about 2 seconds, and only a person looking caught it. The check flags that clip and none of 60 good ones |
+| 2027-01-01 | e004 | Known fault, not fixed yet: the fact check can call a claim wrong while quoting proof of it | 1 of 9 claims in the last two fact videos: 'a cow has one stomach', against a quote saying the same. A person had to vouch. Worth fixing only if quizzes or countdowns win the round |
 | 2026-12-30 |  | Covers get no more time for now | YouTube's first cover files: covers were shown 339 times in 4 days, while the same videos have about 12,000 views so far, nearly all from the Shorts feed, where no cover shows |
 | 2026-12-30 | e004 | The picture check knows a hermit crab is a crab | 1 of 2 joke rankings today was refused for it; made again, it passes with 0 warnings |
 | 2026-12-29 | e004 | The picture check works on hand-written scripts that name their clips, and knows 'The Pelican' is a pelican | Both joke rankings written this way failed: first a crash, then 6 false clip warnings that blocked approval. After the fix, 0 warnings on the same 2 videos |
@@ -142,6 +145,11 @@ Every edited or rejected video, by its main fault.
 
 | Date | Video | Format | Length | Verdict | Edited | Fault | Notes |
 |---|---|---|---|---|---|---|---|
+| 2027-01-01 | 3-facts-that-sound-like-lies | ranking | 21s | approved | yes | clip | Two clips swapped: one was nearly black, one showed a blank yellow screen for 2 seconds (now a check). Facts corrected: flamingos hatch greyish-red, not gray; the 1830s pills were tomato, not ketchup. Vouched: NWS on lightning's heat, Popular Science on ketchup as a stomach cure |
+| 2027-01-01 | the-human-building-furniture | documentary | 21s | approved | yes | other | The last line said complete over a pile of parts; rewritten to match. No faces in any clip |
+| 2027-01-01 | 3-trick-questions-about-animals | quiz | 25s | approved | yes | other | The fact check called 'a cow has one stomach' wrong while quoting 'one large stomach with four compartments'. Vouched: that quote, and IFAW on the ostrich's eye being bigger than its brain |
+| 2027-01-01 | every-friend-group-has-these | captions | 13s | approved | yes | other | Written by hand: the app has no writer for this kind yet |
+| 2027-01-01 | if-your-therapist-was-an-animal | joke_ranking | 17s | approved | yes | joke | Written by hand to fill the format test; the app's own writer was not asked |
 | 2026-12-30 | 3-landmarks-with-a-secret | ranking | 24s | approved | yes | other | First version said the Eiffel Tower grows six inches; its own site says a few millimetres, so rewritten. Vouched: toureiffel.paris on the summer growth, the National Park Service on the statue's first color. The opening line is about Big Ben, which is proven |
 | 2026-12-30 | 3-cat-and-dog-questions | quiz | 27s | approved | yes | clip | The dog's nose was out of frame when the answer was 'nose'; swapped. 'No two are the same' softened to what the study shows. Vouched: Choi et al. 2021, Animals, on dog nose patterns |
 | 2026-12-30 | 3-animals-that-sound-made-up | ranking | 22s | approved | yes | clip | Hummingbird clips never showed the bird, only the feeder; swapped. Vouched for flying backwards: Audubon says so |
