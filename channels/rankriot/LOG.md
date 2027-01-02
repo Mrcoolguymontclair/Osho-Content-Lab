@@ -7,7 +7,7 @@ Built by the timer from the JSON files. Don't edit it by hand.
 | Measure | Number |
 |---|---|
 | Posted | 29 |
-| Views so far | 26873 |
+| Views so far | 26934 |
 | Subscribers | 22 |
 | Waiting to post | 59 |
 | In reserve | 12 |
@@ -47,9 +47,9 @@ Score = how much it could help x its chance / the days it adds. The numbers are 
 
 ## Are the tests big enough?
 
-Stayed: videos on the same side vary by 22% of their average, so 12 a side would notice a real 20% gain 65% of the time and a 10% gain 26%.
+Stayed: videos on the same side vary by 22% of their average, so 12 a side would notice a real 20% gain 66% of the time and a 10% gain 26%.
 
-Watched: videos on the same side vary by 19% of their average, so 12 a side would notice a real 20% gain 78% of the time and a 10% gain 31%.
+Watched: videos on the same side vary by 17% of their average, so 12 a side would notice a real 20% gain 83% of the time and a 10% gain 34%.
 
 ## What viewers said
 
